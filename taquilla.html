@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taquilla MSS</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<style>
+body{padding-bottom:120px}
+.bar{position:sticky;top:0;z-index:30;background:rgba(11,11,13,.97);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:12px;height:60px}
+.bar .logo{height:26px;width:auto}
+.bar .tag{font-family:var(--cond);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--silver-d);border-left:1px solid var(--line);padding-left:12px}
+.punto{margin-left:auto;max-width:56%;height:44px;background:var(--s1);border:1px solid #3A3A42;border-radius:8px;color:var(--silver-l);font:inherit;font-size:14px;padding:0 30px 0 10px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23C9CCD1' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;text-overflow:ellipsis}
+
+.day{display:flex;gap:16px;overflow-x:auto;padding-top:12px;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--silver-d);scrollbar-width:none}
+.day div{white-space:nowrap}
+.day b{color:var(--silver-l);font-weight:600}
+
+h2.s{font-family:var(--cond);font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--silver-d);margin:22px 0 10px}
+.evs{display:grid;gap:8px}
+.ev{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;padding:14px;border:1px solid #3A3A42;border-radius:10px;min-height:64px}
+.ev b{display:block;font-family:var(--cond);font-weight:700;font-size:20px;text-transform:uppercase;color:var(--silver-l);line-height:1.1}
+.ev span{font-size:13px;color:var(--silver-d)}
+.ev[aria-pressed="true"]{border-color:var(--silver-l);background:var(--s2)}
+.ev:disabled{opacity:.45;cursor:not-allowed}
+
+.locs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lc{border:1px solid #3A3A42;border-radius:10px;padding:14px 8px;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.lc i{width:16px;height:16px;border-radius:4px}
+.lc b{font-family:var(--cond);font-weight:800;font-size:19px;text-transform:uppercase;color:var(--silver-l);line-height:1}
+.lc .p{font-family:var(--cond);font-weight:700;font-size:22px;color:var(--silver-l)}
+.lc small{font-size:12px;color:var(--silver-d)}
+.lc[aria-pressed="true"]{border-color:var(--silver-l);background:var(--s2);box-shadow:inset 0 0 0 1px var(--silver-l)}
+.lc:disabled{opacity:.4}
+
+.qty{display:flex;align-items:center;justify-content:space-between;border:1px solid #3A3A42;border-radius:10px;padding:8px}
+.qty button{width:64px;height:64px;border-radius:8px;background:var(--s2);font-size:30px;color:var(--silver-l)}
+.qty button:disabled{opacity:.3}
+.qty output{font-family:var(--cond);font-weight:800;font-size:44px;color:var(--silver-l)}
+.seats{margin-top:10px;font-size:14px;color:var(--silver);min-height:21px}
+.seats b{color:var(--silver-l)}
+
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pm{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;border:1px solid #3A3A42;border-radius:10px;font-weight:600;font-size:17px;color:var(--silver)}
+.pm[aria-pressed="true"]{border-color:var(--silver-l);background:var(--s2);color:var(--silver-l)}
+.cash{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}
+.f label{display:block;font-size:14px;color:var(--silver);margin-bottom:6px;font-weight:500}
+.in{width:100%;height:52px;background:var(--bg);border:1px solid #3A3A42;border-radius:8px;padding:0 12px;font:inherit;font-size:18px;color:var(--silver-l)}
+.in:focus{outline:none;border-color:var(--silver-l)}
+.change{height:52px;border-radius:8px;background:var(--s2);display:flex;flex-direction:column;justify-content:center;padding:0 12px;line-height:1.15}
+.change small{font-size:12px;color:var(--silver-d)}
+.change b{font-family:var(--cond);font-weight:700;font-size:22px;color:var(--silver-l)}
+.change.bad b{color:#FF8A8F}
+.quick{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.quick button{min-height:40px;padding:0 12px;border-radius:6px;border:1px solid #3A3A42;font-size:14px;color:var(--silver)}
+.buyer{display:grid;gap:10px}
+.opt{font-size:12px;color:var(--silver-d);font-weight:400}
+
+/* Barra de cobro */
+.go{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#111114;border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.go .in2{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.go .t{flex:1;line-height:1.2}
+.go .t span{font-size:13px;color:var(--silver-d)}
+.go .t b{display:block;font-family:var(--cond);font-weight:700;font-size:30px;color:var(--silver-l)}
+.go .btn-red{min-width:170px;min-height:60px;font-size:19px}
+.go .btn-red:disabled{background:#3A3A42;color:#8A8D93;cursor:not-allowed}
+
+/* Venta lista */
+.done{display:none;padding-top:24px}
+.done.show{display:block}
+.okh{display:flex;gap:14px;align-items:center}
+.okh .ic{width:56px;height:56px;border-radius:50%;background:#1C3A27;color:#7FD39B;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.okh h1{font-family:var(--cond);font-weight:800;font-style:italic;text-transform:uppercase;font-size:30px;color:var(--silver-l);line-height:1}
+.okh p{font-size:14px;color:var(--silver);margin-top:4px}
+.tks{display:grid;gap:8px;margin:18px 0}
+.tk{display:flex;align-items:center;gap:12px;background:var(--s1);border:1px solid var(--line);border-radius:10px;padding:10px}
+.tk .q{width:64px;height:64px;background:#fff;border-radius:6px;padding:5px;flex:0 0 auto}
+.tk .q svg{width:100%;height:100%}
+.tk b{display:block;font-size:15px;color:var(--silver-l)}
+.tk span{font-size:13px;color:var(--silver-d)}
+.tk .c{margin-left:auto;font-family:var(--cond);font-weight:700;letter-spacing:.14em;color:var(--silver-l)}
+.acts{display:grid;gap:8px}
+.acts .btn{min-height:56px}
+.btn-silver{background:var(--silver-l);color:var(--bg)}
+.btn-silver:hover{background:#fff}
+
+.toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);opacity:0;z-index:80;background:var(--silver-l);color:var(--bg);font-weight:600;font-size:14px;padding:10px 16px;border-radius:8px;transition:.2s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Impresión del boleto (impresora térmica o normal) */
+#print{display:none}
+@media print{
+  body{background:#fff;color:#000;padding:0}
+  body>*:not(#print){display:none!important}
+  #print{display:block}
+  .pt{width:72mm;margin:0 auto 6mm;padding:4mm 0;border-bottom:1px dashed #000;font-family:Barlow,sans-serif;page-break-after:always;text-align:center}
+  .pt h3{font-family:'Barlow Condensed';font-weight:800;font-size:20pt;line-height:1;text-transform:uppercase;margin:2mm 0}
+  .pt p{font-size:9pt;margin:1mm 0}
+  .pt .big{font-family:'Barlow Condensed';font-weight:800;font-size:16pt;text-transform:uppercase;margin:2mm 0}
+  .pt .qr{width:44mm;height:44mm;margin:2mm auto}
+  .pt .qr svg{width:100%;height:100%}
+  .pt .code{font-family:'Barlow Condensed';font-weight:700;letter-spacing:.2em;font-size:14pt}
+}
+@media (min-width:900px){
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <svg class="logo" viewBox="0 0 220 70" aria-label="MSS"><defs><linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F3F5"/><stop offset=".55" stop-color="#C9CCD1"/><stop offset="1" stop-color="#8A8D93"/></linearGradient></defs><path d="M4 46 L22 10 Q25 5 28 10 L40 32 L52 10 Q55 5 58 10 L76 46 L64 46 L55 28 L46 46 L34 46 L25 28 L16 46 Z" fill="url(#m)"/><text x="78" y="46" font-family="Barlow Condensed" font-weight="800" font-style="italic" font-size="50" fill="url(#m)">SS</text><text x="6" y="64" font-family="Barlow Condensed" font-weight="600" font-size="13.5" letter-spacing="4.2" fill="#C9CCD1">MUSIC STAR SHOW</text></svg>
+    <span class="tag">Taquilla</span>
+    <select class="punto" id="punto" aria-label="Punto de venta"><option>Auto Market Paiz, Salamá</option><option>Súper Tienda Paiz, San Juan</option></select>
+  </div>
+  <div class="wrap day" id="day" aria-live="polite"></div>
+</header>
+
+<main class="wrap">
+ <div id="sale">
+  <div class="cols">
+   <div>
+    <h2 class="s">1. Evento</h2>
+    <div class="evs">
+      <button type="button" class="ev" aria-pressed="true"><div><b>Cardenales de Nuevo León</b><span>Sáb 24 abr 2027 · 8:00 p. m. · Fórum Majadas</span></div></button>
+      <button type="button" class="ev" disabled><div><b>SalamáFer 2027</b><span>Próximamente · todavía no está a la venta</span></div></button>
+    </div>
+
+    <h2 class="s">2. Localidad</h2>
+    <div class="locs" id="locs"></div>
+
+    <h2 class="s">3. Cantidad</h2>
+    <div class="qty"><button type="button" id="qm" aria-label="Menos">−</button><output id="q" class="num" aria-live="polite">1</output><button type="button" id="qp" aria-label="Más">+</button></div>
+    <p class="seats" id="seats"></p>
+   </div>
+   <div>
+    <h2 class="s">4. Cobro</h2>
+    <div class="pay">
+      <button type="button" class="pm" data-pm="Efectivo" aria-pressed="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>Efectivo</button>
+      <button type="button" class="pm" data-pm="Tarjeta" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Tarjeta</button>
+    </div>
+    <div id="cashbox">
+      <div class="cash">
+        <div class="f"><label for="rec">Recibido</label><input class="in num" id="rec" type="number" inputmode="numeric" min="0" placeholder="Q0"></div>
+        <div class="change" id="chg"><small>Vuelto</small><b class="num">Q0</b></div>
+      </div>
+      <div class="quick" id="quick"></div>
+    </div>
+    <p id="cardnote" class="seats" hidden>Pasá la tarjeta en el POS del punto. Cuando salga aprobada, tocá Cobrar.</p>
+
+    <h2 class="s">5. Comprador <span class="opt">(opcional, para mandarle el boleto)</span></h2>
+    <div class="buyer">
+      <div class="f"><label for="bn">Nombre</label><input class="in" id="bn" autocomplete="off" placeholder="Nombre del comprador"></div>
+      <div class="f"><label for="bw">WhatsApp</label><input class="in num" id="bw" type="tel" inputmode="numeric" placeholder="5555 5555" maxlength="9"></div>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <section class="done" id="done" aria-live="polite">
+   <div class="okh"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div><div><h1>Venta lista</h1><p id="done-p"></p></div></div>
+   <div class="tks" id="tks"></div>
+   <div class="acts">
+     <button class="btn btn-silver" type="button" id="print-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Imprimir boletos</button>
+     <a class="btn btn-ghost" id="wa-btn" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg>Enviar por WhatsApp</a>
+     <button class="btn btn-red" type="button" id="new">Nueva venta</button>
+   </div>
+ </section>
+</main>
+
+<div class="go" id="go">
+  <div class="in2"><div class="t"><span id="go-s">1 boleto</span><b class="num" id="go-t">Q0</b></div><button class="btn btn-red" type="button" id="cobrar">Cobrar</button></div>
+</div>
+<div id="print"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/sala.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>'Q'+Math.round(n).toLocaleString('en-US');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2600)}
+const SW={black:'background:#0B0B0D;border:1.5px solid #C9CCD1',platinum:'background:#AEB8C6',oro:'background:#C9A24A'};
+
+let loc='oro',qty=1,pm='Efectivo',pick=null,last=[];
+const punto=()=>$('#punto').value;
+$('#punto').value=localStorage.getItem('mss-punto')||$('#punto').value;
+$('#punto').onchange=()=>{localStorage.setItem('mss-punto',punto());renderDay()};
+
+function renderLocs(){
+  $('#locs').innerHTML=Object.entries(LOC).map(([k,L])=>{const f=free(k);return `<button type="button" class="lc" data-l="${k}" aria-pressed="${k===loc}" ${f?'':'disabled'}><i style="${SW[k]}"></i><b>${L.n}</b><span class="p num">${fmt(L.p)}</span><small class="num">${f?'Quedan '+f:'Agotado'}</small></button>`}).join('');
+}
+function update(){
+  const L=LOC[loc];qty=Math.max(1,Math.min(MAX,qty));
+  $('#q').textContent=qty;$('#qm').disabled=qty<=1;$('#qp').disabled=qty>=MAX;
+  pick=bestSeats(loc,qty);
+  $('#seats').innerHTML=pick?`Se asignan los mejores juntos: <b>Fila ${pick[0].blk}${pick[0].row} · ${pick.length===1?'Asiento':'Asientos'} ${pick.map(s=>s.n).join(', ')}</b>`:`<span style="color:#FF8A8F">No hay ${qty} asientos juntos en ${L.n}. Bajá la cantidad.</span>`;
+  const t=L.p*qty;$('#go-t').textContent=fmt(t);$('#go-s').textContent=`${qty} ${qty===1?'boleto':'boletos'} · ${L.n}`;
+  $('#cobrar').textContent=`Cobrar ${fmt(t)}`;
+  const quick=[t,Math.ceil(t/100)*100,Math.ceil(t/500)*500,Math.ceil(t/1000)*1000].filter((v,i,a)=>a.indexOf(v)===i);
+  $('#quick').innerHTML=quick.map(v=>`<button type="button" data-q="${v}">${v===t?'Exacto':fmt(v)}</button>`).join('');
+  change();
+}
+function change(){
+  const t=LOC[loc].p*qty,r=+$('#rec').value||0;const c=$('#chg');
+  if(pm!=='Efectivo'){$('#cobrar').disabled=!pick;return}
+  if(!r){c.className='change';c.querySelector('b').textContent='Q0';$('#cobrar').disabled=!pick;return}
+  const d=r-t;c.className='change'+(d<0?' bad':'');c.querySelector('small').textContent=d<0?'Falta':'Vuelto';c.querySelector('b').textContent=fmt(Math.abs(d));
+  $('#cobrar').disabled=!pick||d<0;
+}
+$('#locs').addEventListener('click',e=>{const b=e.target.closest('.lc');if(!b)return;loc=b.dataset.l;renderLocs();update()});
+$('#qm').onclick=()=>{qty--;update()};$('#qp').onclick=()=>{qty++;update()};
+$$('.pm').forEach(b=>b.onclick=()=>{pm=b.dataset.pm;$$('.pm').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#cashbox').hidden=pm!=='Efectivo';$('#cardnote').hidden=pm==='Efectivo';change()});
+$('#rec').oninput=change;
+$('#quick').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){$('#rec').value=b.dataset.q;change()}});
+$('#bw').addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').slice(0,8);e.target.value=d.length>4?d.slice(0,4)+' '+d.slice(4):d});
+
+/* Resumen del día en este punto (para el corte de caja) */
+function renderDay(){
+  const today=new Date().toDateString();
+  const v=JSON.parse(localStorage.getItem('mss-boletos')||'[]').filter(b=>b.canal==='Taquilla'&&b.punto===punto()&&new Date(b.vendido).toDateString()===today);
+  const sum=p=>v.filter(b=>!p||b.pago===p).reduce((a,b)=>a+b.precio,0);
+  $('#day').innerHTML=`<div>Hoy en este punto: <b class="num">${v.length} boletos</b></div><div>Efectivo <b class="num">${fmt(sum('Efectivo'))}</b></div><div>Tarjeta <b class="num">${fmt(sum('Tarjeta'))}</b></div><div>Total <b class="num">${fmt(sum())}</b></div>`;
+}
+
+/* Cobrar */
+$('#cobrar').onclick=()=>{
+  if(!pick)return;
+  const L=LOC[loc],nombre=$('#bn').value.trim()||'Venta en taquilla',w=$('#bw').value.replace(/\D/g,'');
+  const orden='TQ-'+Date.now().toString(36).toUpperCase().slice(-6);
+  last=pick.map(s=>({codigo:newCode(),orden,evento:'Cardenales de Nuevo León',fecha:'2027-04-24T20:00',lugar:'Fórum Majadas, zona 11',loc:L.n,fila:s.blk+s.row,asiento:s.n,precio:L.p,pv:s.pv,id:s.id,
+    nombre,correo:'',whatsapp:w?'+502 '+w.slice(0,4)+' '+w.slice(4):'',canal:'Taquilla',punto:punto(),pago:pm,vendido:new Date().toISOString(),entro:null}));
+  localStorage.setItem('mss-boletos',JSON.stringify(JSON.parse(localStorage.getItem('mss-boletos')||'[]').concat(last)));
+  localStorage.setItem('mss-vendidos',JSON.stringify(JSON.parse(localStorage.getItem('mss-vendidos')||'[]').concat(pick.map(s=>s.id))));
+  pick.forEach(s=>s.taken=true);
+  const rec=+$('#rec').value||0,t=L.p*qty;
+  $('#done-p').textContent=`${last.length} ${last.length===1?'boleto':'boletos'} ${L.n} · ${fmt(t)} en ${pm.toLowerCase()}${pm==='Efectivo'&&rec>t?' · vuelto '+fmt(rec-t):''} · Orden ${orden}`;
+  const qr=(b,c)=>{const q=qrcode(0,'M');q.addData(`MSS|${b.codigo}|${b.orden}`);q.make();return q.createSvgTag({cellSize:c,margin:0,scalable:true})};
+  $('#tks').innerHTML=last.map(b=>`<div class="tk"><div class="q">${qr(b,2)}</div><div><b>${b.loc} · Fila ${b.fila} · Asiento ${b.asiento}</b><span>${esc(b.nombre)}</span></div><span class="c">${b.codigo}</span></div>`).join('');
+  $('#print').innerHTML=last.map(b=>`<div class="pt"><p>MSS MUSIC STAR SHOW</p><h3>Cardenales de Nuevo León</h3><p>Sábado 24 de abril de 2027 · 8:00 p. m.</p><p>Fórum Majadas, zona 11</p><div class="big">${b.loc} · Fila ${b.fila} · Asiento ${b.asiento}</div><div class="qr">${qr(b,4)}</div><div class="code">${b.codigo}</div><p>${fmt(b.precio)} · ${esc(b.punto)} · Orden ${b.orden}</p></div>`).join('');
+  const txt=`Tus boletos para Cardenales de Nuevo León · Sáb 24 abr 2027, 8:00 p. m. · Fórum Majadas\n`+last.map(b=>`${b.loc} · Fila ${b.fila} · Asiento ${b.asiento} · Código ${b.codigo}`).join('\n')+`\nMostrá el código en la entrada.`;
+  $('#wa-btn').href=`https://wa.me/${w?'502'+w:''}?text=`+encodeURIComponent(txt);
+  $('#wa-btn').style.display='';
+  $('#sale').hidden=true;$('#go').hidden=true;$('#done').classList.add('show');scrollTo(0,0);renderDay();
+};
+$('#print-btn').onclick=()=>window.print();
+$('#new').onclick=()=>{$('#done').classList.remove('show');$('#sale').hidden=false;$('#go').hidden=false;qty=1;$('#rec').value='';$('#bn').value='';$('#bw').value='';renderLocs();update();scrollTo(0,0)};
+
+renderLocs();update();renderDay();
+</script>
+</body>
+</html>

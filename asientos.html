@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elegí tu asiento · Cardenales de Nuevo León · MSS</title>
+<meta name="description" content="Elegí tu asiento para Cardenales de Nuevo León, sábado 24 de abril de 2027 en el Fórum Majadas.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<style>
+body{padding-bottom:180px}
+/* Encabezado de compra */
+.bar{position:sticky;top:0;z-index:30;background:rgba(11,11,13,.97);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:10px;height:60px}
+.back{width:44px;height:44px;display:flex;align-items:center;justify-content:center;margin-left:-10px;border-radius:6px;color:var(--silver-l)}
+.back:hover{background:var(--s2)}
+.ev{flex:1;min-width:0;line-height:1.25}
+.ev b{display:block;font-family:var(--cond);font-weight:700;font-size:18px;text-transform:uppercase;color:var(--silver-l);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev span{font-size:13px;color:var(--silver-d)}
+.steps{display:flex;gap:6px;padding-bottom:12px}
+.steps li{list-style:none;flex:1;font-size:12px;color:var(--silver-d);border-top:3px solid var(--line);padding-top:6px;font-weight:500}
+.steps li.on{color:var(--silver-l);border-color:var(--silver-l)}
+
+h1.h{font-family:var(--cond);font-weight:800;font-style:italic;text-transform:uppercase;font-size:32px;line-height:1;color:var(--silver-l);margin:22px 0 4px}
+.sub{font-size:14px;color:var(--silver-d);margin-bottom:18px}
+
+/* Cantidad + mejor asiento */
+.qty{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--s1);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.qty label{font-size:15px;color:var(--silver)}
+.step{display:flex;align-items:center;gap:4px}
+.step button{width:44px;height:44px;border-radius:8px;border:1px solid #3A3A42;font-size:22px;line-height:1;color:var(--silver-l)}
+.step button:disabled{opacity:.35;cursor:not-allowed}
+.step output{min-width:34px;text-align:center;font-family:var(--cond);font-weight:700;font-size:24px;color:var(--silver-l)}
+.best{margin-top:10px;width:100%}
+.best svg{flex:0 0 auto}
+
+/* Mapa general del Fórum */
+.venue{margin-top:22px;background:var(--s1);border:1px solid var(--line);border-radius:10px;padding:16px 14px 14px}
+.venue-t{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.venue-t b{font-family:var(--cond);font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--silver-d)}
+.venue-t span{font-size:12px;color:var(--silver-d)}
+.stage{height:40px;border-radius:4px 4px 40% 40%/4px 4px 18px 18px;background:var(--silver);color:var(--bg);display:flex;align-items:center;justify-content:center;font-family:var(--cond);font-weight:800;letter-spacing:.3em;font-size:14px;margin:0 18px 14px}
+.tier{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:6px;margin-bottom:6px}
+.blk{min-height:52px;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;border:2px solid transparent;transition:transform .1s,border-color .15s}
+.blk small{font-family:var(--body);font-weight:500;font-size:11px;letter-spacing:0;text-transform:none;opacity:.85}
+.blk:active{transform:scale(.97)}
+.blk.black{background:#0B0B0D;border-color:#5A5D63;color:var(--silver-l)}
+.blk.platinum{background:var(--plat);color:#0B0B0D}
+.blk.oro{background:var(--oro);color:#0B0B0D}
+.blk.on{border-color:#fff;box-shadow:0 0 0 2px #0B0B0D inset}
+.blk.black.on{border-color:var(--silver-l);background:#26262B}
+.blk.soldout{opacity:.35}
+.tier-l{display:flex;justify-content:space-between;font-size:12px;color:var(--silver-d);margin:8px 2px 4px}
+.tier-l b{font-family:var(--cond);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--silver)}
+.consola{margin:8px auto 0;width:42%;text-align:center;font-size:11px;color:var(--silver-d);border:1px dashed #3A3A42;border-radius:4px;padding:4px}
+
+/* Asientos de la sección */
+.sec{margin-top:22px}
+.sec-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.sec-h h2{font-family:var(--cond);font-weight:800;font-style:italic;text-transform:uppercase;font-size:26px;color:var(--silver-l);line-height:1}
+.sec-h .pr{font-family:var(--cond);font-weight:700;font-size:22px;color:var(--silver-l)}
+.sec-n{font-size:13px;color:var(--silver-d);margin-bottom:12px}
+.mini-stage{font-size:11px;letter-spacing:.24em;text-align:center;color:var(--silver-d);border-bottom:1px solid #3A3A42;padding-bottom:4px;margin:0 40px 10px;font-weight:600}
+.rows{display:flex;flex-direction:column;gap:6px;align-items:center}
+.row{display:flex;align-items:center;gap:5px}
+.row .rl{width:40px;font-family:var(--cond);font-weight:700;font-size:14px;color:var(--silver-d);text-align:left;display:flex;align-items:center;gap:3px}
+.row.pv .rl{color:#E0B95B}
+.row.pv .rl::after{content:"";width:7px;height:7px;border-radius:50%;background:#E0B95B}
+.seat{width:32px;height:32px;border-radius:7px 7px 4px 4px;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;transition:transform .08s,background .12s;font-variant-numeric:tabular-nums}
+.seat:active{transform:scale(.9)}
+.seat.black{background:#0B0B0D;border:1.5px solid var(--silver);color:var(--silver)}
+.seat.platinum{background:var(--plat);color:#1E2530}
+.seat.oro{background:var(--oro);color:#2A2008}
+.seat.taken{background:#2E2E34;border:0;color:transparent;cursor:not-allowed;transform:scale(.62);border-radius:50%}
+.seat.sel{background:#fff;color:#0B0B0D;border:0;box-shadow:0 0 0 2px var(--red)}
+.pv-note{display:none;gap:10px;align-items:flex-start;margin-top:14px;padding:12px 14px;border-radius:8px;background:#2A2412;border:1px solid #5A4A1E;font-size:14px;color:#F0DCA8;line-height:1.4}
+.pv-note.show{display:flex}
+.pv-note svg{flex:0 0 18px;margin-top:1px}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;font-size:12px;color:var(--silver-d)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:4px 4px 2px 2px;display:inline-block}
+
+/* Resumen abajo */
+.sum{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#111114;border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -12px 30px rgba(0,0,0,.45)}
+.sum .in{max-width:1120px;margin:0 auto}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:10px;min-height:30px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:flex;align-items:center;gap:6px;background:var(--s2);border:1px solid var(--line);border-radius:999px;padding:5px 6px 5px 12px;font-size:13px;color:var(--silver-l);white-space:nowrap}
+.chip button{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--silver-d)}
+.chip button:hover{background:#34343B;color:#fff}
+.empty{font-size:14px;color:var(--silver-d);line-height:30px}
+.go{display:flex;align-items:center;gap:14px}
+.tot{flex:1;line-height:1.2}
+.tot span{font-size:12px;color:var(--silver-d)}
+.tot b{display:block;font-family:var(--cond);font-weight:700;font-size:26px;color:var(--silver-l)}
+.go .btn-red{flex:0 0 auto;min-width:150px}
+.go .btn-red[aria-disabled="true"]{background:#3A3A42;color:#8A8D93;pointer-events:none}
+
+.toast{position:fixed;left:50%;top:76px;transform:translate(-50%,-20px);opacity:0;z-index:50;background:var(--silver-l);color:var(--bg);font-weight:600;font-size:14px;padding:10px 16px;border-radius:8px;transition:.2s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:900px){
+  body{padding-bottom:140px}
+  .layout{display:grid;grid-template-columns:400px 1fr;gap:40px;align-items:start}
+  .sec{margin-top:22px}
+  .seat{width:38px;height:38px;font-size:12px}
+  .row .rl{width:48px}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="back" href="index.html#localidades" aria-label="Regresar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
+    <div class="ev"><b>Cardenales de Nuevo León</b><span>Sáb 24 abr 2027 · 8:00 p. m. · Fórum Majadas</span></div>
+  </div>
+  <ol class="wrap steps" aria-label="Pasos de compra"><li class="on" aria-current="step">1. Asientos</li><li>2. Pago</li><li>3. Boleto</li></ol>
+</header>
+
+<main class="wrap">
+  <div class="layout">
+    <div class="left">
+      <h1 class="h">Elegí tu asiento</h1>
+      <p class="sub">Tocá una sección del mapa y después tu asiento.</p>
+
+      <div class="qty">
+        <label for="q">¿Cuántos boletos?</label>
+        <div class="step"><button type="button" id="qm" aria-label="Menos boletos">−</button><output id="q" class="num" aria-live="polite">2</output><button type="button" id="qp" aria-label="Más boletos">+</button></div>
+      </div>
+      <button class="btn btn-ghost best" type="button" id="best"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>Mejor asiento disponible</button>
+
+      <section class="venue" aria-label="Mapa del Fórum Majadas">
+        <div class="venue-t"><b>Fórum Majadas</b><span>Zona 11</span></div>
+        <div class="stage">ESCENARIO</div>
+        <div id="tiers"></div>
+        <div class="consola">Consola de sonido</div>
+      </section>
+    </div>
+
+    <div class="right">
+      <section class="sec" id="sec" aria-live="polite"></section>
+      <div class="pv-note" id="pvnote" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span><strong>Poca visibilidad.</strong> Desde estas filas la torre de luces tapa una parte del escenario. Mismo precio.</span></div>
+      <div class="legend" aria-hidden="true">
+        <span><i style="background:var(--oro)"></i>Disponible</span>
+        <span><i style="background:#fff;box-shadow:0 0 0 2px var(--red)"></i>Tu selección</span>
+        <span><i style="background:#2E2E34;border-radius:50%;width:10px;height:10px"></i>Ocupado</span>
+        <span><i style="background:#E0B95B;border-radius:50%;width:8px;height:8px"></i>Poca visibilidad</span>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="sum">
+  <div class="in">
+    <div class="chips" id="chips"></div>
+    <div class="go">
+      <div class="tot"><span id="totl">Total · precio final</span><b class="num" id="tot">Q0</b></div>
+      <a class="btn btn-red" id="cont" href="#" aria-disabled="true">Continuar</a>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/sala.js"></script>
+<script>
+/* ===== Estado ===== */
+let qty=2,sel=[];
+const params=new URLSearchParams(location.search);
+let curLoc=LOC[params.get('loc')]?params.get('loc'):'oro';
+let curBlk=LOC[curLoc].blocks[1];
+
+const $=s=>document.querySelector(s);
+const fmt=n=>'Q'+n.toLocaleString('en-US');
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2200)}
+
+/* ===== Dibujar mapa general ===== */
+function drawTiers(){
+  $('#tiers').innerHTML=Object.entries(LOC).map(([k,L])=>`
+    <div class="tier-l"><b>${L.n}</b><span class="num">${fmt(L.p)} · quedan ${free(k)}</span></div>
+    <div class="tier">${L.blocks.map((b,i)=>{const f=free(k,b);return `<button type="button" class="blk ${k}${b===curBlk?' on':''}${f?'':' soldout'}" data-loc="${k}" data-blk="${b}" aria-pressed="${b===curBlk}" aria-label="${L.n} ${SIDE[i]}, quedan ${f}">${b}<small>${f?f+' libres':'Agotado'}</small></button>`}).join('')}</div>`).join('');
+}
+/* ===== Dibujar asientos de la sección ===== */
+function drawSec(){
+  const L=LOC[curLoc],bi=L.blocks.indexOf(curBlk);let html='',hasPv=false;
+  for(let r=L.rows[0];r<=L.rows[1];r++){
+    const pv=PV(curBlk,r);hasPv||=pv;
+    html+=`<div class="row${pv?' pv':''}"><span class="rl">${curBlk}${r}</span>`;
+    for(let n=1;n<=L.seats;n++){const s=SEATS[`${curBlk}${r}-${n}`],on=sel.includes(s.id);
+      html+=`<button type="button" class="seat ${curLoc}${s.taken?' taken':''}${on?' sel':''}" data-id="${s.id}" ${s.taken?'disabled aria-label="Ocupado"':`aria-pressed="${on}" aria-label="Fila ${curBlk}${r}, asiento ${n}${pv?', poca visibilidad':''}"`}>${s.taken?'':n}</button>`}
+    html+='</div>';
+  }
+  $('#sec').innerHTML=`<div class="sec-h"><h2>${L.n} · ${SIDE[bi]}</h2><span class="pr num">${fmt(L.p)}</span></div>
+    <p class="sec-n">Sección ${curBlk} · ${free(curLoc,curBlk)} asientos libres${L.n==='Black'?' · frente al escenario':''}</p>
+    <div class="mini-stage">ESCENARIO</div><div class="rows">${html}</div>`;
+  $('#pvnote').classList.toggle('show',hasPv);
+}
+/* ===== Resumen ===== */
+function drawSum(){
+  const c=$('#chips');
+  c.innerHTML=sel.length?sel.map(id=>{const s=SEATS[id];return `<span class="chip">Fila ${s.blk}${s.row} · Asiento ${s.n} · <b class="num">${fmt(LOC[s.loc].p)}</b><button type="button" data-rm="${id}" aria-label="Quitar asiento">✕</button></span>`}).join(''):`<span class="empty">Todavía no elegiste asiento</span>`;
+  const t=sel.reduce((a,id)=>a+LOC[SEATS[id].loc].p,0);
+  $('#tot').textContent=fmt(t);
+  $('#totl').textContent=sel.length?`${sel.length} ${sel.length===1?'boleto':'boletos'} · precio final`:'Total · precio final';
+  const b=$('#cont');const ok=sel.length>0;b.setAttribute('aria-disabled',!ok);
+  localStorage.setItem('mss-seleccion',JSON.stringify(sel.map(id=>{const s=SEATS[id];return{id,fila:s.blk+s.row,asiento:s.n,loc:LOC[s.loc].n,precio:LOC[s.loc].p,pv:s.pv}})));
+}
+function drawQty(){$('#q').textContent=qty;$('#qm').disabled=qty<=1;$('#qp').disabled=qty>=MAX}
+function all(){drawTiers();drawSec();drawSum();drawQty()}
+
+/* ===== Acciones ===== */
+document.addEventListener('click',e=>{
+  const blk=e.target.closest('.blk');
+  if(blk){curLoc=blk.dataset.loc;curBlk=blk.dataset.blk;drawTiers();drawSec();
+    if(innerWidth<900)$('#sec').scrollIntoView({behavior:'smooth',block:'start'});return}
+  const seat=e.target.closest('.seat:not(.taken)');
+  if(seat){const id=seat.dataset.id;
+    if(sel.includes(id))sel=sel.filter(x=>x!==id);
+    else{if(sel.length>=MAX){toast(`Máximo ${MAX} boletos por compra`);return}
+      sel.push(id);if(SEATS[id].pv)toast('Ojo: esta fila tiene poca visibilidad');}
+    if(sel.length>qty){qty=sel.length;drawQty()}
+    drawSec();drawSum();return}
+  const rm=e.target.closest('[data-rm]');
+  if(rm){sel=sel.filter(x=>x!==rm.dataset.rm);drawSec();drawSum();return}
+});
+$('#qm').onclick=()=>{if(qty>1){qty--;if(sel.length>qty){sel=sel.slice(0,qty);drawSec();drawSum()}drawQty()}};
+$('#qp').onclick=()=>{if(qty<MAX){qty++;drawQty()}};
+
+// Mejor asiento: en la localidad elegida, sección del centro primero, filas de adelante, juntos, sin poca visibilidad
+$('#best').onclick=()=>{
+  const L=LOC[curLoc];const order=[L.blocks[1],L.blocks[0],L.blocks[2]];
+  for(let r=L.rows[0];r<=L.rows[1];r++)for(const b of order){
+    if(PV(b,r))continue;
+    const row=[];for(let n=1;n<=L.seats;n++)row.push(SEATS[`${b}${r}-${n}`]);
+    // grupos seguidos libres, preferir los más al centro
+    const mid=(L.seats+1)/2;let bestStart=null,bestD=1e9;
+    for(let s=0;s+qty<=row.length;s++){const g=row.slice(s,s+qty);if(g.every(x=>!x.taken)){const d=Math.abs((g[0].n+g[g.length-1].n)/2-mid);if(d<bestD){bestD=d;bestStart=s}}}
+    if(bestStart!==null){sel=row.slice(bestStart,bestStart+qty).map(x=>x.id);curBlk=b;drawTiers();drawSec();drawSum();
+      toast(`Listo: ${qty===1?'el mejor asiento':qty+' asientos juntos'} en ${L.n}, fila ${b}${r}`);
+      $('#sec').scrollIntoView({behavior:'smooth',block:'start'});return}
+  }
+  toast(`No hay ${qty} asientos juntos en ${L.n}. Probá con menos o con otra localidad.`);
+};
+$('#cont').onclick=e=>{e.preventDefault();if(!sel.length)return;
+  // Apartar por 10 minutos desde que pasa al pago
+  localStorage.setItem('mss-apartado-hasta',Date.now()+10*60*1000);location.href='pago.html'};
+
+all();
+</script>
+</body>
+</html>
