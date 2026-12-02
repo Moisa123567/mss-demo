@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/base.css">
+<script src="js/qr-boleto.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
 <style>
 .bar{position:sticky;top:0;z-index:30;background:rgba(11,11,13,.97);border-bottom:1px solid var(--line)}
@@ -74,7 +75,7 @@
 
 <header class="bar">
   <div class="wrap">
-    <svg class="logo" viewBox="0 0 220 70" aria-label="MSS"><defs><linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F3F5"/><stop offset=".55" stop-color="#C9CCD1"/><stop offset="1" stop-color="#8A8D93"/></linearGradient></defs><path d="M4 46 L22 10 Q25 5 28 10 L40 32 L52 10 Q55 5 58 10 L76 46 L64 46 L55 28 L46 46 L34 46 L25 28 L16 46 Z" fill="url(#m)"/><text x="78" y="46" font-family="Barlow Condensed" font-weight="800" font-style="italic" font-size="50" fill="url(#m)">SS</text><text x="6" y="64" font-family="Barlow Condensed" font-weight="600" font-size="13.5" letter-spacing="4.2" fill="#C9CCD1">MUSIC STAR SHOW</text></svg>
+    <img class="logo" src="img/logo-mss.webp" alt="MSS Music Star Show" width="640" height="212">
     <span class="tag">Puerta</span>
     <div class="door"><b>Puerta 1</b>Cardenales · Fórum Majadas</div>
   </div>
@@ -118,42 +119,50 @@ const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){re
 const hora=d=>new Date(d).toLocaleTimeString('es-GT',{hour:'numeric',minute:'2-digit'});
 
 let log=load('mss-entradas',[]); // {t,codigo,ok,msg,detalle}
+// Boletos que ya entraron por ESTA puerta (cada teléfono-escáner lleva su lista)
+let puerta=load('mss-puerta',{});
+const X='<div class="ic"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg></div>';
+const V='<div class="ic"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg></div>';
 function stats(){
-  const bs=load('mss-boletos',[]);
-  $('#in').textContent=bs.filter(b=>b.entro).length;
-  $('#cin').textContent=bs.filter(b=>b.entro&&b.canal==='Cortesía').length;
+  const bs=load('mss-boletos',[]);puerta=load('mss-puerta',{});
+  $('#in').textContent=Object.keys(puerta).length;
+  $('#cin').textContent=Object.values(puerta).filter(x=>x.c==='Cortesía').length;
   $('#rej').textContent=log.filter(l=>!l.ok&&new Date(l.t).toDateString()===new Date().toDateString()).length;
   $('#log').innerHTML=log.length?log.slice(0,8).map(l=>`<div class="row"><span class="dot ${l.ok?'ok':'no'}"></span><div class="l"><b>${esc(l.msg)}</b><span>${esc(l.detalle)} · ${hora(l.t)}</span></div></div>`).join(''):'<p class="n" style="font-size:13px;color:var(--silver-d)">Todavía no ha entrado nadie.</p>';
-  // Boletos para probar sin tener otro teléfono
   const pend=bs.slice(-6).reverse();
-  $('#test').innerHTML=`<h2>Probar sin cámara</h2><p class="n">Para la demo: tocá un boleto comprado en este teléfono como si lo escanearas. Tocalo dos veces para ver qué pasa si alguien intenta entrar de nuevo.</p>`+
-    (pend.length?pend.map(b=>`<div class="row"><div class="l"><b>${esc(b.loc)} · Fila ${esc(b.fila)} · Asiento ${esc(b.asiento)}</b><span>${esc(b.codigo)} · ${esc(b.nombre)}${b.entro?' · ya entró':''}</span></div><button class="btn btn-ghost" type="button" data-sim="MSS|${esc(b.codigo)}|${esc(b.orden)}">Escanear</button></div>`).join(''):`<p class="n">Comprá un boleto en la demo (o generá una cortesía en el panel) y aparece aquí.</p>`)+
-    `<div class="row"><div class="l"><b>Boleto falso o de otro evento</b><span>Un código que no existe</span></div><button class="btn btn-ghost" type="button" data-sim="MSS|ZZ99XX|FALSO">Escanear</button></div>`;
+  $('#test').innerHTML=`<h2>Probar sin cámara</h2><p class="n">Para la demo: tocá un boleto comprado en este teléfono como si lo escanearas. Tocalo dos veces para ver qué pasa si alguien intenta entrar de nuevo. Con la cámara podés escanear boletos comprados en cualquier otro teléfono.</p>`+
+    (pend.length?pend.map(b=>`<div class="row"><div class="l"><b>${esc(b.loc)} · Fila ${esc(b.fila)} · Asiento ${esc(b.asiento)}</b><span>${esc(b.codigo)} · ${esc(b.nombre)}${puerta[b.codigo]?' · ya entró':''}</span></div><button class="btn btn-ghost" type="button" data-sim="${esc(qrPayload(b))}">Escanear</button></div>`).join(''):`<p class="n">Comprá un boleto en la demo (o generá una cortesía en el panel) y aparece aquí.</p>`)+
+    `<div class="row"><div class="l"><b>Boleto falso o copiado</b><span>Un QR con la firma alterada</span></div><button class="btn btn-ghost" type="button" data-sim="MSS1|ZZ99XX|FALSO|Black|B1|1|Falso|V|0000000">Escanear</button></div>`;
 }
 
 /* Validar un código */
 let busy=false;
 function validate(raw){
   if(busy)return;busy=true;
-  const code=(raw.startsWith('MSS|')?raw.split('|')[1]:raw).trim().toUpperCase();
-  const bs=load('mss-boletos',[]);const b=bs.find(x=>x.codigo===code);
+  const r=leerQR(raw),bs=load('mss-boletos',[]);
+  let b=r.ok?r.boleto:(r.codigo?bs.find(x=>x.codigo===r.codigo):null);
+  const local=b&&bs.find(x=>x.codigo===b.codigo);
+  if(local&&local.tipo)b={...b,tipo:local.tipo};
+  puerta=load('mss-puerta',{});
   let ok=false,html='',entry;
   if(!b){
-    html=`<div class="ic"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg></div><h1>No válido</h1><p>Este código no es de un boleto de este evento.</p><span class="tagc">Código ${esc(code||'vacío')}</span>`;
-    entry={msg:'No válido',detalle:'Código '+(code||'vacío')};
-  }else if(b.entro){
-    html=`<div class="ic"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg></div><h1>Ya entró</h1><p>Este boleto ya entró a las ${hora(b.entro).replace(/\.$/,'')}.</p><div class="seat">Fila ${esc(b.fila)} · Asiento ${esc(b.asiento)}</div><span class="tagc">${esc(b.nombre)}</span>`;
+    const c=r.codigo&&r.codigo.length<=8?r.codigo:'';
+    html=`${X}<h1>No válido</h1><p>${c?'Este código no es de un boleto de este evento.':'Este QR no es de MSS o fue alterado.'}</p>${c?`<span class="tagc">Código ${esc(c)}</span>`:''}`;
+    entry={msg:'No válido',detalle:c?'Código '+c:'QR no reconocido'};
+  }else if(puerta[b.codigo]){
+    html=`${X}<h1>Ya entró</h1><p>Este boleto ya entró a las ${hora(puerta[b.codigo].t).replace(/\.$/,'')}.</p><div class="seat">Fila ${esc(b.fila)} · Asiento ${esc(b.asiento)}</div><span class="tagc">${esc(b.nombre)}</span>`;
     entry={msg:'Ya había entrado',detalle:`${b.loc} · Fila ${b.fila} · Asiento ${b.asiento}`};
   }else{
-    ok=true;b.entro=new Date().toISOString();localStorage.setItem('mss-boletos',JSON.stringify(bs));
-    html=`<div class="ic"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg></div><h1>Bienvenido</h1><div class="seat">Fila ${esc(b.fila)} · Asiento ${esc(b.asiento)}</div><p>${esc(b.loc)} · ${esc(b.nombre)}</p>${b.canal==='Cortesía'?`<span class="tagc">Cortesía · ${esc(b.tipo||'')}</span>`:''}`;
+    ok=true;const t=new Date().toISOString();puerta[b.codigo]={t,c:b.canal};localStorage.setItem('mss-puerta',JSON.stringify(puerta));
+    if(local){local.entro=t;localStorage.setItem('mss-boletos',JSON.stringify(bs))}
+    html=`${V}<h1>Bienvenido</h1><div class="seat">Fila ${esc(b.fila)} · Asiento ${esc(b.asiento)}</div><p>${esc(b.loc)} · ${esc(b.nombre)}</p>${b.canal==='Cortesía'?`<span class="tagc">Cortesía${b.tipo?' · '+esc(b.tipo):''}</span>`:''}`;
     entry={msg:'Entró: '+b.nombre,detalle:`${b.loc} · Fila ${b.fila} · Asiento ${b.asiento}`};
   }
   log.unshift({t:new Date().toISOString(),ok,...entry});log=log.slice(0,200);localStorage.setItem('mss-entradas',JSON.stringify(log));
-  const r=$('#res');r.className='res show '+(ok?'ok':'no');r.innerHTML=html+'<small>Tocá para seguir</small>';r.focus();
+  const el=$('#res');el.className='res show '+(ok?'ok':'no');el.innerHTML=html+'<small>Tocá para seguir</small>';el.focus();
   navigator.vibrate?.(ok?120:[90,60,90,60,90]);
   stats();
-  clearTimeout(r._t);r._t=setTimeout(closeRes,ok?2200:3500);
+  clearTimeout(el._t);el._t=setTimeout(closeRes,ok?2200:3500);
 }
 function closeRes(){$('#res').className='res';busy=false;$('#code').value=''}
 $('#res').onclick=closeRes;

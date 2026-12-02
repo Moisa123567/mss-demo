@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/base.css">
+<script src="js/qr-boleto.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <style>
 .bar{position:sticky;top:0;z-index:30;background:rgba(11,11,13,.97);border-bottom:1px solid var(--line)}
@@ -39,7 +40,7 @@
 .t-top .ph::after{display:none}
 .t-top>*{position:relative}
 .t-brand{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.t-brand svg{height:22px;width:auto}
+.t-brand img{height:22px;width:auto}
 .t-brand span{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--silver-d)}
 .t-ev{font-family:var(--cond);font-weight:800;font-style:italic;text-transform:uppercase;font-size:34px;line-height:.9;color:var(--silver-l)}
 .t-when{font-size:14px;color:var(--silver);margin-top:8px;line-height:1.4}
@@ -73,7 +74,7 @@
 .chat{background:#121417;border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .chat-h{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#1A1D21;border-bottom:1px solid var(--line)}
 .chat-h .av{width:36px;height:36px;border-radius:50%;background:#0B0B0D;border:1px solid #3A3A42;display:flex;align-items:center;justify-content:center}
-.chat-h .av svg{width:26px;height:auto}
+.chat-h .av img{width:28px;height:auto}
 .chat-h b{display:block;font-size:15px;color:var(--silver-l);font-weight:600;line-height:1.2}
 .chat-h span{font-size:12px;color:var(--silver-d)}
 .chat-b{padding:16px 14px 18px}
@@ -105,7 +106,7 @@
 
 <header class="bar">
   <div class="wrap">
-    <a href="index.html" aria-label="MSS inicio"><svg class="logo" viewBox="0 0 220 70" aria-hidden="true"><defs><linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F3F5"/><stop offset=".55" stop-color="#C9CCD1"/><stop offset="1" stop-color="#8A8D93"/></linearGradient></defs><path d="M4 46 L22 10 Q25 5 28 10 L40 32 L52 10 Q55 5 58 10 L76 46 L64 46 L55 28 L46 46 L34 46 L25 28 L16 46 Z" fill="url(#m)"/><text x="78" y="46" font-family="Barlow Condensed" font-weight="800" font-style="italic" font-size="50" fill="url(#m)">SS</text><text x="6" y="64" font-family="Barlow Condensed" font-weight="600" font-size="13.5" letter-spacing="4.2" fill="#C9CCD1">MUSIC STAR SHOW</text></svg></a>
+    <a href="index.html" aria-label="MSS inicio"><img class="logo" src="img/logo-mss.webp" alt="MSS Music Star Show" width="640" height="212"></a>
     <a class="home" href="index.html">Ir a la cartelera</a>
   </div>
   <ol class="wrap steps" aria-label="Pasos de compra"><li>1. Asientos</li><li>2. Pago</li><li class="on" aria-current="step">3. Boleto</li></ol>
@@ -124,9 +125,9 @@ const params=new URLSearchParams(location.search);
 const orden=params.get('orden')||localStorage.getItem('mss-ultima-orden');
 const mine=all.filter(b=>b.orden===orden);
 
-const LOGO=document.querySelector('.bar .logo').outerHTML.replace('class="logo"','').replace('id="m"','id="m2"').replaceAll('url(#m)','url(#m2)');
+const LOGO=document.querySelector('.bar .logo').outerHTML.replace('class="logo"','');
 const qrSvg=(text,cell=5)=>{const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:cell,margin:0,scalable:true})};
-const qrText=b=>`MSS|${b.codigo}|${b.orden}`;
+const qrText=b=>qrPayload(b);
 
 if(!mine.length){
   $('#main').innerHTML=`<div class="empty"><h1>No encontramos tu boleto</h1><p>Si ya compraste, revisá el mensaje que te llegó al WhatsApp.</p><a class="btn btn-red" href="index.html">Ir a la cartelera</a></div>`;
@@ -143,7 +144,7 @@ if(!mine.length){
       <div class="tickets" id="tickets">${mine.map((b,i)=>`
         <article class="tix" aria-label="Boleto ${i+1} de ${mine.length}">
           <div class="t">
-            <div class="t-top"><div class="ph"></div>
+            <div class="t-top"><img class="ph" src="img/boleto-fondo.webp" alt="" width="1024" height="682">
               <div class="t-brand">${LOGO}<span>Boleto ${i+1} de ${mine.length}</span></div>
               <div class="t-ev">Cardenales de Nuevo León</div>
               <div class="t-when">Sábado 24 de abril de 2027 · 8:00 p. m.<br>Fórum Majadas, zona 11, Ciudad de Guatemala</div>
@@ -168,7 +169,7 @@ if(!mine.length){
     <section class="wa" aria-label="Así te llega al WhatsApp">
       <span class="eyebrow">Así te llega al WhatsApp</span>
       <div class="chat">
-        <div class="chat-h"><div class="av">${LOGO.replace('id="m2"','id="m3"').replaceAll('url(#m2)','url(#m3)')}</div><div><b>MSS Music Star Show</b><span>Boletos</span></div></div>
+        <div class="chat-h"><div class="av">${LOGO}</div><div><b>MSS Music Star Show</b><span>Boletos</span></div></div>
         <div class="chat-b"><div class="msg">
           <div class="thumb"><div class="mq">${qrSvg(qrText(b0),2)}</div><div><b>Cardenales de Nuevo León</b><span>${mine.length} ${mine.length===1?'boleto':'boletos'} · ${esc(b0.loc)} · Fila ${esc(b0.fila)}</span></div></div>
           <p>¡Hola, ${esc(first)}! Aquí ${mine.length===1?'está tu boleto':'están tus '+mine.length+' boletos'} para Cardenales de Nuevo León, sábado 24 de abril, 8:00 p. m., Fórum Majadas.</p>

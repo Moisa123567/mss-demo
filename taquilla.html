@@ -115,7 +115,7 @@ h2.s{font-family:var(--cond);font-weight:700;font-size:14px;letter-spacing:.14em
 
 <header class="bar">
   <div class="wrap">
-    <svg class="logo" viewBox="0 0 220 70" aria-label="MSS"><defs><linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F3F5"/><stop offset=".55" stop-color="#C9CCD1"/><stop offset="1" stop-color="#8A8D93"/></linearGradient></defs><path d="M4 46 L22 10 Q25 5 28 10 L40 32 L52 10 Q55 5 58 10 L76 46 L64 46 L55 28 L46 46 L34 46 L25 28 L16 46 Z" fill="url(#m)"/><text x="78" y="46" font-family="Barlow Condensed" font-weight="800" font-style="italic" font-size="50" fill="url(#m)">SS</text><text x="6" y="64" font-family="Barlow Condensed" font-weight="600" font-size="13.5" letter-spacing="4.2" fill="#C9CCD1">MUSIC STAR SHOW</text></svg>
+    <img class="logo" src="img/logo-mss.webp" alt="MSS Music Star Show" width="640" height="212">
     <span class="tag">Taquilla</span>
     <select class="punto" id="punto" aria-label="Punto de venta"><option>Auto Market Paiz, Salamá</option><option>Súper Tienda Paiz, San Juan</option></select>
   </div>
@@ -181,6 +181,7 @@ h2.s{font-family:var(--cond);font-weight:700;font-size:14px;letter-spacing:.14em
 <div class="toast" id="toast" role="status"></div>
 
 <script src="js/sala.js"></script>
+<script src="js/qr-boleto.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const fmt=n=>'Q'+Math.round(n).toLocaleString('en-US');
@@ -241,7 +242,7 @@ $('#cobrar').onclick=()=>{
   pick.forEach(s=>s.taken=true);
   const rec=+$('#rec').value||0,t=L.p*qty;
   $('#done-p').textContent=`${last.length} ${last.length===1?'boleto':'boletos'} ${L.n} · ${fmt(t)} en ${pm.toLowerCase()}${pm==='Efectivo'&&rec>t?' · vuelto '+fmt(rec-t):''} · Orden ${orden}`;
-  const qr=(b,c)=>{const q=qrcode(0,'M');q.addData(`MSS|${b.codigo}|${b.orden}`);q.make();return q.createSvgTag({cellSize:c,margin:0,scalable:true})};
+  const qr=(b,c)=>{const q=qrcode(0,'M');q.addData(qrPayload(b));q.make();return q.createSvgTag({cellSize:c,margin:0,scalable:true})};
   $('#tks').innerHTML=last.map(b=>`<div class="tk"><div class="q">${qr(b,2)}</div><div><b>${b.loc} · Fila ${b.fila} · Asiento ${b.asiento}</b><span>${esc(b.nombre)}</span></div><span class="c">${b.codigo}</span></div>`).join('');
   $('#print').innerHTML=last.map(b=>`<div class="pt"><p>MSS MUSIC STAR SHOW</p><h3>Cardenales de Nuevo León</h3><p>Sábado 24 de abril de 2027 · 8:00 p. m.</p><p>Fórum Majadas, zona 11</p><div class="big">${b.loc} · Fila ${b.fila} · Asiento ${b.asiento}</div><div class="qr">${qr(b,4)}</div><div class="code">${b.codigo}</div><p>${fmt(b.precio)} · ${esc(b.punto)} · Orden ${b.orden}</p></div>`).join('');
   const txt=`Tus boletos para Cardenales de Nuevo León · Sáb 24 abr 2027, 8:00 p. m. · Fórum Majadas\n`+last.map(b=>`${b.loc} · Fila ${b.fila} · Asiento ${b.asiento} · Código ${b.codigo}`).join('\n')+`\nMostrá el código en la entrada.`;
