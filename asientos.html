@@ -6,8 +6,8 @@
 <title>Escogé tus asientos · Cardenales de Nuevo León · MSS</title>
 <link rel="icon" href="img/logo-plata.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/v2.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/v2.css?v=4">
 <style>
 main{padding-bottom:170px}
 /* Mapa completo que hace zoom a la localidad */
@@ -24,10 +24,11 @@ main{padding-bottom:170px}
 .grid{display:grid;gap:6px;justify-content:center}
 .row{display:flex;align-items:center;gap:5px}
 .row .rl{width:22px;font-size:15px;font-weight:700;color:var(--ink2)}
-.st{width:40px;height:40px;border-radius:9px 9px 6px 6px;border:2px solid var(--ink);background:#fff;font-size:13px;font-weight:600;color:var(--ink);display:flex;align-items:center;justify-content:center;transition:transform .1s,background .12s}
+.st{width:40px;height:40px;font-family:Manrope,sans-serif;border-radius:9px 9px 6px 6px;border:2px solid var(--ink);background:#fff;font-size:13px;font-weight:600;color:var(--ink);display:flex;align-items:center;justify-content:center;transition:transform .1s,background .12s}
 .st:active{transform:scale(.92)}
 .st.taken{background:#E2DFD8;border-color:#E2DFD8;color:transparent;cursor:not-allowed}
-.st.sel{background:var(--ink);color:#fff}
+.st.sel{background:var(--ink);color:#fff;animation:pop .28s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
 .legend{display:flex;justify-content:center;gap:18px;font-size:15px;color:var(--ink2);margin:16px 0 4px}
 .legend span{display:flex;align-items:center;gap:7px}
 .legend i{width:18px;height:18px;border-radius:5px;border:2px solid var(--ink);display:inline-block}
@@ -58,11 +59,11 @@ main{padding-bottom:170px}
 </div></main>
 
 <div class="buy"><div class="in two">
-  <p class="pick" aria-live="polite"><span id="pk">Escogé 2 asientos</span><b class="num" id="tot">Q0</b></p>
+  <p class="pick" aria-live="polite"><span id="pk">Escogé 2 asientos</span></p>
   <button class="btn" id="go" type="button" disabled>Continuar</button>
 </div></div>
 
-<script src="js/datos.js?v=3"></script>
+<script src="js/datos.js?v=4"></script>
 <script>
 const $=s=>document.querySelector(s);
 const p=new URLSearchParams(location.search);
@@ -75,8 +76,8 @@ $('#zona').textContent=`${L.n} · ${L.zona.toLowerCase()} · sección del centro
 
 /* 1) Mapa completo del Fórum, luego zoom suave a la localidad */
 const Y={black:16,platinum:36,oro:56};
-$('#venue').innerHTML=`<svg viewBox="0 0 100 74" preserveAspectRatio="xMidYMid meet"><rect x="24" y="2" width="52" height="9" rx="2" fill="#111"/><text x="50" y="8.6" text-anchor="middle" font-size="5" fill="#fff" font-family="Barlow" font-weight="600" letter-spacing=".5">ESCENARIO</text>
-  ${ORDEN.map(k=>`<rect x="8" y="${Y[k]}" width="84" height="16" rx="3" fill="${k===loc?LOCS[k].color:'#DDD9D1'}" ${k===loc?'stroke="#111" stroke-width="1"':''}/><text x="50" y="${Y[k]+10}" text-anchor="middle" font-size="5.5" font-family="Barlow" font-weight="700" fill="${k===loc&&k!=='platinum'&&k!=='oro'?'#fff':'#111'}">${LOCS[k].n.toUpperCase()}</text>`).join('')}</svg>`;
+$('#venue').innerHTML=`<svg viewBox="0 0 100 74" preserveAspectRatio="xMidYMid meet"><rect x="24" y="2" width="52" height="9" rx="2" fill="#111"/><text x="50" y="8.6" text-anchor="middle" font-size="5" fill="#fff" font-family="Manrope" font-weight="600" letter-spacing=".5">ESCENARIO</text>
+  ${ORDEN.map(k=>`<rect x="8" y="${Y[k]}" width="84" height="16" rx="3" fill="${k===loc?LOCS[k].color:'#DDD9D1'}" ${k===loc?'stroke="#111" stroke-width="1"':''}/><text x="50" y="${Y[k]+10}" text-anchor="middle" font-size="5.5" font-family="Manrope" font-weight="700" fill="${k===loc&&k!=='platinum'&&k!=='oro'?'#fff':'#111'}">${LOCS[k].n.toUpperCase()}</text>`).join('')}</svg>`;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 setTimeout(()=>{
   const v=$('#venue'),cy=(Y[loc]+8)/74*100; // centro de la banda en %
@@ -91,14 +92,13 @@ function draw(){
   const faltan=qty-sel.length;
   if(!sel.length)$('#pk').textContent=`Escogé ${qty} ${qty===1?'asiento':'asientos'}`;
   else{const g={};sel.forEach(x=>(g[x.fila]??=[]).push(x.n));
-    $('#pk').innerHTML=`<b>${Object.entries(g).map(([f,a])=>`Fila ${f} · ${textoAsientos(a.sort((x,y)=>x-y))}`).join(' / ')}</b>${faltan>0?` · faltan ${faltan}`:''}`;}
-  $('#tot').textContent=fmt(L.p*qty);
+    $('#pk').innerHTML=`<b>${Object.entries(g).map(([f,a])=>`Fila ${f} · ${textoAsientos(a.sort((x,y)=>x-y))}`).join(' / ')} · ${fmt(L.p*sel.length)}</b>${faltan>0?` · faltan ${faltan}`:''}`;}
   $('#go').disabled=sel.length!==qty;$('#go').textContent=sel.length===qty?`Continuar · ${fmt(L.p*qty)}`:'Continuar';
 }
 $('#grid').addEventListener('click',e=>{const b=e.target.closest('.st:not(.taken)');if(!b)return;const f=b.dataset.f,n=+b.dataset.n;
   const i=sel.findIndex(x=>x.fila===f&&x.n===n);
   if(i>=0)sel.splice(i,1);else{if(sel.length>=qty){toast(`Ya escogiste ${qty}. Tocá uno tuyo para cambiarlo.`);return}sel.push({fila:f,n})}
-  draw()});
+  draw();document.querySelectorAll('.st.sel').forEach(x=>{if(!(x.dataset.f===f&&+x.dataset.n===n))x.style.animation='none'})});
 $('#go').onclick=()=>{if(sel.length!==qty)return;
   sel.sort((a,b)=>a.fila.localeCompare(b.fila)||a.n-b.n);
   save('mss2-seleccion',{loc,n:L.n,precio:L.p,qty,fila:sel[0].fila,asientos:sel.map(x=>x.n),det:sel,total:L.p*qty,hasta:Date.now()+10*60*1000,como:'mapa'});

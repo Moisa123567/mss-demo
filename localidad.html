@@ -6,18 +6,19 @@
 <title>Elegí tu localidad · Cardenales de Nuevo León · MSS</title>
 <link rel="icon" href="img/logo-plata.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/v2.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/v2.css?v=4">
 <style>
-main{padding-bottom:190px}
+main{padding-bottom:150px}
 .cards{display:grid;gap:10px}
-.card{display:grid;grid-template-columns:1fr 96px;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);border-radius:12px;padding:14px 14px 14px 16px;min-height:104px;background:#fff;position:relative}
+.card{display:grid;grid-template-columns:1fr 96px;gap:12px;align-items:center;text-align:left;border:1.5px solid var(--line);border-radius:12px;padding:14px 14px 14px 22px;min-height:108px;background:#fff;position:relative;overflow:visible;transition:border-color .15s,box-shadow .15s}
+.card .strip{position:absolute;left:0;top:0;bottom:0;width:8px;border-radius:12px 0 0 12px}
 .card[aria-checked="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 .card .nm{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700}
 .card .nm i{width:14px;height:14px;border-radius:3px;flex:0 0 auto}
 .card .z{font-size:15px;color:var(--ink2)}
 .card .pr{display:flex;align-items:baseline;gap:10px;margin-top:6px}
-.card .pr b{font-size:24px;font-weight:700}
+.card .pr b{font-family:'Big Shoulders Display';font-weight:800;font-size:34px;line-height:1}
 .card .pr small{font-size:14px;color:var(--ink2)}
 .card .pr small.few{color:var(--red);font-weight:600}
 .card svg{width:96px;height:auto}
@@ -27,7 +28,7 @@ h2.s{font-size:17px;font-weight:700;margin:26px 0 10px}
 .qty{display:flex;align-items:center;justify-content:space-between;border:1.5px solid var(--line);border-radius:12px;padding:8px}
 .qty button{width:56px;height:56px;border-radius:10px;background:var(--soft);font-size:28px;font-weight:500;color:var(--ink)}
 .qty button:disabled{opacity:.35;cursor:not-allowed}
-.qty output{font-size:30px;font-weight:700}
+.qty output{font-family:'Big Shoulders Display';font-size:40px;font-weight:800;line-height:1}
 .qty span{font-size:15px;color:var(--ink2)}
 .buy .two{display:grid;gap:8px}
 .buy .tot{display:flex;justify-content:space-between;font-size:15px;color:var(--ink2);margin-bottom:2px}
@@ -39,12 +40,12 @@ h2.s{font-size:17px;font-weight:700;margin:26px 0 10px}
 <header class="stepbar">
   <div class="in"><a class="back" href="evento.html" aria-label="Regresar al evento"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
     <div class="t"><b>Cardenales de Nuevo León</b><span>Sáb 24 abr 2027 · Fórum Majadas</span></div><span class="n">Paso 1 de 3</span></div>
-  <div class="progress" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+  <div class="progress" aria-hidden="true"><i class="now"></i><i></i><i></i></div>
 </header>
 
 <main><div class="in">
   <h1 class="title">Elegí tu localidad</h1>
-  <p class="sub">Después escogés tus asientos o te damos los mejores.</p>
+  <p class="sub">En el siguiente paso escogés tus asientos en el mapa.</p>
   <div class="cards" id="cards" role="radiogroup" aria-label="Localidad"></div>
 
   <h2 class="s" id="qlab">¿Cuántos boletos?</h2>
@@ -58,11 +59,10 @@ h2.s{font-size:17px;font-weight:700;margin:26px 0 10px}
 
 <div class="buy"><div class="in two">
   <p class="tot"><span id="tl">2 boletos Platinum</span><b class="num" id="tot">Q0</b></p>
-  <button class="btn" id="best" type="button">Darme los mejores</button>
-  <button class="btn-2" id="pick" type="button">Escoger mis asientos</button>
+  <button class="btn" id="pick" type="button">Escoger mis asientos</button>
 </div></div>
 
-<script src="js/datos.js?v=3"></script>
+<script src="js/datos.js?v=4"></script>
 <script>
 const $=s=>document.querySelector(s);
 const p=new URLSearchParams(location.search);
@@ -70,7 +70,7 @@ let loc=LOCS[p.get('loc')]?p.get('loc'):'platinum',qty=Math.min(MAX,Math.max(1,+
 
 function cards(){
   $('#cards').innerHTML=ORDEN.map(k=>{const L=LOCS[k],q=quedan(k);
-    return `<button type="button" class="card" role="radio" aria-checked="${k===loc}" data-k="${k}">
+    return `<button type="button" class="card" role="radio" aria-checked="${k===loc}" data-k="${k}"><span class="strip" style="background:${L.color}"></span>
       <div><span class="nm"><i style="background:${L.color}"></i>${L.n}</span><span class="z">${L.zona}</span>
       <div class="pr"><b class="num">${fmt(L.p)}</b><small class="num${q<300?' few':''}">${q<300?'Últimos '+nf(q):'Quedan '+nf(q)}</small></div></div>
       ${miniMapa(k)}<span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span></button>`}).join('');
@@ -80,15 +80,12 @@ function update(){
   $('#q').textContent=qty;$('#qtxt').textContent=qty===1?'boleto':'boletos';
   $('#qm').disabled=qty<=1;$('#qp').disabled=qty>=Math.min(MAX,quedan(loc));
   $('#tl').textContent=`${qty} ${qty===1?'boleto':'boletos'} ${L.n}`;$('#tot').textContent=fmt(L.p*qty);
-  const ok=!!mejores(loc,qty);$('#best').disabled=!ok;$('#pick').disabled=!ok;
+  const ok=!!mejores(loc,qty);$('#pick').disabled=!ok;
   $('#bad').hidden=ok;$('#bad').textContent=`No quedan ${qty} asientos juntos en ${L.n}. Probá con menos boletos u otra localidad.`;
 }
 $('#cards').addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;loc=b.dataset.k;qty=Math.min(qty,quedan(loc));cards();update()});
 $('#qm').onclick=()=>{qty--;update()};$('#qp').onclick=()=>{qty++;update()};
 
-$('#best').onclick=()=>{const m=mejores(loc,qty);if(!m)return;const L=LOCS[loc];
-  save('mss2-seleccion',{loc,n:L.n,precio:L.p,qty,fila:m.fila,asientos:m.asientos,total:L.p*qty,hasta:Date.now()+10*60*1000,como:'mejores'});
-  location.href='pago.html'};
 $('#pick').onclick=()=>{location.href=`asientos.html?loc=${loc}&q=${qty}`};
 cards();update();
 </script>

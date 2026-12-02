@@ -7,8 +7,8 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="img/logo-plata.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/v2.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/v2.css?v=4">
 <style>
 .top{background:var(--black);color:#fff}
 .top .in{display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 20px}
@@ -17,7 +17,7 @@
 main{padding-bottom:40px}
 .hi{font-size:16px;color:var(--ink2);margin-bottom:4px}
 .sum{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:1.5px solid var(--ink);padding-bottom:16px;margin:4px 0 22px}
-.sum b{font-family:'Barlow Condensed';font-weight:800;font-size:44px;line-height:1}
+.sum b{font-family:'Big Shoulders Display';font-weight:800;font-size:44px;line-height:1}
 .sum span{font-size:15px;color:var(--ink2);text-align:right}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tile{display:flex;flex-direction:column;justify-content:space-between;min-height:150px;padding:16px;border-radius:14px;background:var(--soft);text-decoration:none;color:var(--ink);border:1.5px solid transparent;transition:border-color .15s,transform .1s}
@@ -45,7 +45,7 @@ main{padding-bottom:40px}
   </nav>
   <p class="foot">Demo preparada por Excelente HN</p>
 </div></main>
-<script src="js/datos.js?v=3"></script>
+<script src="js/datos.js?v=4"></script>
 <script>
 const locs=ORDEN.map(k=>({...LOCS[k],sold:LOCS[k].cap-quedan(k)}));
 const total=locs.reduce((a,l)=>a+l.sold*l.p,0),sold=locs.reduce((a,l)=>a+l.sold,0);

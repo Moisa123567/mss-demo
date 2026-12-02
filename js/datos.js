@@ -46,5 +46,5 @@ function toast(t){let e=document.getElementById('toast');if(!e){e=document.creat
 function miniMapa(k){
   const band=(key,y,h)=>{const on=key===k;const c=on?LOCS[key].color:'#E7E4DD';
     return `<rect x="8" y="${y}" width="84" height="${h}" rx="3" fill="${c}" ${on&&key==='black'?'':''}/>${on?`<rect x="8" y="${y}" width="84" height="${h}" rx="3" fill="none" stroke="#111" stroke-width="1.5"/>`:''}`};
-  return `<svg viewBox="0 0 100 74" role="img" aria-label="${LOCS[k].n}: ${LOCS[k].zona.toLowerCase()}"><rect x="24" y="2" width="52" height="9" rx="2" fill="#111"/><text x="50" y="9" text-anchor="middle" font-size="6" fill="#fff" font-family="Barlow" font-weight="600" letter-spacing=".6">ESCENARIO</text>${band('black',16,16)}${band('platinum',36,16)}${band('oro',56,16)}</svg>`;
+  return `<svg viewBox="0 0 100 74" role="img" aria-label="${LOCS[k].n}: ${LOCS[k].zona.toLowerCase()}"><rect x="24" y="2" width="52" height="9" rx="2" fill="#111"/><text x="50" y="9" text-anchor="middle" font-size="6" fill="#fff" font-family="Manrope" font-weight="600" letter-spacing=".6">ESCENARIO</text>${band('black',16,16)}${band('platinum',36,16)}${band('oro',56,16)}</svg>`;
 }

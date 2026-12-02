@@ -1,27 +1,42 @@
-/* Estilo "cine" para la cartelera y la pantalla del evento.
-   Foto grande, iluminación dramática (viñeta con sombra, no degradado), mucho contraste, entrada suave. */
-body.cine{background:#050506;color:#F4F4F5}
-.cine .bar-top{position:absolute;top:0;left:0;right:0;z-index:5}
-.cine .bar-top .in{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 20px;max-width:1100px}
+/* "Póster de concierto de cine" — cartelera y pantalla del evento.
+   Foto real a todo lo ancho, oscurecida abajo con sombra (no degradado), grano de película sutil,
+   acercamiento lento (1 → 1.05 en 8 s) y título que sube en 0.6 s. Un solo color fuerte: rojo MSS. */
+body.cine{background:#070708;color:#F2F2F3}
+.cine .bar-top{position:relative;z-index:5;background:#070708}
+.cine .bar-top .in{display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 20px;max-width:1280px}
 .cine .bar-top img{height:26px;width:auto}
-.cine .bar-top a{color:#fff;font-weight:500;font-size:16px;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.cine .bar-top a{color:#fff;font-weight:600;font-size:15px;text-decoration:none;min-height:44px;display:flex;align-items:center}
 
+/* Foto: en celular, completa a lo ancho (sin cortar caras) */
 .shot{position:relative;overflow:hidden;background:#000}
-.shot img{width:100%;height:100%;object-fit:cover;filter:contrast(1.18) brightness(.82) saturate(1.05);transform:scale(1.06);opacity:0;animation:cine-in 1.4s cubic-bezier(.2,.7,.2,1) forwards}
-.shot::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 140px 50px #000,inset 0 -90px 60px -30px #000;pointer-events:none}
-@keyframes cine-in{to{opacity:1;transform:scale(1)}}
+.shot img{display:block;width:100%;height:auto;filter:contrast(1.12) brightness(.9);animation:slowzoom 8s ease-out forwards;transform-origin:50% 35%}
+.shot::before,.art::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.09;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.shot::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;box-shadow:inset 0 -70px 50px -20px #070708,inset 0 0 80px 10px rgba(0,0,0,.55)}
+@keyframes slowzoom{from{transform:scale(1)}to{transform:scale(1.05)}}
 
-.rise{opacity:0;transform:translateY(14px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
-.d1{animation-delay:.35s}.d2{animation-delay:.5s}.d3{animation-delay:.65s}.d4{animation-delay:.8s}
+.rise{opacity:0;transform:translateY(18px);animation:rise .6s cubic-bezier(.2,.7,.2,1) forwards}
+.d1{animation-delay:.15s}.d2{animation-delay:.25s}.d3{animation-delay:.4s}.d4{animation-delay:.55s}
 @keyframes rise{to{opacity:1;transform:none}}
 
-.cine .kick{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.04em;color:#111;background:#F4F4F5;border-radius:4px;padding:4px 10px}
-.cine h1{font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;line-height:.92;letter-spacing:-.005em;color:#fff}
-.cine .muted{color:#B9BBC1}
-.cine .btn-line{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border:1.5px solid #F4F4F5;border-radius:10px;color:#fff;font-weight:600;font-size:17px;text-decoration:none;background:transparent}
+.cine .kick{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#111;background:#F2F2F3;border-radius:3px;padding:4px 9px}
+.cine h1{font-family:'Big Shoulders Display',sans-serif;font-weight:900;text-transform:uppercase;line-height:.86;letter-spacing:.005em;color:#fff}
+.cine .muted{color:#A9ABB2}
+.cine .btn-line{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border:1.5px solid #F2F2F3;border-radius:10px;color:#fff;font-weight:700;font-size:16px;text-decoration:none;background:transparent}
 .cine .btn-line:hover{background:#17171A}
 .cine .foot{color:#8A8D93}
 .cine .foot a{color:#C9CCD1}
 .cine :focus-visible{outline-color:#fff}
 
-@media (prefers-reduced-motion:reduce){.shot img,.rise{animation:none;opacity:1;transform:none}}
+/* Computadora: 2 columnas — arte completo a la izquierda, info y botón a la derecha */
+.stage-2{display:block}
+.stage-2 .art{display:none}
+@media (min-width:900px){
+  .stage-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;max-width:1280px;margin:0 auto;padding:24px 40px 48px;min-height:calc(100vh - 60px)}
+  .stage-2 .shot.mobile{display:none}
+  .stage-2 .art{display:block;position:relative;overflow:hidden;border-radius:6px;height:min(calc(100vh - 110px),820px);aspect-ratio:4/5;width:auto;max-width:100%;justify-self:end}
+  .stage-2 .art img{width:100%;height:100%;object-fit:contain;background:#000;animation:slowzoom 8s ease-out forwards}
+}
+@media (min-width:1600px){.stage-2{gap:80px}}
+
+@media (prefers-reduced-motion:reduce){.shot img,.art img,.rise{animation:none!important;opacity:1!important;transform:none!important}}

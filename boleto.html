@@ -6,99 +6,173 @@
 <title>Tu boleto · Cardenales de Nuevo León · MSS</title>
 <link rel="icon" href="img/logo-plata.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/v2.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/v2.css?v=4">
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-<script src="js/qr-boleto.js?v=3"></script>
+<script src="js/qr-boleto.js?v=4"></script>
 <style>
-.ok{display:flex;align-items:center;gap:10px;font-size:16px;margin-bottom:14px}
-.ok i{width:28px;height:28px;border-radius:50%;background:var(--ok);color:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
-.ok b{font-weight:700}
-.tix{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:0 20px}
+.stepbar{position:relative} /* aquí no se queda pegada: así nunca tapa el QR */
+main{padding-bottom:40px}
+.ok{display:flex;align-items:center;gap:12px;font-size:16px;margin-bottom:16px}
+.ok i{width:34px;height:34px;border-radius:50%;background:var(--ok);color:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.ok svg path{stroke-dasharray:24;stroke-dashoffset:0}
+.nuevo .ok i{animation:okpop .35s cubic-bezier(.3,1.6,.5,1) both}
+.nuevo .ok svg path{animation:draw .35s ease-out .25s both}
+@keyframes okpop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes draw{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+
+/* Carrusel (celular) */
+.car{position:relative}
+.tix{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;padding:2px 0 6px}
 .tix::-webkit-scrollbar{display:none}
-.tk{flex:0 0 100%;scroll-snap-align:center;background:var(--black);color:#fff;border-radius:16px;overflow:hidden}
-.tk .hd{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 0}
+.tix.drag{cursor:grabbing;scroll-snap-type:none}
+.tk{flex:0 0 100%;scroll-snap-align:center;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;user-select:none}
+.nuevo .tk{animation:print .4s cubic-bezier(.2,.7,.2,1) .2s both}
+@keyframes print{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.tk .hd{background:var(--black);color:#fff;padding:14px 16px 16px}
+.tk .hd .top{display:flex;justify-content:space-between;align-items:center}
 .tk .hd img{height:20px;width:auto}
-.tk .hd span{font-size:14px;color:#C9CCD1}
-.tk h1{font-size:30px;padding:10px 16px 4px}
-.tk .when{font-size:15px;color:#C9CCD1;padding:0 16px 14px}
+.tk .hd span{font-size:13px;color:#C9CCD1}
+.tk h2{font-family:'Big Shoulders Display';font-weight:900;font-size:34px;line-height:.9;text-transform:uppercase;margin-top:10px}
+.tk .when{font-size:14px;color:#C9CCD1;margin-top:6px}
 .tk .band{height:8px}
-.tk .qrw{background:#fff;padding:22px 16px 16px;text-align:center;color:var(--ink)}
-.qr{width:min(78vw,300px);aspect-ratio:1;margin:0 auto}
-.qr svg{width:100%;height:100%}
-.code{font-size:22px;font-weight:700;letter-spacing:.24em;margin-top:10px}
-.qrw p{font-size:15px;color:var(--ink2)}
-.seat{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:6px;padding:14px 16px;background:#fff;color:var(--ink);border-top:1px dashed #CFCBC2}
-.seat small{display:block;font-size:13px;font-weight:600;color:var(--ink2)}
-.seat b{display:block;font-size:24px;font-weight:700}
-.who{display:flex;justify-content:space-between;gap:10px;padding:0 16px 16px;background:#fff;color:var(--ink);font-size:15px}
+.tk .qrw{padding:22px 18px 14px;text-align:center}
+.qr{width:min(100%,280px);aspect-ratio:1;margin:0 auto;background:#fff;padding:10px}
+.qr svg{width:100%;height:100%;display:block}
+.code{font-family:'Big Shoulders Display';font-weight:800;font-size:26px;letter-spacing:.22em;margin-top:8px}
+.qrw p{font-size:14px;color:var(--ink2)}
+.seat{display:grid;grid-template-columns:1.7fr .8fr .9fr;gap:6px;padding:14px 18px;border-top:1.5px dashed var(--line)}
+.seat small{display:block;font-size:12px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.05em}
+.seat b{display:block;font-family:'Big Shoulders Display';font-weight:800;font-size:30px;line-height:1;white-space:nowrap}
+.who{display:flex;justify-content:space-between;gap:10px;padding:0 18px 14px;font-size:14px}
 .who span{color:var(--ink2)}
-.dots{display:flex;justify-content:center;gap:6px;margin-top:12px;font-size:14px;color:var(--ink2);align-items:center}
-.dots i{width:8px;height:8px;border-radius:50%;background:#CFCBC2}
-.dots i.on{background:var(--ink)}
-.acts{display:grid;grid-template-columns:1fr 1.45fr;gap:10px}
-.acts .btn-2{white-space:nowrap;font-size:16px;min-height:56px}
-.btn-dark{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border-radius:10px;background:var(--ink);color:#fff;font-weight:600;font-size:17px;text-decoration:none}
+.pass{display:block;width:calc(100% - 36px);margin:0 18px 16px;min-height:48px;border:1.5px solid var(--ink);border-radius:10px;font-weight:700;font-size:15px;background:#fff}
+.nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px}
+.arw{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;background:#fff}
+.arw:disabled{opacity:.3;cursor:default}
+.dots{display:flex;gap:4px}
+.dots button{width:28px;height:28px;display:flex;align-items:center;justify-content:center}
+.dots button i{width:9px;height:9px;border-radius:50%;background:#CFCAC0;transition:width .2s,background .2s}
+.dots button[aria-current="true"] i{background:var(--ink);width:22px;border-radius:5px}
+
+.acts{display:grid;gap:10px;margin-top:22px}
+.wallet{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wb{min-height:58px;border-radius:10px;background:var(--ink);color:#fff;font-weight:700;font-size:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;padding:6px 10px}
+.wb small{font-size:12px;font-weight:600;color:#C9CCD1}
+.more{display:grid;gap:10px}
 .empty{text-align:center;padding:40px 0}
+
+@media (min-width:900px){
+  .in.wide{max-width:1180px}
+  .tix{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,360px));justify-content:center;overflow:visible;cursor:default;gap:18px}
+  .tk{flex:none}
+  .nav{display:none}
+  .acts{max-width:560px;margin:26px auto 0}
+}
 </style>
 </head>
 <body>
 <header class="stepbar">
   <div class="in"><a class="back" href="index.html" aria-label="Ir a la cartelera"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
-    <div class="t"><b>Tu boleto</b><span>Cardenales de Nuevo León</span></div><span class="n">Paso 3 de 3</span></div>
+    <div class="t"><b>Tus boletos</b><span>Cardenales de Nuevo León</span></div><span class="n">Paso 3 de 3</span></div>
   <div class="progress" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></div>
 </header>
 
-<main><div class="in" id="main"></div></main>
-<div class="buy" id="buy" hidden><div class="in acts">
-  <button class="btn-dark" type="button" id="save"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3"/></svg>Guardar</button>
-  <a class="btn-2" id="wa" target="_blank" rel="noopener">Mandar por WhatsApp</a>
-</div></div>
+<main><div class="in wide" id="main"></div></main>
 
-<script src="js/datos.js?v=3"></script>
+<script src="js/datos.js?v=4"></script>
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const orden=new URLSearchParams(location.search).get('orden')||localStorage.getItem('mss2-ultima');
+const P=new URLSearchParams(location.search);
+const orden=P.get('orden')||localStorage.getItem('mss2-ultima');
 const mine=load('mss2-boletos',[]).filter(b=>b.orden===orden);
 const COL={Black:'#111',Platinum:'#AEB8C6',Oro:'#C9A24A'};
-const qrSvg=b=>{const q=qrcode(0,'M');q.addData(qrPayload(b));q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})};
+const qrSvg=b=>{const q=qrcode(0,'M');q.addData(qrPayload(b));q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})};
+if(P.get('nuevo'))document.body.classList.add('nuevo');
 
 if(!mine.length){
-  $('#main').innerHTML='<div class="empty"><h1 class="title">No encontramos boletos</h1><p class="sub">Cuando comprés, tu boleto aparece aquí y te llega al WhatsApp.</p><a class="btn" href="index.html">Ir al evento</a></div>';
+  $('#main').innerHTML='<div class="empty"><h1 class="title">No encontramos boletos</h1><p class="sub">Cuando comprés, tus boletos aparecen aquí y te llegan al WhatsApp.</p><a class="btn" href="index.html">Ir a la cartelera</a></div>';
 }else{
-  const b0=mine[0];
-  $('#main').innerHTML=`<p class="ok"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></i><span><b>¡Listo, ${esc(b0.nombre.split(' ')[0])}!</b> También te lo mandamos al WhatsApp.</span></p>
-  <div class="tix" id="tix">${mine.map((b,i)=>`<article class="tk" aria-label="Boleto ${i+1} de ${mine.length}">
-    <div class="hd"><img src="img/logo-plata.webp" alt="MSS" width="640" height="212"><span>Boleto ${i+1} de ${mine.length}</span></div>
-    <h1>Cardenales de Nuevo León</h1><p class="when">${EVENTO.corta} · ${EVENTO.lugar}</p>
-    <div class="band" style="background:${COL[b.loc]}"></div>
-    <div class="qrw"><div class="qr" role="img" aria-label="Código QR del boleto">${qrSvg(b)}</div><div class="code num">${esc(b.codigo)}</div><p>Mostrá este código en la entrada</p></div>
-    <div class="seat"><div><small>Localidad</small><b>${esc(b.loc)}</b></div><div><small>Fila</small><b>${esc(b.fila)}</b></div><div><small>Asiento</small><b class="num">${esc(b.asiento)}</b></div></div>
-    <div class="who"><span>A nombre de</span><b>${esc(b.nombre)}</b></div></article>`).join('')}</div>
-  ${mine.length>1?`<div class="dots" aria-hidden="true">${mine.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}<span id="cnt">&nbsp;1 de ${mine.length} · deslizá</span></div>`:''}
+  const b0=mine[0],many=mine.length>1;
+  $('#main').innerHTML=`<p class="ok"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></i><span><b>¡Listo, ${esc(b0.nombre.split(' ')[0])}!</b> ${many?'Tus '+mine.length+' boletos':'Tu boleto'} también ${many?'te llegaron':'te llegó'} al WhatsApp.</span></p>
+  <div class="car"><div class="tix" id="tix" tabindex="0" aria-label="Boletos. Usá las flechas para pasar.">${mine.map((b,i)=>`
+    <article class="tk" aria-label="Boleto ${i+1} de ${mine.length}">
+      <div class="hd"><div class="top"><img src="img/logo-plata.webp" alt="MSS" width="640" height="212"><span>Boleto ${i+1} de ${mine.length}</span></div>
+        <h2>Cardenales de Nuevo León</h2><p class="when">${EVENTO.corta} · ${EVENTO.lugar}</p></div>
+      <div class="band" style="background:${COL[b.loc]}"></div>
+      <div class="qrw"><div class="qr" role="img" aria-label="Código QR del boleto">${qrSvg(b)}</div><div class="code">${esc(b.codigo)}</div><p>Mostrá este código en la entrada</p></div>
+      <div class="seat"><div><small>Localidad</small><b>${esc(b.loc)}</b></div><div><small>Fila</small><b>${esc(b.fila)}</b></div><div><small>Asiento</small><b class="num">${esc(b.asiento)}</b></div></div>
+      <div class="who"><span>A nombre de</span><b>${esc(b.nombre)}</b></div>
+      ${many?`<button class="pass" type="button" data-pass="${i}">Pasarle este boleto a alguien</button>`:''}
+    </article>`).join('')}</div>
+    ${many?`<div class="nav"><button class="arw" type="button" id="prev" aria-label="Boleto anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m15 6-6 6 6 6"/></svg></button>
+      <div class="dots" id="dots">${mine.map((_,i)=>`<button type="button" data-go="${i}" aria-label="Ver boleto ${i+1}" aria-current="${i===0}"><i></i></button>`).join('')}</div>
+      <button class="arw" type="button" id="next" aria-label="Boleto siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 6 6 6-6 6"/></svg></button></div>`:''}
+  </div>
+  <div class="acts">
+    <div class="wallet"><button class="wb" type="button" data-wallet="Apple Wallet"><small>Agregar a</small>Apple Wallet</button><button class="wb" type="button" data-wallet="Google Wallet"><small>Agregar a</small>Google Wallet</button></div>
+    <button class="btn-2" type="button" id="wa">Mandar por WhatsApp</button>
+    <div class="more"><button class="btn-2" type="button" id="cal">Agregar al calendario</button><button class="btn-2" type="button" id="save">Guardar imagen</button></div>
+  </div>
   <p class="foot">Demo preparada por Excelente HN</p>`;
-  $('#buy').hidden=false;
-  const tx=$('#tix'),cur=()=>Math.round(tx.scrollLeft/(tx.firstElementChild.offsetWidth+12));
-  if(mine.length>1)tx.addEventListener('scroll',()=>{const i=cur();document.querySelectorAll('.dots i').forEach((d,j)=>d.classList.toggle('on',j===i));$('#cnt').innerHTML=`&nbsp;${i+1} de ${mine.length} · deslizá`},{passive:true});
-  $('#wa').href='https://wa.me/?text='+encodeURIComponent(`Boletos para Cardenales de Nuevo León · ${EVENTO.corta} · ${EVENTO.lugar}\n`+mine.map(b=>`${b.loc} · Fila ${b.fila} · Asiento ${b.asiento} · Código ${b.codigo}`).join('\n'));
 
-  // Guardar: dibuja el boleto en una imagen del tamaño de una historia
-  $('#save').onclick=async()=>{
-    const b=mine[cur()]||b0;await document.fonts.ready;const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
-    x.fillStyle='#0B0B0D';x.fillRect(0,0,W,H);
-    x.fillStyle='#fff';x.font='800 96px "Barlow Condensed"';x.fillText('CARDENALES',80,220);x.fillText('DE NUEVO LEÓN',80,315);
-    x.fillStyle='#C9CCD1';x.font='500 40px Barlow';x.fillText(EVENTO.corta,80,390);x.fillText(EVENTO.lugar,80,445);
-    x.fillStyle=COL[b.loc];x.fillRect(0,500,W,16);
-    x.fillStyle='#fff';x.fillRect(0,516,W,H-516);
-    const q=qrcode(0,'M');q.addData(qrPayload(b));q.make();const n=q.getModuleCount(),cs=Math.floor(720/n),ox=(W-cs*n)/2,oy=600;
-    x.fillStyle='#111';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect(ox+k*cs,oy+r*cs,cs,cs);
-    x.textAlign='center';x.font='700 60px Barlow';x.fillText(b.codigo.split('').join(' '),W/2,oy+cs*n+100);
-    x.fillStyle='#5A5852';x.font='500 38px Barlow';x.fillText('Mostrá este código en la entrada',W/2,oy+cs*n+160);
-    x.fillStyle='#111';x.font='700 64px Barlow';x.fillText(`${b.loc} · Fila ${b.fila} · Asiento ${b.asiento}`,W/2,H-230);
-    x.fillStyle='#5A5852';x.font='500 36px Barlow';x.fillText('A nombre de '+b.nombre,W/2,H-160);
-    const a=document.createElement('a');a.download=`boleto-cardenales-${b.fila}${b.asiento}.png`;a.href=c.toDataURL('image/png');a.click();toast('Boleto guardado');
-  };
+  /* ---- Carrusel: flechas, puntos, teclado y arrastre con el mouse ---- */
+  const tx=$('#tix'),W=()=>tx.firstElementChild.offsetWidth+14;
+  const cur=()=>Math.max(0,Math.min(mine.length-1,Math.round(tx.scrollLeft/W())));
+  const goTo=i=>{i=Math.max(0,Math.min(mine.length-1,i));tx.scrollTo({left:i*W(),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+  const sync=()=>{if(!many)return;const i=cur();document.querySelectorAll('#dots button').forEach((d,j)=>d.setAttribute('aria-current',j===i));$('#prev').disabled=i===0;$('#next').disabled=i===mine.length-1};
+  if(many){
+    $('#prev').onclick=()=>goTo(cur()-1);$('#next').onclick=()=>goTo(cur()+1);
+    $('#dots').addEventListener('click',e=>{const d=e.target.closest('[data-go]');if(d)goTo(+d.dataset.go)});
+    let st;tx.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(sync,80)},{passive:true});
+    if('onscrollend' in tx)tx.addEventListener('scrollend',sync);
+    addEventListener('keydown',e=>{if(e.key==='ArrowRight')goTo(cur()+1);if(e.key==='ArrowLeft')goTo(cur()-1)});
+    let down=false,x0=0,s0=0,moved=false;
+    tx.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||getComputedStyle(tx).display==='grid')return;down=true;moved=false;x0=e.clientX;s0=tx.scrollLeft;tx.classList.add('drag')});
+    addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-x0;if(Math.abs(dx)>4)moved=true;tx.scrollLeft=s0-dx});
+    addEventListener('pointerup',()=>{if(!down)return;down=false;tx.classList.remove('drag');goTo(Math.round(tx.scrollLeft/W()))});
+    tx.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
+    sync();
+  }
+
+  /* ---- Imagen del boleto (para WhatsApp y para guardar) ---- */
+  async function ticketPNG(b){
+    await document.fonts.ready;const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+    x.fillStyle='#F4F1EA';x.fillRect(0,0,W,H);
+    x.fillStyle='#0B0B0D';x.fillRect(0,0,W,520);
+    x.fillStyle='#fff';x.font='900 120px "Big Shoulders Display"';x.fillText('CARDENALES',80,230);x.fillText('DE NUEVO LEÓN',80,345);
+    x.fillStyle='#C9CCD1';x.font='600 40px Manrope';x.fillText(EVENTO.corta,80,425);x.fillText(EVENTO.lugar,80,478);
+    x.fillStyle=COL[b.loc];x.fillRect(0,520,W,18);
+    const q=qrcode(0,'M');q.addData(qrPayload(b));q.make();const n=q.getModuleCount(),cs=Math.floor(700/n),ox=(W-cs*n)/2,oy=640;
+    x.fillStyle='#fff';x.fillRect(ox-40,oy-40,cs*n+80,cs*n+80);x.fillStyle='#111';
+    for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect(ox+k*cs,oy+r*cs,cs,cs);
+    x.textAlign='center';x.font='800 70px "Big Shoulders Display"';x.fillText(b.codigo.split('').join(' '),W/2,oy+cs*n+120);
+    x.fillStyle='#55524B';x.font='600 36px Manrope';x.fillText('Mostrá este código en la entrada',W/2,oy+cs*n+180);
+    x.fillStyle='#111';x.font='800 84px "Big Shoulders Display"';x.fillText(`${b.loc.toUpperCase()} · FILA ${b.fila} · ASIENTO ${b.asiento}`,W/2,H-210);
+    x.fillStyle='#55524B';x.font='600 36px Manrope';x.fillText('A nombre de '+b.nombre,W/2,H-140);
+    return new Promise(r=>c.toBlob(r,'image/png'));
+  }
+  const texto=list=>`Boletos para Cardenales de Nuevo León · ${EVENTO.corta} · ${EVENTO.lugar}\n`+list.map(b=>`${b.loc} · Fila ${b.fila} · Asiento ${b.asiento} · Código ${b.codigo}`).join('\n')+`\nMostrá el QR en la entrada.`;
+  // Compartir: en el celular manda la IMAGEN del QR + el texto (se escoge WhatsApp). Si no se puede, baja la imagen y abre WhatsApp con el texto.
+  async function compartir(list){
+    try{
+      const files=await Promise.all(list.map(async b=>new File([await ticketPNG(b)],`boleto-cardenales-${b.fila}${b.asiento}.png`,{type:'image/png'})));
+      if(navigator.canShare&&navigator.canShare({files})){await navigator.share({files,text:texto(list),title:'Boletos Cardenales de Nuevo León'});return}
+      files.forEach(f=>{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click()});
+      toast('Imagen guardada. Adjuntala en el chat de WhatsApp.');
+      setTimeout(()=>open('https://wa.me/?text='+encodeURIComponent(texto(list)),'_blank'),600);
+    }catch(e){if(e&&e.name!=='AbortError')open('https://wa.me/?text='+encodeURIComponent(texto(list)),'_blank')}
+  }
+  $('#wa').onclick=()=>compartir(mine);
+  document.addEventListener('click',e=>{const p=e.target.closest('[data-pass]');if(p)compartir([mine[+p.dataset.pass]])});
+  $('#save').onclick=async()=>{const b=mine[many?cur():0];const blob=await ticketPNG(b);const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`boleto-cardenales-${b.fila}${b.asiento}.png`;a.click();toast('Boleto guardado')};
+  document.querySelectorAll('[data-wallet]').forEach(w=>w.onclick=()=>toast(`Demo: en el sistema real el boleto se agrega a ${w.dataset.wallet}.`));
+  // Calendario: archivo .ics (sábado 24 abr 2027, 8:00 p. m. hora de Guatemala = 02:00 UTC del 25)
+  $('#cal').onclick=()=>{const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MSS//Boletos//ES','BEGIN:VEVENT','UID:'+orden+'@mss','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',
+    'DTSTART:20270425T020000Z','DTEND:20270425T060000Z','SUMMARY:Cardenales de Nuevo León','LOCATION:Fórum Majadas, zona 11, Ciudad de Guatemala',
+    'DESCRIPTION:'+mine.map(b=>`${b.loc} Fila ${b.fila} Asiento ${b.asiento}`).join(' / ')+'. Mostrá el QR en la entrada.','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='cardenales-de-nuevo-leon.ics';a.click();toast('Abrí el archivo para agregarlo a tu calendario')};
 }
 </script>
 </body>

@@ -6,8 +6,8 @@
 <title>Pagar · Cardenales de Nuevo León · MSS</title>
 <link rel="icon" href="img/logo-plata.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/v2.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/v2.css?v=4">
 <style>
 .hold{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;color:var(--ink2);margin-bottom:14px}
 .hold b{color:var(--ink);font-weight:700}
@@ -38,7 +38,8 @@ h2.s{font-size:17px;font-weight:700;margin:24px 0 10px}
 .demo{font-size:14px;color:var(--ink2);background:var(--soft);border-radius:8px;padding:8px 12px;margin-bottom:12px}
 .dl{display:flex;justify-content:space-between;padding:8px 0;font-size:16px}
 .dl .free{color:var(--ok);font-weight:700}
-.dl.total{border-top:1.5px solid var(--ink);margin-top:6px;padding-top:12px;font-weight:700;font-size:20px}
+.dl.total{border-top:1.5px solid var(--ink);margin-top:6px;padding-top:12px;font-weight:700;font-size:20px;align-items:baseline}
+.dl.total .num{font-family:'Big Shoulders Display';font-weight:800;font-size:38px;line-height:1}
 .trust{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--ink2);margin-top:14px}
 .trust svg{flex:0 0 18px;margin-top:2px;color:var(--ink)}
 .trust b{color:var(--ink)}
@@ -52,7 +53,7 @@ h2.s{font-size:17px;font-weight:700;margin:24px 0 10px}
 <header class="stepbar">
   <div class="in"><a class="back" href="localidad.html" aria-label="Regresar a localidad"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
     <div class="t"><b>Pagar</b><span>Cardenales de Nuevo León</span></div><span class="n">Paso 2 de 3</span></div>
-  <div class="progress" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></div>
+  <div class="progress" aria-hidden="true"><i class="on"></i><i class="now"></i><i></i></div>
 </header>
 
 <main><div class="in" id="main">
@@ -75,7 +76,9 @@ h2.s{font-size:17px;font-weight:700;margin:24px 0 10px}
       <div class="f" id="f-cvv"><label for="cvv">CVV</label><input class="inp num" id="cvv" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4"><p class="em">3 o 4 números.</p></div>
     </div>
 
-    <h2 class="s">Total</h2>
+    <div class="f"><label for="cuotas">¿En cuotas?</label><select class="inp" id="cuotas"><option value="1">Un solo pago</option><option value="3">3 cuotas con tarjeta</option><option value="6">6 cuotas con tarjeta</option><option value="10">10 cuotas con tarjeta</option></select><p class="hint" id="cuota-t">Las cuotas dependen de tu banco.</p></div>
+
+    <h2 class="s">Resumen</h2>
     <div class="dl"><span id="dl-b">Boletos</span><span class="num" id="dl-sub">Q0</span></div>
     <div class="dl"><span>Cargo por servicio</span><span class="num">Q0</span></div>
     <div class="dl"><span>Envío por WhatsApp</span><span class="free">Gratis</span></div>
@@ -87,7 +90,7 @@ h2.s{font-size:17px;font-weight:700;margin:24px 0 10px}
 
 <div class="buy" id="buy"><div class="in"><button class="btn" id="pay" type="submit" form="form"><span class="spin" aria-hidden="true"></span><span id="pay-t">Pagar</span></button></div></div>
 
-<script src="js/datos.js?v=3"></script>
+<script src="js/datos.js?v=4"></script>
 <script>
 const $=s=>document.querySelector(s);
 const sel=load('mss2-seleccion',null);
@@ -104,6 +107,9 @@ if(!sel||!sel.hasta||sel.hasta<Date.now()){
   $('#sum').innerHTML=`<i style="background:${L.color}"></i><div class="l"><b>${L.n} · ${filasTxt}</b><span>${asTxt} · ${sel.qty} × ${fmt(sel.precio)}</span></div><a href="localidad.html?loc=${sel.loc}">Cambiar</a>`;
   $('#dl-b').textContent=`${sel.qty} ${sel.qty===1?'boleto':'boletos'}`;
   $('#dl-sub').textContent=fmt(sel.total);$('#dl-tot').textContent=fmt(sel.total);$('#pay-t').textContent='Pagar '+fmt(sel.total);
+
+  // Cuotas (solo visual en la demo)
+  $('#cuotas').onchange=()=>{const c=+$('#cuotas').value;$('#cuota-t').textContent=c>1?`${c} cuotas de ${fmt(sel.total/c)}. Las cuotas dependen de tu banco.`:'Las cuotas dependen de tu banco.'};
 
   // Contador discreto
   const iv=setInterval(tick,1000);tick();
@@ -139,7 +145,7 @@ if(!sel||!sel.hasta||sel.hasta<Date.now()){
       save('mss2-boletos',load('mss2-boletos',[]).concat(nuevos));
       save('mss2-vendidos',load('mss2-vendidos',[]).concat(nuevos.map(x=>x.id)));
       localStorage.setItem('mss2-ultima',orden);localStorage.removeItem('mss2-seleccion');
-      location.href='boleto.html?orden='+encodeURIComponent(orden);
+      location.href='boleto.html?orden='+encodeURIComponent(orden)+'&nuevo=1';
     },1500);
   }
   $('#form').addEventListener('submit',e=>{e.preventDefault();if(valid(['nombre','wa','correo','num','exp','cvv']))pagar('Tarjeta')});

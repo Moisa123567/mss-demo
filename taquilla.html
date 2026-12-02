@@ -7,10 +7,10 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="img/logo-plata.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/v2.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/v2.css?v=4">
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-<script src="js/qr-boleto.js?v=3"></script>
+<script src="js/qr-boleto.js?v=4"></script>
 <style>
 main{padding-bottom:130px}
 .punto{width:100%;height:50px;border:1.5px solid #CFCBC2;border-radius:10px;padding:0 12px;font:inherit;font-size:16px;font-weight:600;background:#fff;margin-bottom:6px}
@@ -52,7 +52,7 @@ h2.s{font-size:17px;font-weight:700;margin:18px 0 10px}
 .tk b{display:block;font-size:17px}
 .tk span{font-size:14px;color:var(--ink2);letter-spacing:.1em}
 #print{display:none}
-@media print{body>*:not(#print){display:none!important}#print{display:block}.pt{width:72mm;margin:0 auto 6mm;text-align:center;font-family:Barlow,sans-serif;page-break-after:always}.pt h3{font-family:'Barlow Condensed';font-size:20pt;text-transform:uppercase;margin:2mm 0}.pt .q{width:46mm;height:46mm;margin:2mm auto}.pt .q svg{width:100%;height:100%}.pt b{font-size:14pt}}
+@media print{body>*:not(#print){display:none!important}#print{display:block}.pt{width:72mm;margin:0 auto 6mm;text-align:center;font-family:Manrope,sans-serif;page-break-after:always}.pt h3{font-family:'Big Shoulders Display';font-size:20pt;text-transform:uppercase;margin:2mm 0}.pt .q{width:46mm;height:46mm;margin:2mm auto}.pt .q svg{width:100%;height:100%}.pt b{font-size:14pt}}
 </style>
 </head>
 <body>
@@ -81,7 +81,7 @@ h2.s{font-size:17px;font-weight:700;margin:18px 0 10px}
 <div class="buy"><div class="in"><button class="btn" id="go" type="button">Cobrar</button></div></div>
 <div id="print"></div>
 
-<script src="js/datos.js?v=3"></script>
+<script src="js/datos.js?v=4"></script>
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

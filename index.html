@@ -11,44 +11,48 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="icon" href="img/logo-plata.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/v2.css?v=3"><link rel="stylesheet" href="css/cine.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/v2.css?v=4"><link rel="stylesheet" href="css/cine.css?v=4">
 <style>
-.hero .shot{height:62svh;min-height:380px;max-height:640px}
-.hero .shot img{object-position:center 22%}
-.hero .txt{position:relative;margin-top:-90px;padding:0 20px 8px;z-index:2}
-.hero h1{font-size:52px;margin:12px 0 12px}
-.hero .when{font-size:17px;line-height:1.45}
-.hero .when b{color:#fff}
-.hero .price{display:flex;align-items:baseline;gap:8px;margin:18px 0 14px}
-.hero .price span{font-size:16px}
-.hero .price b{font-size:28px;font-weight:700}
-.sec{padding:30px 20px 0}
-.sec h2{font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#B9BBC1;margin-bottom:12px}
-.ev{border:1px solid #26262B;border-radius:14px;overflow:hidden;background:#0E0E10;margin-bottom:12px}
-.ev .shot{height:180px}
-.ev .shot img{animation-delay:.3s}
+.info{padding:6px 20px 8px;position:relative;z-index:2}
+.info h1{font-size:64px;margin:14px 0 14px}
+.info .when{font-size:16px;line-height:1.5}
+.info .when b{color:#fff;font-weight:700}
+.price{display:flex;align-items:baseline;gap:8px;margin:20px 0 14px}
+.price b{font-family:'Big Shoulders Display';font-weight:800;font-size:36px;color:#fff}
+.sec{padding:34px 20px 0;max-width:1280px;margin:0 auto}
+.sec h2{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#A9ABB2;margin-bottom:12px}
+.evs{display:grid;gap:12px}
+.ev{border:1px solid #232327;border-radius:12px;overflow:hidden;background:#0E0E10}
+.ev .shot img{animation:none}
 .ev .b{padding:16px}
-.ev .tag{display:inline-block;font-size:13px;font-weight:700;color:#111;background:#E0B95B;border-radius:4px;padding:3px 8px}
-.ev h3{font-family:'Barlow Condensed';font-weight:800;font-size:28px;line-height:.95;text-transform:uppercase;color:#fff;margin:10px 0 6px}
-.ev p{font-size:16px;color:#B9BBC1}
+.ev .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#111;background:#E0B95B;border-radius:3px;padding:3px 8px}
+.ev h3{font-family:'Big Shoulders Display';font-weight:900;font-size:34px;line-height:.9;text-transform:uppercase;color:#fff;margin:10px 0 6px}
+.ev p{font-size:15px;color:#A9ABB2}
 .zones{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 14px}
-.zones span{font-size:14px;font-weight:600;color:#E4E4E7;border:1px solid #3A3A42;border-radius:999px;padding:4px 12px}
-.ok{font-size:16px;color:#7FD39B;font-weight:600;min-height:54px;display:flex;align-items:center}
-@media (min-width:900px){.hero .txt{max-width:900px;margin:-120px auto 0}.hero h1{font-size:72px}.sec{max-width:900px;margin:0 auto}.evs{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+.zones span{font-size:13px;font-weight:700;color:#E4E4E7;border:1px solid #3A3A42;border-radius:999px;padding:4px 12px}
+.ok{font-size:15px;color:#7FD39B;font-weight:700;min-height:54px;display:flex;align-items:center}
+@media (min-width:900px){
+  .info{padding:0}
+  .info h1{font-size:clamp(84px,7.4vw,140px)}
+  .info .btn{max-width:420px}
+  .evs{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+  .sec{padding:10px 40px 0}
+}
 </style>
 </head>
 <body class="cine">
 <header class="bar-top"><div class="in"><img src="img/logo-plata.webp" alt="MSS Music Star Show" width="640" height="212"><a href="boleto.html">Mis boletos</a></div></header>
 
-<section class="hero" aria-labelledby="h-car">
-  <div class="shot"><img src="img/grupo.webp" alt="Cardenales de Nuevo León" width="1600" height="921" fetchpriority="high"></div>
-  <div class="txt in">
+<section class="stage-2" aria-labelledby="h-car">
+  <div class="shot mobile"><img src="img/grupo.webp" alt="Cardenales de Nuevo León" width="1600" height="921" fetchpriority="high"></div>
+  <div class="art"><img src="img/poster.webp" alt="Cardenales de Nuevo León, por primera vez en Ciudad de Guatemala" width="1080" height="1350"></div>
+  <div class="info">
     <span class="kick rise d1">Por primera vez en Guatemala</span>
     <h1 id="h-car" class="rise d2">Cardenales de Nuevo León</h1>
-    <p class="when muted rise d3"><b>Sábado 24 de abril de 2027 · 8:00 p. m.</b><br>Fórum Majadas, zona 11 · Asientos numerados</p>
+    <p class="when muted rise d3"><b>Sábado 24 de abril de 2027 · 8:00 p. m.</b><br>Fórum Majadas, zona 11</p>
     <div class="rise d4">
-      <p class="price"><span class="muted">Desde</span><b class="num">Q450</b><span class="muted">· precio final</span></p>
+      <p class="price"><span class="muted">Desde</span><b class="num">Q450</b><span class="muted">precio final</span></p>
       <a class="btn" href="evento.html">Ver boletos</a>
     </div>
   </div>
@@ -72,9 +76,8 @@
   <div style="height:30px"></div>
 </section>
 
-<script src="js/datos.js?v=3"></script>
+<script src="js/datos.js?v=4"></script>
 <script>
-// Eventos creados desde el panel (Crear evento) aparecen aquí como "Próximamente"
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 load('mss2-eventos',[]).forEach(e=>{
   const f=e.fecha?new Date(e.fecha+'T12:00').toLocaleDateString('es-GT',{day:'numeric',month:'long',year:'numeric'}):'Fecha por anunciar';
