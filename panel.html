@@ -3,571 +3,102 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Panel MSS · Boletos</title>
+<title>Panel MSS · Cardenales de Nuevo León</title>
 <meta name="robots" content="noindex">
+<link rel="icon" href="img/logo-plata.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=20261201b">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/v2.css?v=2">
 <style>
-body{padding-bottom:84px}
-/* Encabezado */
-.ph-bar{position:sticky;top:0;z-index:30;background:rgba(11,11,13,.97);border-bottom:1px solid var(--line)}
-.ph-bar .wrap{display:flex;align-items:center;gap:12px;height:60px}
-.ph-bar .logo{height:26px;width:auto}
-.ph-bar .tag{font-family:var(--cond);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--silver-d);border-left:1px solid var(--line);padding-left:12px}
-.ph-bar .who{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--silver-d);text-align:right;line-height:1.2}
-.ph-bar .who b{display:block;color:var(--silver-l);font-weight:600;font-size:14px}
-.av{width:36px;height:36px;border-radius:50%;background:var(--s2);border:1px solid #3A3A42;display:flex;align-items:center;justify-content:center;font-family:var(--cond);font-weight:700;color:var(--silver-l)}
-.who .txt{display:none}
-
-/* Navegación: abajo en celular, a la izquierda en compu */
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#111114;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
-.nav button{flex:1;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:500;color:var(--silver-d)}
-.nav button svg{width:22px;height:22px}
-.nav button[aria-current="page"]{color:var(--silver-l)}
-.nav button[aria-current="page"] svg{color:var(--silver-l)}
-.nav .extra{display:none}
-
-main{padding-top:20px}
-.view{display:none}
-.view.on{display:block}
-.vh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px;flex-wrap:wrap}
-.vh h1{font-family:var(--cond);font-weight:800;font-style:italic;text-transform:uppercase;font-size:32px;line-height:1;color:var(--silver-l)}
-.vh p{font-size:14px;color:var(--silver-d);margin-top:4px}
-.btn-sm{min-height:44px;padding:0 16px;font-size:15px}
-.btn-silver{background:var(--silver-l);color:var(--bg)}
-.btn-silver:hover{background:#fff}
-
-/* Filtro de evento */
-.filters{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
-.sel{height:44px;background:var(--s1);border:1px solid #3A3A42;border-radius:8px;color:var(--silver-l);font:inherit;font-size:15px;padding:0 36px 0 12px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23C9CCD1' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
-.live{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--silver-d);height:44px}
-.live i{width:8px;height:8px;border-radius:50%;background:#2FB463}
-
-/* Tarjetas y cifras */
-.card{background:var(--s1);border:1px solid var(--line);border-radius:10px;padding:16px}
-.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.kpi small{display:block;font-size:13px;color:var(--silver-d);margin-bottom:6px}
-.kpi b{display:block;font-family:var(--cond);font-weight:700;font-size:30px;line-height:1;color:var(--silver-l)}
-.kpi span{display:block;font-size:12px;color:var(--silver-d);margin-top:6px}
-.kpi.hero{grid-column:1/-1}
-.kpi.hero b{font-size:44px}
-.up{color:#7FD39B!important}
-
-.grid2{display:grid;gap:12px}
-.ch-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:14px}
-.ch-h h2{font-family:var(--cond);font-weight:700;font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:var(--silver-l)}
-.ch-h span{font-size:12px;color:var(--silver-d)}
-.ch-h .new{font-family:var(--cond);font-weight:700;font-size:11px;letter-spacing:.12em;color:var(--bg);background:var(--silver-l);border-radius:3px;padding:2px 6px}
-
-/* Barras horizontales */
-.hb{display:flex;flex-direction:column;gap:14px}
-.hb-row{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;position:relative;cursor:default}
-.hb-name{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--silver);font-weight:500}
-.hb-name i{width:12px;height:12px;border-radius:3px;flex:0 0 auto}
-.hb-val{font-size:14px;color:var(--silver-l);font-weight:600;text-align:right}
-.hb-val small{color:var(--silver-d);font-weight:400;margin-left:6px}
-.hb-track{grid-column:1/-1;height:10px;background:#232328;border-radius:0 4px 4px 0;overflow:hidden}
-.hb-fill{height:100%;background:var(--silver);border-radius:0 4px 4px 0;transition:width .5s cubic-bezier(.2,.7,.2,1)}
-.hb-row:hover .hb-fill{background:var(--silver-l)}
-.hb-cap{grid-column:1/-1;font-size:12px;color:var(--silver-d);margin-top:-2px}
-.note{font-size:13px;color:var(--silver-d);margin-top:14px;padding-top:12px;border-top:1px solid var(--line);line-height:1.45}
-.note b{color:var(--silver);font-weight:600}
-
-/* Línea por día */
-.line-wrap{position:relative}
-.line-wrap svg{display:block;width:100%;height:200px;overflow:visible}
-.tip{position:absolute;pointer-events:none;background:var(--silver-l);color:var(--bg);font-size:13px;font-weight:600;border-radius:6px;padding:6px 9px;white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .1s}
-.tip small{display:block;font-weight:500;color:#4A4D53;font-size:11px}
-.tbl-t{margin-top:10px;font-size:13px;color:var(--silver);text-decoration:underline;text-underline-offset:3px;min-height:44px}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
-th{font-size:12px;font-weight:600;color:var(--silver-d);text-transform:uppercase;letter-spacing:.06em}
-td{color:var(--silver)}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-
-/* Últimas ventas */
-.sale{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
-.sale:first-of-type{border-top:0}
-.sale .l{flex:1;min-width:0;line-height:1.3}
-.sale .l b{display:block;font-size:14px;color:var(--silver-l);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sale .l span{font-size:12px;color:var(--silver-d)}
-.sale .r{text-align:right;line-height:1.3}
-.sale .r b{display:block;font-size:14px;color:var(--silver-l)}
-.sale .r span{font-size:12px;color:var(--silver-d)}
-.pill{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;padding:2px 8px;border-radius:999px;background:var(--s2);border:1px solid #34343B;color:var(--silver)}
-
-/* Listas (eventos, promos, cortesías, usuarios) */
-.list{display:flex;flex-direction:column;gap:10px}
-.item{background:var(--s1);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;gap:14px;align-items:flex-start}
-.item .ic{width:44px;height:44px;border-radius:8px;background:var(--s2);display:flex;align-items:center;justify-content:center;flex:0 0 auto;color:var(--silver)}
-.item .ic svg{width:22px;height:22px}
-.item .b{flex:1;min-width:0}
-.item h3{font-family:var(--cond);font-weight:700;font-size:20px;text-transform:uppercase;color:var(--silver-l);line-height:1.1}
-.item p{font-size:14px;color:var(--silver-d);margin-top:4px;line-height:1.4}
-.item .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.st{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
-.st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-.st.on{background:#15291D;color:#7FD39B}
-.st.soon{background:#2A2412;color:#E0B95B}
-.st.off{background:var(--s2);color:var(--silver-d)}
-.prog{height:6px;background:#232328;border-radius:3px;margin-top:12px;overflow:hidden}
-.prog i{display:block;height:100%;background:var(--silver)}
-.prog-l{display:flex;justify-content:space-between;font-size:12px;color:var(--silver-d);margin-top:6px}
-
-/* Hoja / modal para crear */
-.sheet-bg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.7);display:none}
-.sheet-bg.show{display:block}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--s1);border-top:1px solid var(--line);border-radius:16px 16px 0 0;max-height:92svh;overflow-y:auto;transform:translateY(105%);transition:transform .25s cubic-bezier(.2,.7,.2,1)}
-.sheet.show{transform:none}
-.sheet-h{position:sticky;top:0;background:var(--s1);display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line);z-index:2}
-.sheet-h h2{font-family:var(--cond);font-weight:800;font-style:italic;text-transform:uppercase;font-size:24px;color:var(--silver-l)}
-.x{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--silver)}
-.x:hover{background:var(--s2)}
-.sheet-b{padding:16px 16px 24px}
-.sheet-f{position:sticky;bottom:0;background:var(--s1);padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
-.f{margin-bottom:14px}
-.f>label,.f>.lb{display:block;font-size:14px;font-weight:500;color:var(--silver);margin-bottom:6px}
-.in{width:100%;height:48px;background:var(--bg);border:1px solid #3A3A42;border-radius:8px;padding:0 12px;font:inherit;font-size:16px;color:var(--silver-l)}
-.in:focus{outline:none;border-color:var(--silver-l)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.opts{display:grid;gap:8px}
-.opt{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid #3A3A42;border-radius:10px;cursor:pointer}
-.opt input{margin-top:3px;width:18px;height:18px;accent-color:#E8E9EC;flex:0 0 auto}
-.opt b{display:block;font-size:15px;color:var(--silver-l);font-weight:600}
-.opt span{font-size:13px;color:var(--silver-d);line-height:1.4}
-.opt:has(input:checked){border-color:var(--silver-l);background:var(--s2)}
-.locrow{display:grid;grid-template-columns:1.4fr 1fr 1fr 44px;gap:6px;margin-bottom:6px;align-items:center}
-.locrow .in{height:44px;font-size:15px}
-.locrow-h{display:grid;grid-template-columns:1.4fr 1fr 1fr 44px;gap:6px;font-size:12px;color:var(--silver-d);margin-bottom:4px}
-.add{font-size:14px;color:var(--silver);min-height:44px;display:inline-flex;align-items:center;gap:6px}
-.promo-types{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
-.pt{border:1px solid #3A3A42;border-radius:10px;padding:12px;text-align:left;min-height:84px}
-.pt b{display:block;font-family:var(--cond);font-weight:700;font-size:18px;text-transform:uppercase;color:var(--silver-l)}
-.pt span{font-size:12px;color:var(--silver-d);line-height:1.35;display:block;margin-top:2px}
-.pt[aria-pressed="true"]{border-color:var(--silver-l);background:var(--s2)}
-.preview{background:var(--bg);border:1px dashed #3A3A42;border-radius:8px;padding:12px;font-size:14px;color:var(--silver);margin-top:4px}
-.preview b{color:var(--silver-l)}
-
-.codes{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.codes a{font-family:var(--cond);font-weight:700;letter-spacing:.12em;font-size:14px;color:var(--silver-l);background:var(--s2);border:1px solid #34343B;border-radius:6px;padding:6px 10px;min-height:36px;display:inline-flex;align-items:center}
-.codes a:hover{border-color:var(--silver)}
-
-.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);opacity:0;z-index:80;background:var(--silver-l);color:var(--bg);font-weight:600;font-size:14px;padding:10px 16px;border-radius:8px;transition:.2s;pointer-events:none;max-width:90vw;text-align:center}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-[hidden]{display:none!important}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-
-@media (min-width:600px){.kpis{grid-template-columns:repeat(4,1fr)}.kpi.hero{grid-column:auto}.kpi.hero b{font-size:30px}}
-@media (min-width:1000px){
-  body{padding-bottom:0;padding-left:232px}
-  .ph-bar{margin-left:-232px;padding-left:232px}
-  .who .txt{display:block}
-  .nav{top:0;bottom:0;right:auto;width:232px;flex-direction:column;border-top:0;border-right:1px solid var(--line);padding:76px 12px 16px;gap:2px;z-index:31}
-  .nav button{flex:0 0 auto;min-height:48px;flex-direction:row;justify-content:flex-start;gap:12px;padding:0 14px;font-size:15px;border-radius:8px}
-  .nav button:hover{background:var(--s2)}
-  .nav button[aria-current="page"]{background:var(--s2)}
-  .nav .extra{display:flex;margin-top:auto;flex-direction:column;gap:2px}
-  .mob-links{display:none}
-  .nav .extra a{min-height:44px;display:flex;align-items:center;gap:12px;padding:0 14px;font-size:14px;color:var(--silver-d);border-radius:8px}
-  .nav .extra a:hover{background:var(--s2);color:var(--silver-l)}
-  .grid2{grid-template-columns:1fr 1fr}
-  .grid2 .wide{grid-column:1/-1}
-  .sheet{left:auto;top:0;width:480px;max-height:none;border-radius:0;border-left:1px solid var(--line);transform:translateX(105%)}
-  .sheet.show{transform:none}
-  .toast{bottom:24px}
+.top{background:var(--black);color:#fff}
+.top .in{display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 20px;max-width:900px}
+.top img{height:24px;width:auto}
+.top a{color:#fff;font-size:15px;font-weight:500;text-decoration:none;min-height:44px;display:flex;align-items:center}
+main .in{max-width:900px}
+.ev{font-size:16px;color:var(--ink2);margin-bottom:18px}
+.hero{border-bottom:1.5px solid var(--ink);padding-bottom:18px;margin-bottom:22px}
+.hero small{display:block;font-size:15px;font-weight:600;color:var(--ink2)}
+.hero b{display:block;font-family:'Barlow Condensed';font-weight:800;font-size:56px;line-height:1}
+.hero span{font-size:16px;color:var(--ink2)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:26px}
+.k{background:var(--soft);border-radius:12px;padding:14px 16px}
+.k small{display:block;font-size:14px;font-weight:600;color:var(--ink2)}
+.k b{display:block;font-size:28px;font-weight:700;margin-top:2px}
+.k span{font-size:14px;color:var(--ink2)}
+h2{font-size:18px;font-weight:700;margin-bottom:4px}
+.h2s{font-size:15px;color:var(--ink2);margin-bottom:14px}
+.block{margin-bottom:30px}
+.bar{margin-bottom:16px}
+.bar .r{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+.bar .r b{display:flex;align-items:center;gap:8px;font-size:17px}
+.bar .r b i{width:12px;height:12px;border-radius:3px}
+.bar .r span{font-size:16px;font-weight:600}
+.bar .r span small{font-weight:400;color:var(--ink2);margin-left:6px}
+.track{height:12px;background:#ECE9E2;border-radius:0 4px 4px 0;overflow:hidden}
+.fill{height:100%;background:var(--ink);border-radius:0 4px 4px 0;transition:width .5s}
+.bar .cap{font-size:14px;color:var(--ink2);margin-top:5px}
+.new{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;color:#fff;background:var(--red);border-radius:4px;padding:2px 7px;margin-left:6px;vertical-align:2px}
+.tip{font-size:15px;color:var(--ink2);background:var(--soft);border-radius:10px;padding:12px 14px;margin-top:6px}
+.tip b{color:var(--ink)}
+.more{font-size:15px;color:var(--ink2);border-top:1px solid var(--line);padding-top:16px}
+@media (min-width:860px){
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  .kpis{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
 <body>
+<header class="top"><div class="in"><img src="img/logo-plata.webp" alt="MSS Music Star Show" width="640" height="212"><a href="index.html">Ver como comprador</a></div></header>
 
-<header class="ph-bar">
-  <div class="wrap">
-    <img class="logo" src="img/logo-mss.webp" alt="MSS Music Star Show" width="640" height="212">
-    <span class="tag">Panel</span>
-    <div class="who"><div class="txt"><b>Amado Paiz</b>Administrador</div><div class="av" aria-label="Amado Paiz, Administrador">AP</div></div>
-  </div>
-</header>
+<main><div class="in">
+  <h1 class="title">Ventas</h1>
+  <p class="ev">Cardenales de Nuevo León · Sáb 24 abr 2027 · Fórum Majadas</p>
 
-<nav class="nav" aria-label="Secciones del panel">
-  <button data-v="resumen" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Resumen</button>
-  <button data-v="eventos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Eventos</button>
-  <button data-v="promos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="8" cy="8" r="1.5"/></svg>Promos</button>
-  <button data-v="cortesias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M12 8S10 3 7.5 3a2.5 2.5 0 0 0 0 5M12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>Cortesías</button>
-  <button data-v="usuarios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg>Usuarios</button>
-  <div class="extra">
-    <a href="taquilla.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9h18v10H3zM3 9l2-5h14l2 5M8 14h8"/></svg>Taquilla</a>
-    <a href="escaner.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></svg>Escáner de entrada</a>
-    <a href="index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h18M13 5l7 7-7 7"/></svg>Ver como comprador</a>
-  </div>
-</nav>
-
-<main class="wrap">
-
-<!-- ===== RESUMEN ===== -->
-<section class="view on" id="v-resumen" aria-labelledby="h-res">
-  <div class="vh"><div><h1 id="h-res">Resumen</h1><p id="today"></p></div></div>
-  <div class="filters">
-    <select class="sel" aria-label="Evento"><option>Cardenales de Nuevo León · 24 abr 2027</option></select>
-    <span class="live"><i></i>Se actualiza con cada venta</span>
-  </div>
-  <div class="filters mob-links"><a class="btn btn-ghost btn-sm" href="taquilla.html">Abrir taquilla</a><a class="btn btn-ghost btn-sm" href="escaner.html">Abrir escáner</a></div>
+  <div class="hero"><small>Total vendido</small><b class="num" id="total">Q0</b><span id="total-s"></span></div>
 
   <div class="kpis">
-    <div class="card kpi hero"><small>Total vendido</small><b class="num" id="k-total">Q0</b><span id="k-total-s"></span></div>
-    <div class="card kpi"><small>Vendido hoy</small><b class="num" id="k-hoy">Q0</b><span id="k-hoy-s"></span></div>
-    <div class="card kpi"><small>Boletos disponibles</small><b class="num" id="k-disp">0</b><span id="k-disp-s"></span></div>
-    <div class="card kpi"><small>Cortesías</small><b class="num" id="k-cort">0</b><span>No suman al total</span></div>
+    <div class="k"><small>Vendido hoy</small><b class="num" id="hoy">Q0</b><span id="hoy-s"></span></div>
+    <div class="k"><small>Boletos disponibles</small><b class="num" id="disp">0</b><span id="disp-s"></span></div>
   </div>
 
-  <div class="grid2">
-    <div class="card">
-      <div class="ch-h"><h2>Ventas por canal</h2><span class="new">NUEVO</span></div>
-      <div class="hb" id="ch-canal" role="list"></div>
-      <p class="note"><b>De dónde vienen tus compradores.</b> Cada enlace que publicás en TikTok, Instagram o Facebook lleva su marca, y la taquilla se registra sola. Así sabés qué red vende más.</p>
-    </div>
-    <div class="card">
-      <div class="ch-h"><h2>Ventas por localidad</h2><span>boletos vendidos</span></div>
-      <div class="hb" id="ch-loc" role="list"></div>
-    </div>
-    <div class="card wide">
-      <div class="ch-h"><h2>Boletos vendidos por día</h2><span>últimos 14 días</span></div>
-      <div class="line-wrap" id="ch-dia"><div class="tip" id="tip"></div></div>
-      <button class="tbl-t" type="button" id="tbl-btn" aria-expanded="false">Ver como tabla</button>
-      <div id="tbl" hidden></div>
-    </div>
-    <div class="card wide">
-      <div class="ch-h"><h2>Últimas ventas</h2><span id="last-n"></span></div>
-      <div id="sales"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== EVENTOS ===== -->
-<section class="view" id="v-eventos" aria-labelledby="h-ev">
-  <div class="vh"><div><h1 id="h-ev">Eventos</h1><p>Tus eventos y cómo van las ventas.</p></div><button class="btn btn-silver btn-sm" type="button" data-open="s-evento">+ Crear evento</button></div>
-  <div class="list" id="ev-list"></div>
-</section>
-
-<!-- ===== PROMOCIONES ===== -->
-<section class="view" id="v-promos" aria-labelledby="h-pr">
-  <div class="vh"><div><h1 id="h-pr">Promociones</h1><p>2x1, descuentos, combos y preventas.</p></div><button class="btn btn-silver btn-sm" type="button" data-open="s-promo">+ Crear promoción</button></div>
-  <div class="list" id="pr-list"></div>
-</section>
-
-<!-- ===== CORTESÍAS ===== -->
-<section class="view" id="v-cortesias" aria-labelledby="h-co">
-  <div class="vh"><div><h1 id="h-co">Cortesías</h1><p>Boletos sin costo para patrocinadores, prensa y artistas.</p></div><button class="btn btn-silver btn-sm" type="button" data-open="s-cort">+ Generar cortesías</button></div>
-  <div class="list" id="co-list"></div>
-</section>
-
-<!-- ===== USUARIOS ===== -->
-<section class="view" id="v-usuarios" aria-labelledby="h-us">
-  <div class="vh"><div><h1 id="h-us">Usuarios</h1><p>Quién entra al sistema y qué puede hacer.</p></div><button class="btn btn-silver btn-sm" type="button" data-open="s-user">+ Agregar usuario</button></div>
-  <div class="list" id="us-list"></div>
-</section>
-</main>
-
-<!-- ===== HOJAS PARA CREAR ===== -->
-<div class="sheet-bg" id="sheet-bg"></div>
-
-<form class="sheet" id="s-evento" role="dialog" aria-modal="true" aria-labelledby="se-t" novalidate>
-  <div class="sheet-h"><h2 id="se-t">Crear evento</h2><button type="button" class="x" data-close aria-label="Cerrar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
-  <div class="sheet-b">
-    <div class="f"><label for="e-nom">Nombre del evento</label><input class="in" id="e-nom" required value="Festival Grupero SalamáFer 2027"></div>
-    <div class="two"><div class="f"><label for="e-fec">Fecha</label><input class="in" id="e-fec" type="date" required></div><div class="f"><label for="e-hor">Hora</label><input class="in" id="e-hor" type="time" value="18:00"></div></div>
-    <div class="f"><label for="e-lug">Lugar</label><input class="in" id="e-lug" value="Estadio San Juan, Salamá, Baja Verapaz"></div>
-    <div class="f"><span class="lb">Formato</span>
-      <div class="opts">
-        <label class="opt"><input type="radio" name="fmt" value="zonas" checked><div><b>Zonas / mesas</b><span>La gente compra por zona, sin número de asiento. Para festivales, palenques y conciertos de pie.</span></div></label>
-        <label class="opt"><input type="radio" name="fmt" value="asientos"><div><b>Asientos numerados</b><span>Cada boleto tiene fila y asiento. Para teatros y salones como el Fórum Majadas.</span></div></label>
-      </div>
-    </div>
-    <div class="f"><span class="lb">Localidades</span>
-      <div class="locrow-h"><span>Nombre</span><span>Precio (Q)</span><span>Cupo</span><span></span></div>
+  <div class="cols">
+    <section class="block" aria-labelledby="h-loc">
+      <h2 id="h-loc">Por localidad</h2><p class="h2s">Qué parte de cada localidad ya se vendió</p>
       <div id="locs"></div>
-      <button type="button" class="add" id="add-loc">+ Agregar localidad</button>
-    </div>
+    </section>
+    <section class="block" aria-labelledby="h-can">
+      <h2 id="h-can">Por canal <span class="new">NUEVO</span></h2><p class="h2s">De dónde vienen tus compradores</p>
+      <div id="canal"></div>
+      <p class="tip"><b>TikTok vende más.</b> Cada enlace que publicás lleva su marca, así sabés qué red te trae compradores.</p>
+    </section>
   </div>
-  <div class="sheet-f"><button class="btn btn-silver btn-block" type="submit">Guardar evento</button></div>
-</form>
 
-<form class="sheet" id="s-promo" role="dialog" aria-modal="true" aria-labelledby="sp-t" novalidate>
-  <div class="sheet-h"><h2 id="sp-t">Crear promoción</h2><button type="button" class="x" data-close aria-label="Cerrar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
-  <div class="sheet-b">
-    <div class="promo-types" role="group" aria-label="Tipo de promoción">
-      <button type="button" class="pt" data-t="2x1" aria-pressed="true"><b>2x1</b><span>Comprás 1 boleto y recibís 2</span></button>
-      <button type="button" class="pt" data-t="desc" aria-pressed="false"><b>Descuento</b><span>Un % menos entre dos fechas</span></button>
-      <button type="button" class="pt" data-t="combo" aria-pressed="false"><b>Combo</b><span>Comprando un día, el otro gratis</span></button>
-      <button type="button" class="pt" data-t="pre" aria-pressed="false"><b>Preventa</b><span>Abre la venta en fecha y hora</span></button>
-    </div>
-    <div class="f"><label for="p-ev">Evento</label><select class="in sel" id="p-ev"></select></div>
-    <div class="f" id="pf-loc"><label for="p-loc">Localidad</label><select class="in sel" id="p-loc"></select></div>
-    <div class="f" id="pf-pct" hidden><label for="p-pct">Descuento (%)</label><input class="in num" id="p-pct" type="number" min="5" max="90" value="20"></div>
-    <div class="f" id="pf-combo" hidden><label for="p-combo">Texto del combo</label><input class="in" id="p-combo" value="Comprando el día 20, el 19 es gratis"></div>
-    <div class="two" id="pf-fechas"><div class="f"><label for="p-ini">Desde</label><input class="in" id="p-ini" type="date"></div><div class="f"><label for="p-fin">Hasta</label><input class="in" id="p-fin" type="date"></div></div>
-    <div class="two" id="pf-pre" hidden><div class="f"><label for="p-pfec">Abre el</label><input class="in" id="p-pfec" type="date"></div><div class="f"><label for="p-phor">A las</label><input class="in" id="p-phor" type="time" value="10:00"></div></div>
-    <div class="f"><span class="lb">Así lo ve el comprador</span><div class="preview" id="p-prev"></div></div>
-  </div>
-  <div class="sheet-f"><button class="btn btn-silver btn-block" type="submit">Activar promoción</button></div>
-</form>
+  <p class="more">En el sistema completo también: taquilla para los puntos Paiz, escáner en la puerta, promociones, cortesías y usuarios.</p>
+  <p class="foot">Demo preparada por Excelente HN</p>
+</div></main>
 
-<form class="sheet" id="s-cort" role="dialog" aria-modal="true" aria-labelledby="sc-t" novalidate>
-  <div class="sheet-h"><h2 id="sc-t">Generar cortesías</h2><button type="button" class="x" data-close aria-label="Cerrar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
-  <div class="sheet-b">
-    <div class="f"><span class="lb">Para</span>
-      <div class="opts" style="grid-template-columns:1fr 1fr 1fr">
-        <label class="opt" style="padding:10px"><input type="radio" name="ctipo" value="Patrocinador" checked><b>Patrocinador</b></label>
-        <label class="opt" style="padding:10px"><input type="radio" name="ctipo" value="Prensa"><b>Prensa</b></label>
-        <label class="opt" style="padding:10px"><input type="radio" name="ctipo" value="Artista"><b>Artista</b></label>
-      </div>
-    </div>
-    <div class="f"><label for="c-nom">Nombre o medio</label><input class="in" id="c-nom" placeholder="Ej.: Beats Latino GT" value="Beats Latino GT"></div>
-    <div class="two"><div class="f"><label for="c-loc">Localidad</label><select class="in sel" id="c-loc"><option>Platinum</option><option>Black</option><option>Oro</option></select></div><div class="f"><label for="c-can">Cantidad</label><input class="in num" id="c-can" type="number" min="1" max="50" value="4"></div></div>
-    <div class="f"><label for="c-wa">WhatsApp para mandarlas (opcional)</label><input class="in num" id="c-wa" type="tel" inputmode="numeric" placeholder="5555 5555"></div>
-    <p style="font-size:13px;color:var(--silver-d)">Las cortesías tienen su propio QR, se marcan como cortesía en la entrada y no suman al dinero vendido.</p>
-  </div>
-  <div class="sheet-f"><button class="btn btn-silver btn-block" type="submit">Generar cortesías</button></div>
-</form>
-
-<form class="sheet" id="s-user" role="dialog" aria-modal="true" aria-labelledby="su-t" novalidate>
-  <div class="sheet-h"><h2 id="su-t">Agregar usuario</h2><button type="button" class="x" data-close aria-label="Cerrar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
-  <div class="sheet-b">
-    <div class="f"><label for="u-nom">Nombre</label><input class="in" id="u-nom" placeholder="Nombre de la persona"></div>
-    <div class="f"><label for="u-mail">Correo</label><input class="in" id="u-mail" type="email" placeholder="correo@ejemplo.com"></div>
-    <div class="f"><span class="lb">Rol</span>
-      <div class="opts">
-        <label class="opt"><input type="radio" name="rol" value="Administrador"><div><b>Administrador</b><span>Ve todo: ventas, eventos, promociones, cortesías y usuarios.</span></div></label>
-        <label class="opt"><input type="radio" name="rol" value="Taquilla" checked><div><b>Taquilla</b><span>Solo vende en un punto físico. No ve el total de ventas.</span></div></label>
-        <label class="opt"><input type="radio" name="rol" value="Puerta"><div><b>Puerta</b><span>Solo escanea boletos en la entrada.</span></div></label>
-      </div>
-    </div>
-    <div class="f" id="uf-punto"><label for="u-punto">Punto de venta</label><select class="in sel" id="u-punto"><option>Auto Market Paiz, Salamá</option><option>Súper Tienda Paiz, San Juan</option></select></div>
-  </div>
-  <div class="sheet-f"><button class="btn btn-silver btn-block" type="submit">Mandar invitación</button></div>
-</form>
-
-<div class="toast" id="toast" role="status"></div>
-
+<script src="js/datos.js?v=2"></script>
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const fmt=n=>'Q'+Math.round(n).toLocaleString('en-US');
-const nf=n=>Math.round(n).toLocaleString('en-US');
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
-const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2600)}
-const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
-const dlabel=d=>`${d.getDate()} ${MES[d.getMonth()]}`;
-const iso=d=>d.toISOString().slice(0,10);
-
-/* ===== Ventas base del evento (cuadran con el mapa: BLACK 27, PLATINUM 74, ORO 205 libres) ===== */
-const LOCS=[{n:'Black',p:990,cap:96,sold:69,sw:'background:#0B0B0D;border:1.5px solid #C9CCD1'},
-            {n:'Platinum',p:750,cap:144,sold:70,sw:'background:#AEB8C6'},
-            {n:'Oro',p:450,cap:288,sold:83,sw:'background:#C9A24A'}];
-const CANALES=['TikTok','Instagram','Facebook','Taquilla'];
-const BASE_CANAL={TikTok:103,Instagram:49,Facebook:26,Taquilla:44}; // 222 boletos
-const DIAS=14;let sd=7;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
-const baseDia=Array.from({length:DIAS},(_,i)=>Math.round(6+i*.9+r()*9+(i===5?14:0))); // el pico = día que se publicó el video de TikTok
-const NOMBRES=['María José López','Carlos Mendoza','Ana Lucía Pérez','José Ramírez','Gabriela Hernández','Luis Fernando Gómez','Karla Morales','Diego Castillo'];
-
-function data(){
-  const demo=load('mss-boletos',[]); // compras hechas en esta demo
-  const paid=demo.filter(b=>b.canal!=='Cortesía'),cort=demo.filter(b=>b.canal==='Cortesía');
-  const locs=LOCS.map(L=>{const extra=paid.filter(b=>b.loc===L.n).length;const sold=L.sold+extra;return{...L,sold,money:sold*L.p}});
-  const canal={...BASE_CANAL};paid.forEach(b=>canal[b.canal]=(canal[b.canal]||0)+1);
-  const today=new Date();
-  const dia=baseDia.slice();dia[DIAS-1]+=paid.filter(b=>new Date(b.vendido).toDateString()===today.toDateString()).length;
-  const hoyBoletos=dia[DIAS-1];
-  const hoyPaid=paid.filter(b=>new Date(b.vendido).toDateString()===today.toDateString());
-  const baseHoyMoney=baseDia[DIAS-1]*560; // mezcla típica
-  return{locs,canal,dia,cort,paid,
-    total:locs.reduce((a,l)=>a+l.money,0),sold:locs.reduce((a,l)=>a+l.sold,0),
-    cap:locs.reduce((a,l)=>a+l.cap,0),hoyBoletos,hoyMoney:baseHoyMoney+hoyPaid.reduce((a,b)=>a+b.precio,0)};
+const $=s=>document.querySelector(s);
+const BASE_CANAL={TikTok:672,Instagram:298,Facebook:131,Taquilla:374}; // suma 1,475 = vendidos base
+const BASE_HOY=38;
+function render(){
+  const demo=load('mss2-boletos',[]),hoyStr=new Date().toDateString();
+  const locs=ORDEN.map(k=>{const L=LOCS[k],sold=L.cap-quedan(k);return{...L,k,sold,money:sold*L.p}});
+  const total=locs.reduce((a,l)=>a+l.money,0),sold=locs.reduce((a,l)=>a+l.sold,0),cap=locs.reduce((a,l)=>a+l.cap,0);
+  const hoyDemo=demo.filter(b=>new Date(b.vendido).toDateString()===hoyStr);
+  $('#total').textContent=fmt(total);$('#total-s').textContent=`${nf(sold)} boletos · ${Math.round(sold/cap*100)}% del Fórum`;
+  $('#hoy').textContent=fmt(BASE_HOY*620+hoyDemo.reduce((a,b)=>a+b.precio,0));$('#hoy-s').textContent=`${BASE_HOY+hoyDemo.length} boletos`;
+  $('#disp').textContent=nf(cap-sold);$('#disp-s').textContent=`de ${nf(cap)}`;
+  $('#locs').innerHTML=locs.map(l=>`<div class="bar"><div class="r"><b><i style="background:${l.color}"></i>${l.n}</b><span class="num">${nf(l.sold)}<small>${fmt(l.money)}</small></span></div>
+    <div class="track"><div class="fill" style="width:0" data-w="${(l.sold/l.cap*100).toFixed(1)}"></div></div><p class="cap num">${Math.round(l.sold/l.cap*100)}% vendido · quedan ${nf(l.cap-l.sold)} de ${nf(l.cap)}</p></div>`).join('');
+  const can={...BASE_CANAL};demo.forEach(b=>can[b.canal]=(can[b.canal]||0)+1);
+  const tc=Object.values(can).reduce((a,b)=>a+b,0),rows=Object.entries(can).sort((a,b)=>b[1]-a[1]),maxC=rows[0][1];
+  $('#canal').innerHTML=rows.map(([n,v])=>`<div class="bar"><div class="r"><b>${n}</b><span class="num">${nf(v)}<small>${Math.round(v/tc*100)}%</small></span></div>
+    <div class="track"><div class="fill" style="width:0" data-w="${(v/maxC*100).toFixed(1)}"></div></div></div>`).join('');
+  requestAnimationFrame(()=>document.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%'));
 }
-
-/* ===== Barras horizontales (una sola serie, nombre escrito en cada fila) ===== */
-function hbars(el,rows,unit){
-  const max=Math.max(...rows.map(x=>x.v));
-  el.innerHTML=rows.map(x=>`<div class="hb-row" role="listitem" aria-label="${esc(x.label)}: ${nf(x.v)} ${unit}${x.cap?', '+esc(x.cap):''}">
-    <span class="hb-name">${x.sw?`<i style="${x.sw}"></i>`:''}${esc(x.label)}</span>
-    <span class="hb-val num">${nf(x.v)}<small>${x.pct}</small></span>
-    <div class="hb-track"><div class="hb-fill" style="width:0" data-w="${(x.v/max*100).toFixed(1)}"></div></div>
-    ${x.cap?`<span class="hb-cap num">${esc(x.cap)}</span>`:''}</div>`).join('');
-  requestAnimationFrame(()=>el.querySelectorAll('.hb-fill').forEach(f=>f.style.width=f.dataset.w+'%'));
-}
-
-/* ===== Línea por día con cursor y globito ===== */
-function line(el,vals){
-  const W=el.clientWidth||600,H=200,pl=34,pr=10,pt=14,pb=26;
-  const max=Math.ceil(Math.max(...vals)/10)*10;
-  const X=i=>pl+i*(W-pl-pr)/(vals.length-1),Y=v=>pt+(H-pt-pb)*(1-v/max);
-  const days=vals.map((_,i)=>{const d=new Date();d.setDate(d.getDate()-(vals.length-1-i));return d});
-  let g='';for(let k=0;k<=2;k++){const v=max*k/2;g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#26262B" stroke-width="1"/><text x="${pl-8}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#8A8D93" font-family="Barlow">${v}</text>`}
-  const step=W<500?4:2;let xl='';days.forEach((d,i)=>{if((vals.length-1-i)%step===0)xl+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle" font-size="11" fill="#8A8D93" font-family="Barlow">${i===vals.length-1?'Hoy':dlabel(d)}</text>`});
-  const path=vals.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join('');
-  const area=path+`L${X(vals.length-1)},${Y(0)}L${X(0)},${Y(0)}Z`;
-  const peak=vals.indexOf(Math.max(...vals.slice(0,-1)));
-  el.querySelector('svg')?.remove();
-  el.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Boletos vendidos por día, últimos 14 días. Hoy ${vals.at(-1)}.">
-    ${g}${xl}<path d="${area}" fill="#C9CCD1" opacity=".08"/><path d="${path}" fill="none" stroke="#C9CCD1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-    <circle cx="${X(vals.length-1)}" cy="${Y(vals.at(-1))}" r="4.5" fill="#E8E9EC" stroke="#151518" stroke-width="2"/>
-    <text x="${X(peak)}" y="${Y(vals[peak])-10}" text-anchor="middle" font-size="11" fill="#C9CCD1" font-family="Barlow" font-weight="600">Video en TikTok</text>
-    <line id="cx" x1="0" x2="0" y1="${pt}" y2="${H-pb}" stroke="#8A8D93" stroke-width="1" opacity="0"/>
-    <circle id="cd" r="5" fill="#E8E9EC" stroke="#151518" stroke-width="2" opacity="0"/>
-    <rect x="${pl}" y="0" width="${W-pl-pr}" height="${H}" fill="transparent" id="hit"/></svg>`);
-  const svg=el.querySelector('svg'),tip=$('#tip'),cx=svg.querySelector('#cx'),cd=svg.querySelector('#cd');
-  const move=e=>{const b=svg.getBoundingClientRect();const px=((e.touches?e.touches[0].clientX:e.clientX)-b.left)*W/b.width;
-    const i=Math.max(0,Math.min(vals.length-1,Math.round((px-pl)/((W-pl-pr)/(vals.length-1)))));
-    cx.setAttribute('x1',X(i));cx.setAttribute('x2',X(i));cx.setAttribute('opacity',1);cd.setAttribute('cx',X(i));cd.setAttribute('cy',Y(vals[i]));cd.setAttribute('opacity',1);
-    tip.innerHTML=`${vals[i]} boletos<small>${i===vals.length-1?'Hoy':dlabel(days[i])}</small>`;tip.style.left=(X(i)*b.width/W)+'px';tip.style.top=(Y(vals[i])*b.height/H)+'px';tip.style.opacity=1};
-  const out=()=>{cx.setAttribute('opacity',0);cd.setAttribute('opacity',0);tip.style.opacity=0};
-  svg.addEventListener('pointermove',move);svg.addEventListener('pointerleave',out);svg.addEventListener('touchmove',move,{passive:true});
-  $('#tbl').innerHTML=`<table><thead><tr><th>Día</th><th class="n">Boletos</th></tr></thead><tbody>${vals.map((v,i)=>`<tr><td>${i===vals.length-1?'Hoy':dlabel(days[i])}</td><td class="n">${v}</td></tr>`).reverse().join('')}</tbody></table>`;
-}
-$('#tbl-btn').onclick=e=>{const t=$('#tbl');t.hidden=!t.hidden;e.target.setAttribute('aria-expanded',!t.hidden);e.target.textContent=t.hidden?'Ver como tabla':'Ocultar tabla'};
-
-/* ===== Resumen ===== */
-function renderResumen(){
-  const D=data();
-  const d=new Date();$('#today').textContent=`Hoy, ${d.toLocaleDateString('es-GT',{weekday:'long',day:'numeric',month:'long'})}`;
-  $('#k-total').textContent=fmt(D.total);$('#k-total-s').textContent=`${nf(D.sold)} boletos vendidos`;
-  $('#k-hoy').textContent=fmt(D.hoyMoney);$('#k-hoy-s').innerHTML=`<span class="up">${D.hoyBoletos} boletos hoy</span>`;
-  $('#k-disp').textContent=nf(D.cap-D.sold-D.cort.length);$('#k-disp-s').textContent=`de ${nf(D.cap)} en total`;
-  $('#k-cort').textContent=nf(D.cort.length);
-  const tc=Object.values(D.canal).reduce((a,b)=>a+b,0);
-  hbars($('#ch-canal'),CANALES.map(c=>({label:c,v:D.canal[c]||0,pct:Math.round((D.canal[c]||0)/tc*100)+'%'})).sort((a,b)=>b.v-a.v),'boletos');
-  hbars($('#ch-loc'),D.locs.map(l=>({label:l.n.toUpperCase()+' · '+fmt(l.p),v:l.sold,pct:fmt(l.money),sw:l.sw,cap:`Quedan ${l.cap-l.sold} de ${l.cap}`})),'boletos');
-  line($('#ch-dia'),D.dia);
-  // últimas ventas: primero las de la demo, luego ejemplos
-  const now=Date.now();
-  const ej=[{n:NOMBRES[0],loc:'Oro',c:2,canal:'TikTok',m:6},{n:NOMBRES[1],loc:'Platinum',c:1,canal:'Instagram',m:14},{n:NOMBRES[2],loc:'Oro',c:4,canal:'Taquilla',m:22,punto:'Auto Market Paiz'},{n:NOMBRES[3],loc:'Black',c:2,canal:'TikTok',m:41},{n:NOMBRES[4],loc:'Oro',c:2,canal:'Facebook',m:58}];
-  const ord={};D.paid.forEach(b=>{(ord[b.orden]??={n:b.nombre,loc:b.loc,c:0,canal:b.canal,t:new Date(b.vendido).getTime(),punto:b.punto,total:0});ord[b.orden].c++;ord[b.orden].total+=b.precio});
-  const list=Object.values(ord).sort((a,b)=>b.t-a.t).concat(ej.map(e=>({...e,t:now-e.m*60000,total:e.c*LOCS.find(l=>l.n===e.loc).p})));
-  const ago=t=>{const m=Math.max(0,Math.round((now-t)/60000));return m<1?'ahora':m<60?`hace ${m} min`:`hace ${Math.round(m/60)} h`};
-  $('#sales').innerHTML=list.slice(0,6).map(s=>`<div class="sale"><div class="l"><b>${esc(s.n)}</b><span>${s.c} × ${esc(s.loc)} · ${ago(s.t)}</span></div><div class="r"><b class="num">${fmt(s.total)}</b><span class="pill">${esc(s.canal)}${s.punto?' · '+esc(s.punto):''}</span></div></div>`).join('');
-}
-
-/* ===== Eventos ===== */
-const EV_BASE=[{id:'cardenales',nombre:'Cardenales de Nuevo León',fecha:'2027-04-24',hora:'20:00',lugar:'Fórum Majadas, zona 11',fmt:'asientos',estado:'on',locs:LOCS.map(l=>({n:l.n,p:l.p,cap:l.cap}))},
-               {id:'salamafer',nombre:'Festival Grupero SalamáFer 2027',fecha:'',hora:'',lugar:'Estadio San Juan, Salamá',fmt:'zonas',estado:'soon',locs:[{n:'VIP Mesa',p:290,cap:400},{n:'Preferencia',p:100,cap:3000}]}];
-const eventos=()=>EV_BASE.concat(load('mss-eventos',[]));
-function renderEventos(){
-  const D=data();
-  $('#ev-list').innerHTML=eventos().map(e=>{
-    const cap=e.locs.reduce((a,l)=>a+ +l.cap,0),sold=e.id==='cardenales'?D.sold:0;
-    const st=e.estado==='on'?'<span class="st on">En venta</span>':e.estado==='soon'?'<span class="st soon">Próximamente</span>':'<span class="st off">Borrador</span>';
-    const f=e.fecha?new Date(e.fecha+'T12:00').toLocaleDateString('es-GT',{weekday:'short',day:'numeric',month:'short',year:'numeric'}):'Fecha por definir';
-    return `<article class="item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
-      <div class="b"><h3>${esc(e.nombre)}</h3><p>${f}${e.hora?' · '+e.hora:''} · ${esc(e.lugar)}</p>
-      <div class="meta">${st}<span class="pill">${e.fmt==='asientos'?'Asientos numerados':'Zonas / mesas'}</span>${e.locs.map(l=>`<span class="pill num">${esc(l.n)} ${fmt(l.p)}</span>`).join('')}</div>
-      ${sold?`<div class="prog"><i style="width:${(sold/cap*100).toFixed(1)}%"></i></div><div class="prog-l num"><span>${nf(sold)} vendidos</span><span>${nf(cap)} en total</span></div>`:`<div class="prog-l num" style="margin-top:10px"><span>Cupo total: ${nf(cap)}</span>${e.id==='salamafer'?`<span>${nf(312+load('mss-avisos',[]).length)} esperan aviso por WhatsApp</span>`:''}</div>`}
-      </div></article>`}).join('');
-}
-const locRow=(n='',p='',c='')=>`<div class="locrow"><input class="in" aria-label="Nombre de la localidad" value="${esc(n)}" placeholder="Ej.: VIP"><input class="in num" aria-label="Precio en quetzales" type="number" min="0" value="${p}" placeholder="0"><input class="in num" aria-label="Cupo" type="number" min="1" value="${c}" placeholder="0"><button type="button" class="x" aria-label="Quitar localidad" data-rmloc><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>`;
-$('#locs').innerHTML=locRow('VIP Mesa',290,400)+locRow('Preferencia',100,3000);
-$('#add-loc').onclick=()=>$('#locs').insertAdjacentHTML('beforeend',locRow());
-$('#locs').addEventListener('click',e=>{const b=e.target.closest('[data-rmloc]');if(b&&$$('#locs .locrow').length>1)b.parentElement.remove()});
-$('#s-evento').addEventListener('submit',e=>{e.preventDefault();
-  const nombre=$('#e-nom').value.trim();if(!nombre){$('#e-nom').focus();return}
-  const locs=$$('#locs .locrow').map(r=>{const [n,p,c]=r.querySelectorAll('input');return{n:n.value.trim(),p:+p.value||0,cap:+c.value||0}}).filter(l=>l.n);
-  if(!locs.length){toast('Agregá al menos una localidad');return}
-  const ev=load('mss-eventos',[]);ev.push({id:'ev'+Date.now(),nombre,fecha:$('#e-fec').value,hora:$('#e-hor').value,lugar:$('#e-lug').value.trim(),fmt:document.querySelector('[name=fmt]:checked').value,estado:'draft',locs});
-  save('mss-eventos',ev);closeSheet();renderEventos();fillEventSelects();toast('Evento guardado como borrador')});
-
-/* ===== Promociones ===== */
-const PR_BASE=[{t:'pre',ev:'Festival Grupero SalamáFer 2027',titulo:'Preventa SalamáFer 2027',det:'La venta abrió el 16 de noviembre de 2026 a las 10:00 a. m.',estado:'off',lbl:'Terminada'},
-               {t:'2x1',ev:'Cardenales de Nuevo León',titulo:'2x1 en ORO',det:'Comprás 1 boleto ORO y recibís 2. Del 1 al 7 de diciembre.',estado:'on',lbl:'Activa'}];
-const TNAME={'2x1':'2x1',desc:'Descuento',combo:'Combo',pre:'Preventa'};
-let ptype='2x1';
-function renderPromos(){
-  $('#pr-list').innerHTML=PR_BASE.concat(load('mss-promos',[])).map(p=>`<article class="item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="8" cy="8" r="1.5"/></svg></div>
-    <div class="b"><h3>${esc(p.titulo)}</h3><p>${esc(p.det)}</p><div class="meta"><span class="st ${p.estado}">${esc(p.lbl)}</span><span class="pill">${TNAME[p.t]}</span><span class="pill">${esc(p.ev)}</span></div></div></article>`).join('');
-}
-const fdate=v=>v?new Date(v+'T12:00').toLocaleDateString('es-GT',{day:'numeric',month:'long'}):'…';
-function promoText(){
-  const loc=$('#p-loc').value,ev=$('#p-ev').value;
-  if(ptype==='2x1')return{titulo:`2x1 en ${loc.toUpperCase()}`,det:`Comprás 1 boleto ${loc.toUpperCase()} y recibís 2. Del ${fdate($('#p-ini').value)} al ${fdate($('#p-fin').value)}.`};
-  if(ptype==='desc')return{titulo:`${$('#p-pct').value}% en ${loc.toUpperCase()}`,det:`${$('#p-pct').value}% de descuento en ${loc.toUpperCase()} del ${fdate($('#p-ini').value)} al ${fdate($('#p-fin').value)}.`};
-  if(ptype==='combo')return{titulo:'Combo',det:$('#p-combo').value};
-  const h=$('#p-phor').value||'10:00',[hh,mm]=h.split(':');const h12=((+hh+11)%12+1)+':'+mm+(+hh<12?' a. m.':' p. m.');
-  return{titulo:`Preventa ${ev}`,det:`La venta abre el ${fdate($('#p-pfec').value)} a las ${h12}.`};
-}
-function promoForm(){
-  $$('.pt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===ptype));
-  $('#pf-pct').hidden=ptype!=='desc';$('#pf-combo').hidden=ptype!=='combo';$('#pf-pre').hidden=ptype!=='pre';
-  $('#pf-fechas').hidden=ptype==='pre'||ptype==='combo';$('#pf-loc').hidden=ptype==='pre'||ptype==='combo';
-  const t=promoText();$('#p-prev').innerHTML=`<b>${esc(t.titulo)}</b><br>${esc(t.det)}`;
-}
-$$('.pt').forEach(b=>b.onclick=()=>{ptype=b.dataset.t;promoForm()});
-$('#s-promo').addEventListener('input',promoForm);$('#s-promo').addEventListener('change',promoForm);
-function fillEventSelects(){
-  $('#p-ev').innerHTML=eventos().map(e=>`<option>${esc(e.nombre)}</option>`).join('');
-  const locsOf=()=>(eventos().find(e=>e.nombre===$('#p-ev').value)||eventos()[0]).locs;
-  const fillL=()=>{$('#p-loc').innerHTML=locsOf().map(l=>`<option>${esc(l.n)}</option>`).join('');promoForm()};
-  $('#p-ev').onchange=fillL;fillL();
-}
-$('#s-promo').addEventListener('submit',e=>{e.preventDefault();
-  const t=promoText();const ps=load('mss-promos',[]);ps.unshift({t:ptype,ev:$('#p-ev').value,...t,estado:ptype==='pre'?'soon':'on',lbl:ptype==='pre'?'Programada':'Activa'});
-  save('mss-promos',ps);closeSheet();renderPromos();toast('Promoción activada')});
-
-/* ===== Cortesías ===== */
-function renderCort(){
-  const cs=load('mss-boletos',[]).filter(b=>b.canal==='Cortesía');
-  const groups={};cs.forEach(b=>(groups[b.orden]??=[]).push(b));
-  const g=Object.values(groups).reverse();
-  $('#co-list').innerHTML=g.length?g.map(arr=>{const b=arr[0];return `<article class="item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18"/></svg></div>
-    <div class="b"><h3>${esc(b.nombre)}</h3><p>${arr.length} ${arr.length===1?'cortesía':'cortesías'} · ${esc(b.loc)} · Cardenales de Nuevo León</p>
-    <div class="meta"><span class="pill">${esc(b.tipo)}</span><span class="st on">Listas para entrar</span></div>
-    <div class="codes">${arr.map(x=>`<a href="boleto.html?orden=${encodeURIComponent(x.orden)}" title="Ver boleto">${esc(x.codigo)}</a>`).join('')}</div></div></article>`}).join('')
-  :`<article class="item"><div class="b"><h3>Todavía no hay cortesías</h3><p>Generá boletos para patrocinadores como Beats Latino GT, Majadas GT o Urban Music 502, y para la prensa.</p></div></article>`;
-}
-$('#s-cort').addEventListener('submit',e=>{e.preventDefault();
-  const nombre=$('#c-nom').value.trim();if(!nombre){$('#c-nom').focus();return}
-  const n=Math.max(1,Math.min(50,+$('#c-can').value||1)),loc=$('#c-loc').value,tipo=document.querySelector('[name=ctipo]:checked').value;
-  const orden='CRT-'+Date.now().toString(36).toUpperCase().slice(-6);
-  const code=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%32]).join('');
-  const wa=$('#c-wa').value.replace(/\D/g,'');
-  const nuevos=Array.from({length:n},(_,i)=>({codigo:code(),orden,evento:'Cardenales de Nuevo León',fecha:'2027-04-24T20:00',lugar:'Fórum Majadas, zona 11',loc,fila:'CORT',asiento:i+1,precio:0,pv:false,nombre,tipo,correo:'',whatsapp:wa?'+502 '+wa.slice(0,4)+' '+wa.slice(4):'',canal:'Cortesía',vendido:new Date().toISOString(),entro:null}));
-  save('mss-boletos',load('mss-boletos',[]).concat(nuevos));closeSheet();renderCort();renderResumen();toast(`${n} cortesías generadas para ${nombre}`)});
-
-/* ===== Usuarios ===== */
-const US_BASE=[{n:'Amado Paiz',r:'Administrador',d:'Director ejecutivo'},
-  {n:'Taquilla Salamá',r:'Taquilla',d:'Auto Market Paiz, Salamá'},
-  {n:'Taquilla San Juan',r:'Taquilla',d:'Súper Tienda Paiz, San Juan'},
-  {n:'Puerta 1',r:'Puerta',d:'Entrada principal · Fórum Majadas'}];
-const RDESC={Administrador:'Ve todo',Taquilla:'Solo vende en su punto',Puerta:'Solo escanea'};
-function renderUsers(){
-  $('#us-list').innerHTML=US_BASE.concat(load('mss-usuarios',[])).map(u=>`<article class="item" style="align-items:center"><div class="av" style="width:44px;height:44px">${esc(u.n.split(' ').map(w=>w[0]).slice(0,2).join(''))}</div>
-    <div class="b"><h3 style="font-size:18px">${esc(u.n)}</h3><p>${esc(u.d)}</p></div><div style="text-align:right"><span class="pill">${esc(u.r)}</span><p style="font-size:12px;color:var(--silver-d);margin-top:4px">${u.pend?'Invitación enviada':RDESC[u.r]}</p></div></article>`).join('');
-}
-$('#s-user').addEventListener('change',()=>{$('#uf-punto').hidden=document.querySelector('[name=rol]:checked').value!=='Taquilla'});
-$('#s-user').addEventListener('submit',e=>{e.preventDefault();
-  const n=$('#u-nom').value.trim();if(!n){$('#u-nom').focus();return}
-  const r=document.querySelector('[name=rol]:checked').value;
-  const us=load('mss-usuarios',[]);us.push({n,r,d:r==='Taquilla'?$('#u-punto').value:$('#u-mail').value.trim()||'Sin correo',pend:true});
-  save('mss-usuarios',us);closeSheet();renderUsers();toast(`Invitación enviada a ${n}`)});
-
-/* ===== Navegación y hojas ===== */
-function go(v){$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
-  $$('.nav button').forEach(b=>{if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
-  history.replaceState(null,'','#'+v);scrollTo(0,0);if(v==='resumen')renderResumen()}
-$$('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
-let lastFocus=null;
-function openSheet(id){lastFocus=document.activeElement;$('#sheet-bg').classList.add('show');const s=$('#'+id);s.classList.add('show');setTimeout(()=>s.querySelector('.in')?.focus(),260);if(id==='s-promo')promoForm()}
-function closeSheet(){$$('.sheet').forEach(s=>s.classList.remove('show'));$('#sheet-bg').classList.remove('show');lastFocus?.focus()}
-document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)openSheet(o.dataset.open);if(e.target.closest('[data-close]')||e.target.id==='sheet-bg')closeSheet()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
-
-// fechas por defecto
-const plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
-$('#p-ini').value=plus(0);$('#p-fin').value=plus(7);$('#p-pfec').value=plus(14);$('#e-fec').value='2027-08-15';
-
-fillEventSelects();renderEventos();renderPromos();renderCort();renderUsers();
-go(['resumen','eventos','promos','cortesias','usuarios'].includes(location.hash.slice(1))?location.hash.slice(1):'resumen');
-addEventListener('resize',()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>line($('#ch-dia'),data().dia),150)});
-addEventListener('storage',renderResumen);
-addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(document.getElementById('v-'+v))go(v)}); // si comprás en otra pestaña, el panel se actualiza
+render();addEventListener('storage',render);
 </script>
 </body>
 </html>

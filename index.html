@@ -4,180 +4,66 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cardenales de Nuevo León en Guatemala · MSS Music Star Show</title>
-<meta name="description" content="Por primera vez en Ciudad de Guatemala. Sábado 24 de abril de 2027, Fórum Majadas. Boletos BLACK, PLATINUM y ORO, sin crear cuenta.">
+<meta name="description" content="Por primera vez en Ciudad de Guatemala. Sábado 24 de abril de 2027, Fórum Majadas. Boletos desde Q450, sin crear cuenta.">
 <meta property="og:title" content="Cardenales de Nuevo León · 24 de abril · Fórum Majadas">
+<meta property="og:description" content="Comprá tus boletos en 3 pasos, sin crear cuenta. Desde Q450.">
 <meta property="og:image" content="https://moisa123567.github.io/mss-demo/img/compartir.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:description" content="Comprá tus boletos sin crear cuenta. Te llegan al WhatsApp gratis.">
+<link rel="icon" href="img/logo-plata.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=20261201b">
-<link rel="icon" href="img/logo-mss.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/v2.css?v=2">
 <style>
-/* CARTELERA — portada tipo póster (A) + localidades con precio final (B) */
-
-/* Portada */
-.hero{position:relative;min-height:88svh;display:flex;flex-direction:column}
-.hero .ph{position:absolute;inset:0}
-.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,13,.85) 0%,rgba(11,11,13,.2) 18%,rgba(11,11,13,0) 26%,rgba(11,11,13,0) 38%,rgba(11,11,13,.92) 70%,#0B0B0D 100%)}
-.hero .top{position:relative;z-index:2}
-.hero-body{position:relative;z-index:2;margin-top:auto;padding-bottom:24px}
-.first{display:inline-block;font-family:var(--cond);font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--bg);background:var(--silver-l);padding:5px 10px 4px;border-radius:3px}
-.title{font-family:var(--cond);font-weight:800;font-style:italic;text-transform:uppercase;font-size:clamp(54px,16vw,128px);line-height:.86;letter-spacing:-.01em;color:var(--silver-l);margin:16px 0 18px}
-.title small{display:block;font-size:.42em;letter-spacing:.02em;color:var(--silver);margin-top:8px}
-.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:16px;color:var(--silver);margin-bottom:22px}
-.facts b{font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--silver-d)}
-.cd{display:flex;gap:18px;margin-top:16px;color:var(--silver-d);font-size:13px}
-.cd span b{display:block;font-family:var(--cond);font-weight:700;font-size:26px;color:var(--silver-l);line-height:1}
-
-/* Localidades */
-.locs{margin-top:8px;background:var(--s1);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.locs-head{padding:18px 18px 12px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.locs-head h2{font-family:var(--cond);font-weight:800;font-style:italic;text-transform:uppercase;font-size:26px;line-height:1;color:var(--silver-l)}
-.locs-head span{font-size:13px;color:var(--silver-d);white-space:nowrap}
-.lrow{display:flex;align-items:center;gap:14px;padding:14px 18px;min-height:72px;border-top:1px solid var(--line);transition:background .15s}
-.lrow:hover,.lrow:active{background:var(--s2)}
-.lrow .l{flex:1;display:flex;flex-direction:column;gap:3px}
-.lrow small{font-size:13px;color:var(--silver-d);padding-left:20px}
-.lrow small.low{color:#E8A0A3}
-.lrow .p{font-family:var(--cond);font-weight:700;font-size:26px;color:var(--silver-l)}
-.lrow svg{flex:0 0 auto;color:var(--silver-d)}
-.promise{display:flex;flex-direction:column;gap:8px;padding:16px 18px 18px;border-top:1px solid var(--line);background:var(--bg)}
-.promise div{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--silver);line-height:1.4}
-.promise svg{flex:0 0 18px;margin-top:1px;color:var(--silver)}
-.promise strong{color:var(--silver-l);font-weight:600}
-
-.quote{padding:44px 0 0;font-family:var(--cond);font-weight:700;font-style:italic;font-size:28px;line-height:1.1;color:var(--silver);text-transform:uppercase;max-width:640px}
-
-/* Próximo evento */
-.next{margin-top:40px;display:grid;grid-template-columns:1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--s1)}
-.next .ph{aspect-ratio:16/9}
-.next .in{padding:22px 20px 24px}
-.tag{font-family:var(--cond);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--silver-d)}
-.next h3{font-family:var(--cond);font-weight:800;font-style:italic;text-transform:uppercase;font-size:34px;line-height:.95;margin:8px 0 8px;color:var(--silver-l)}
-.next p{color:var(--silver);font-size:15px;margin-bottom:18px}
-
-.lived{margin-top:56px}
-.lived .h-sec{margin:6px 0 18px}
-
-/* Barra fija de compra (celular) */
-.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(11,11,13,.97);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px;transform:translateY(110%);transition:transform .25s}
-.sticky.show{transform:none}
-.sticky .t{flex:1;min-width:0;font-size:13px;color:var(--silver-d);line-height:1.3}
-.sticky .t b{display:block;font-family:var(--cond);font-weight:700;font-size:17px;color:var(--silver-l);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-@media (min-width:900px){
-  .hero{min-height:92vh}
-  .hero-inner{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:end}
-  .hero-body{padding-bottom:48px}
-  .hero-cta .btn-red{width:auto;padding:0 44px}
-  .locs{margin:0 0 48px;max-width:640px}
-  .next{grid-template-columns:1.1fr 1fr}
-  .next .ph{aspect-ratio:auto;min-height:280px}
-  .next .in{padding:40px;display:flex;flex-direction:column;justify-content:center}
-  .sticky{display:none}
-}
+.top{background:var(--black)}
+.top header{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 20px;max-width:900px;margin:0 auto}
+.top header img{height:26px;width:auto}
+.top header a{color:#fff;font-weight:500;font-size:16px;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.top .photo{display:block;width:100%;height:auto;max-width:900px;margin:0 auto;aspect-ratio:16/11;object-fit:cover;object-position:center 20%}
+.sheet{position:relative;background:#fff;border-radius:18px 18px 0 0;margin-top:-20px;padding:24px 20px 130px}
+.kicker{display:inline-block;font-size:14px;font-weight:700;color:#fff;background:#111;border-radius:4px;padding:4px 10px}
+.sheet h1{font-size:42px;margin:12px 0 16px}
+.facts{display:grid;gap:10px}
+.facts div{display:grid;grid-template-columns:72px 1fr;gap:10px}
+.facts dt{font-size:14px;font-weight:600;color:var(--ink2);padding-top:2px}
+.locs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:24px}
+.lc{display:block;border:1.5px solid var(--line);border-radius:10px;padding:12px 10px;text-decoration:none;color:var(--ink)}
+.lc:hover{border-color:var(--ink)}
+.lc i{display:block;height:6px;border-radius:3px;margin-bottom:10px}
+.lc b{display:block;font-size:15px;font-weight:700}
+.lc .p{display:block;font-size:22px;font-weight:700;margin-top:2px}
+.lc small{display:block;font-size:13px;color:var(--ink2);margin-top:2px}
+.lc small.few{color:var(--red);font-weight:600}
+.note{font-size:15px;color:var(--ink2);margin-top:16px}
+@media (min-width:700px){.top .photo{max-height:52vh;width:auto;max-width:100%}}
+.panel-link{display:block;text-align:center;font-size:14px;color:var(--ink2);margin-top:10px}
 </style>
 </head>
 <body>
-
-<section class="hero">
-  <img class="ph" src="img/hero-cardenales.webp" alt="Cardenales de Nuevo León en vivo, en el escenario de SalamáFer 2026" width="1024" height="682" fetchpriority="high">
-  <div class="shade"></div>
-  <div class="wrap top">
-    <a href="#" aria-label="MSS inicio"><img class="logo" src="img/logo-mss.webp" alt="MSS Music Star Show" width="640" height="212"></a>
-    <nav><a class="on" href="#">Eventos</a><a class="hide-m" href="#puntos">Puntos de venta</a><a href="boleto.html">Mi boleto</a></nav>
-  </div>
-
-  <div class="wrap hero-inner" style="position:relative;z-index:2;margin-top:auto;width:100%">
-    <div class="hero-body">
-      <span class="first">Por primera vez en Guatemala</span>
-      <h1 class="title">Cardenales<small>de Nuevo León</small></h1>
-      <div class="facts">
-        <b>Fecha</b><span>Sábado 24 de abril de 2027 · 8:00 p. m.</span>
-        <b>Lugar</b><span>Fórum Majadas, zona 11</span>
-      </div>
-      <div class="hero-cta"><a class="btn btn-red btn-block" href="#localidades">Comprar boletos</a></div>
-      <div class="cd num" id="cd" aria-label="Faltan para el concierto"></div>
-    </div>
-  </div>
-</section>
-
-<main class="wrap">
-  <section class="locs" id="localidades" aria-labelledby="loc-t">
-    <div class="locs-head"><h2 id="loc-t">Elegí tu localidad</h2><span>Asiento numerado</span></div>
-    <a class="lrow" href="asientos.html?loc=black"><div class="l"><span class="loc"><i class="b"></i>Black</span><small>Frente al escenario</small></div><span class="p num">Q990</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
-    <a class="lrow" href="asientos.html?loc=platinum"><div class="l"><span class="loc"><i class="p"></i>Platinum</span><small>Centro</small></div><span class="p num">Q750</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
-    <a class="lrow" href="asientos.html?loc=oro"><div class="l"><span class="loc"><i class="o"></i>Oro</span><small class="low num" id="oro-left">Quedan 205</small></div><span class="p num">Q450</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
-    <div class="promise">
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>El precio que ves es el que pagás.</strong> Sin cargos extra al final.</span></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Sin crear cuenta. Solo tu nombre, correo y WhatsApp.</span></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Tu boleto te llega al WhatsApp, gratis.</span></div>
-    </div>
-  </section>
-
-  <p class="quote">¿Con quién vas a cantar “Mi cómplice” a todo pulmón?</p>
-
-  <article class="next">
-    <img class="ph" src="img/salamafer-publico.webp" alt="Estadio San Juan lleno en SalamáFer 2026" width="587" height="391" loading="lazy">
-    <div class="in">
-      <span class="tag">Próximamente · Salamá, Baja Verapaz</span>
-      <h3>Festival Grupero SalamáFer 2027</h3>
-      <p>19 años de tradición en el Estadio San Juan. Te avisamos por WhatsApp el día que salgan los boletos.</p>
-      <form id="aviso" style="display:flex;gap:8px;flex-wrap:wrap" autocomplete="off">
-        <label for="aviso-wa" style="position:absolute;left:-9999px">Tu WhatsApp</label>
-        <input id="aviso-wa" type="tel" inputmode="numeric" maxlength="9" placeholder="Tu WhatsApp" style="flex:1;min-width:150px;height:52px;background:var(--bg);border:1px solid #3A3A42;border-radius:6px;padding:0 14px;font:inherit;font-size:17px;color:var(--silver-l)">
-        <button class="btn btn-ghost" type="submit">Avisame cuando salgan</button>
-      </form>
-      <p id="aviso-ok" hidden style="color:var(--silver-l);font-weight:600;margin:0">Listo. Te escribimos al WhatsApp el día que salgan los boletos.</p>
-    </div>
-  </article>
-
-  <section class="lived">
-    <span class="eyebrow">SalamáFer 2026</span>
-    <h2 class="h-sec">Lo que se vivió</h2>
-    <div class="strip">
-      <img class="ph" src="img/vivio-1.webp" alt="Cardenales de Nuevo León frente al público de Salamá" width="1024" height="682" loading="lazy">
-      <img class="ph" src="img/vivio-2.webp" alt="Batería de Cardenales en SalamáFer 2026" width="1024" height="682" loading="lazy">
-      <img class="ph" src="img/vivio-3.webp" alt="Cardenales cantando con guitarra en SalamáFer 2026" width="1024" height="682" loading="lazy">
-      <img class="ph" src="img/vivio-4.webp" alt="Vista desde arriba del Estadio San Juan lleno" width="536" height="357" loading="lazy">
-    </div>
-    <p class="artists">Cardenales de Nuevo León · Patrulla 81 · Mi Banda El Mexicano · Miguel Ángel y Su Grupo Cariño · Klave 7 · Grupo Innato · La Nueva Sombra</p>
-  </section>
-</main>
-
-<footer class="wrap">
-  <div class="row"><a href="https://www.instagram.com/mssmusicstarshow/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@music.star.show.live" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/profile.php?id=61591618441838" target="_blank" rel="noopener">Facebook</a><a href="#puntos">Puntos de venta</a></div>
-  <div id="puntos">Puntos de venta: Auto Market Paiz, Salamá · Súper Tienda Paiz, San Juan</div>
-  <div class="row" style="margin-top:14px"><a href="panel.html">Ver como MSS (panel)</a><a href="taquilla.html">Taquilla</a><a href="escaner.html">Escáner de entrada</a></div>
-  <div class="credit">Demo preparada por Excelente HN</div>
-</footer>
-
-<div class="sticky" id="sticky" aria-hidden="true">
-  <div class="t"><b>Cardenales de Nuevo León</b>24 abr · desde <span class="num">Q450</span>, precio final</div>
-  <a class="btn btn-red" href="#localidades" tabindex="-1">Comprar</a>
+<div class="top">
+  <header><img src="img/logo-plata.webp" alt="MSS Music Star Show" width="640" height="212"><a href="boleto.html">Mis boletos</a></header>
+  <img class="photo" src="img/grupo.webp" alt="Cardenales de Nuevo León" width="1600" height="921" fetchpriority="high">
 </div>
 
+<section class="sheet"><div class="in">
+  <span class="kicker">Por primera vez en Guatemala</span>
+  <h1>Cardenales de Nuevo León</h1>
+  <dl class="facts">
+    <div><dt>Cuándo</dt><dd><b>Sábado 24 de abril de 2027</b><br>8:00 p. m.</dd></div>
+    <div><dt>Dónde</dt><dd>Fórum Majadas, zona 11<br><a class="link" href="https://maps.google.com/?q=Forum+Majadas+Guatemala" target="_blank" rel="noopener">Cómo llegar</a></dd></div>
+  </dl>
+
+  <div class="locs" id="locs"></div>
+  <p class="note">El precio que ves es el que pagás. Sin crear cuenta.</p>
+  <p class="foot">Demo preparada por Excelente HN<a class="panel-link" href="panel.html">Ver como MSS (panel)</a></p>
+</div></section>
+
+<div class="buy"><div class="in"><a class="btn split" href="localidad.html">Comprar boletos <span class="num">desde Q450</span></a></div></div>
+
+<script src="js/datos.js?v=2"></script>
 <script>
-const ev=new Date('2027-04-24T20:00:00-06:00');
-function tick(){const d=Math.max(0,ev-Date.now());const dd=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60;
-document.getElementById('cd').innerHTML=`<span><b>${dd}</b>días</span><span><b>${String(h).padStart(2,'0')}</b>horas</span><span><b>${String(m).padStart(2,'0')}</b>min</span>`}
-tick();setInterval(tick,30000);
-// La barra fija aparece cuando ya pasaste la portada y las localidades no están a la vista
-const st=document.getElementById('sticky'),heroCta=document.querySelector('.hero-cta'),locs=document.getElementById('localidades');
-function chk(){const a=heroCta.getBoundingClientRect().bottom<0;const r=locs.getBoundingClientRect();const inView=r.top<innerHeight&&r.bottom>0;st.classList.toggle('show',a&&!inView)}
-addEventListener('scroll',chk,{passive:true});chk();
-document.documentElement.style.scrollBehavior='smooth';
-// "Avisame cuando salgan" (SalamáFer): guarda el número en la lista de espera de la demo
-const av=document.getElementById('aviso'),avw=document.getElementById('aviso-wa');
-avw.addEventListener('input',()=>{const d=avw.value.replace(/\D/g,'').slice(0,8);avw.value=d.length>4?d.slice(0,4)+' '+d.slice(4):d});
-av.addEventListener('submit',e=>{e.preventDefault();const d=avw.value.replace(/\D/g,'');
-  if(d.length!==8){avw.focus();avw.style.borderColor='#E5484D';return}
-  const l=JSON.parse(localStorage.getItem('mss-avisos')||'[]');l.push({wa:'+502 '+d.slice(0,4)+' '+d.slice(4),evento:'SalamáFer 2027',t:new Date().toISOString()});localStorage.setItem('mss-avisos',JSON.stringify(l));
-  av.hidden=true;document.getElementById('aviso-ok').hidden=false});
-// Boletos ORO que quedan (baja con las compras hechas en la demo)
-try{const v=JSON.parse(localStorage.getItem('mss-vendidos')||'[]').filter(i=>/^[GHI]/.test(i)).length;document.getElementById('oro-left').textContent='Quedan '+(205-v)}catch(e){}
+document.getElementById('locs').innerHTML=ORDEN.map(k=>{const L=LOCS[k],q=quedan(k);
+  return `<a class="lc" href="localidad.html?loc=${k}"><i style="background:${L.color}"></i><b>${L.n}</b><span class="p num">${fmt(L.p)}</span><small class="num${q<300?' few':''}">${q<300?'Últimos '+nf(q):'Quedan '+nf(q)}</small></a>`}).join('');
 </script>
 </body>
 </html>

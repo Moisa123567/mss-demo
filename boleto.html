@@ -4,213 +4,100 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tu boleto · Cardenales de Nuevo León · MSS</title>
-<meta name="description" content="Tu boleto digital para Cardenales de Nuevo León. Mostrá el código en la entrada.">
+<link rel="icon" href="img/logo-plata.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=20261201b">
-<script src="js/qr-boleto.js?v=20261201b"></script>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/v2.css?v=2">
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="js/qr-boleto.js?v=2"></script>
 <style>
-.bar{position:sticky;top:0;z-index:30;background:rgba(11,11,13,.97);border-bottom:1px solid var(--line)}
-.bar .wrap{display:flex;align-items:center;gap:10px;height:60px}
-.bar .logo{height:26px;width:auto}
-.bar .home{margin-left:auto;font-size:14px;color:var(--silver);min-height:44px;display:flex;align-items:center;padding:0 4px}
-.steps{display:flex;gap:6px;padding-bottom:12px}
-.steps li{list-style:none;flex:1;font-size:12px;color:var(--silver);border-top:3px solid var(--silver-d);padding-top:6px;font-weight:500}
-.steps li.on{color:var(--silver-l);border-color:var(--silver-l)}
-
-.hi{padding:22px 0 16px}
-.hi h1{font-family:var(--cond);font-weight:800;font-style:italic;text-transform:uppercase;font-size:32px;line-height:1;color:var(--silver-l)}
-.hi p{font-size:15px;color:var(--silver);margin-top:6px}
-.hi p b{color:var(--silver-l);font-weight:600;white-space:nowrap}
-
-/* Carrusel de boletos */
-.tickets{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:0 20px 4px}
-.tickets::-webkit-scrollbar{display:none}
-.tix{flex:0 0 100%;scroll-snap-align:center;max-width:400px}
-.count{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--silver-d)}
-.dots{display:flex;gap:6px}
-.dots i{width:7px;height:7px;border-radius:50%;background:#3A3A42}
-.dots i.on{background:var(--silver-l)}
-
-/* El boleto */
-.t{background:var(--s1);border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative}
-.t-top{padding:18px 18px 16px;position:relative}
-.t-top .ph{position:absolute;inset:0;opacity:.35}
-.t-top .ph::after{display:none}
-.t-top>*{position:relative}
-.t-brand{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.t-brand img{height:22px;width:auto}
-.t-brand span{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--silver-d)}
-.t-ev{font-family:var(--cond);font-weight:800;font-style:italic;text-transform:uppercase;font-size:34px;line-height:.9;color:var(--silver-l)}
-.t-when{font-size:14px;color:var(--silver);margin-top:8px;line-height:1.4}
-.t-loc{height:8px}
-.t-loc.black{background:#0B0B0D;border-top:1px solid var(--silver);border-bottom:1px solid var(--silver)}
-.t-loc.platinum{background:var(--plat)}
-.t-loc.oro{background:var(--oro)}
-.t-seat{display:grid;grid-template-columns:1.2fr 1fr 1fr;padding:16px 18px;gap:8px;border-bottom:1px solid var(--line)}
-.t-seat div{display:flex;flex-direction:column}
-.t-seat small{font-family:var(--cond);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--silver-d)}
-.t-seat b{font-family:var(--cond);font-weight:800;font-size:30px;line-height:1.05;color:var(--silver-l);text-transform:uppercase}
-.t-pv{margin:0 18px;padding:8px 0 0;font-size:13px;color:#E0B95B}
-.perf{position:relative;height:0;border-top:2px dashed #34343B;margin:0 18px}
-.perf::before,.perf::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
-.perf::before{left:-31px}.perf::after{right:-31px}
-.t-qr{padding:20px 18px 18px;text-align:center}
-.qr{background:#fff;border-radius:10px;padding:14px;width:220px;height:220px;margin:0 auto;display:flex;align-items:center;justify-content:center}
-.qr svg,.qr img{width:100%;height:100%}
-.code{font-family:var(--cond);font-weight:700;font-size:22px;letter-spacing:.24em;color:var(--silver-l);margin-top:12px}
-.t-qr p{font-size:14px;color:var(--silver);margin-top:4px}
-.t-name{display:flex;justify-content:space-between;gap:10px;padding:12px 18px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--silver-d)}
-.t-name b{color:var(--silver-l);font-weight:600;font-size:14px;text-align:right}
-
-/* Acciones */
-.acts{display:grid;gap:10px;margin-top:20px;max-width:400px}
-.acts svg{flex:0 0 auto}
-
-/* Vista de WhatsApp */
-.wa{margin-top:36px;max-width:400px}
-.wa .eyebrow{display:block;margin-bottom:10px}
-.chat{background:#121417;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.chat-h{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#1A1D21;border-bottom:1px solid var(--line)}
-.chat-h .av{width:36px;height:36px;border-radius:50%;background:#0B0B0D;border:1px solid #3A3A42;display:flex;align-items:center;justify-content:center}
-.chat-h .av img{width:28px;height:auto}
-.chat-h b{display:block;font-size:15px;color:var(--silver-l);font-weight:600;line-height:1.2}
-.chat-h span{font-size:12px;color:var(--silver-d)}
-.chat-b{padding:16px 14px 18px}
-.msg{background:#1F2328;border-radius:4px 12px 12px 12px;padding:6px 6px 8px;max-width:86%;font-size:14px;color:var(--silver-l);line-height:1.45}
-.msg .thumb{border-radius:8px;overflow:hidden;background:var(--s2);display:flex;gap:10px;align-items:center;padding:10px;margin-bottom:8px}
-.msg .thumb .mq{width:54px;height:54px;background:#fff;border-radius:4px;padding:4px;flex:0 0 auto}
-.msg .thumb .mq svg{width:100%;height:100%}
-.msg .thumb b{font-family:var(--cond);font-weight:700;text-transform:uppercase;font-size:15px;display:block;line-height:1.1}
-.msg .thumb span{font-size:12px;color:var(--silver-d)}
-.msg p{padding:0 6px}
-.msg .lnk{color:#9FC3FF;text-decoration:underline}
-.msg time{display:block;text-align:right;font-size:11px;color:var(--silver-d);padding:2px 6px 0}
-
-.empty{text-align:center;padding:70px 0}
-.empty h1{font-family:var(--cond);font-weight:800;font-style:italic;text-transform:uppercase;font-size:30px;color:var(--silver-l)}
-.empty p{color:var(--silver);margin:8px 0 20px}
-
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;z-index:50;background:var(--silver-l);color:var(--bg);font-weight:600;font-size:14px;padding:10px 16px;border-radius:8px;transition:.2s;pointer-events:none}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-
-@media (min-width:900px){
-  .layout{display:grid;grid-template-columns:400px 1fr;gap:56px;align-items:start}
-  .tickets{margin:0;padding:0}
-  .wa{margin-top:0}
-}
+.ok{display:flex;align-items:center;gap:10px;font-size:16px;margin-bottom:14px}
+.ok i{width:28px;height:28px;border-radius:50%;background:var(--ok);color:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.ok b{font-weight:700}
+.tix{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:0 20px}
+.tix::-webkit-scrollbar{display:none}
+.tk{flex:0 0 100%;scroll-snap-align:center;background:var(--black);color:#fff;border-radius:16px;overflow:hidden}
+.tk .hd{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 0}
+.tk .hd img{height:20px;width:auto}
+.tk .hd span{font-size:14px;color:#C9CCD1}
+.tk h1{font-size:30px;padding:10px 16px 4px}
+.tk .when{font-size:15px;color:#C9CCD1;padding:0 16px 14px}
+.tk .band{height:8px}
+.tk .qrw{background:#fff;padding:22px 16px 16px;text-align:center;color:var(--ink)}
+.qr{width:min(78vw,300px);aspect-ratio:1;margin:0 auto}
+.qr svg{width:100%;height:100%}
+.code{font-size:22px;font-weight:700;letter-spacing:.24em;margin-top:10px}
+.qrw p{font-size:15px;color:var(--ink2)}
+.seat{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:6px;padding:14px 16px;background:#fff;color:var(--ink);border-top:1px dashed #CFCBC2}
+.seat small{display:block;font-size:13px;font-weight:600;color:var(--ink2)}
+.seat b{display:block;font-size:24px;font-weight:700}
+.who{display:flex;justify-content:space-between;gap:10px;padding:0 16px 16px;background:#fff;color:var(--ink);font-size:15px}
+.who span{color:var(--ink2)}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:12px;font-size:14px;color:var(--ink2);align-items:center}
+.dots i{width:8px;height:8px;border-radius:50%;background:#CFCBC2}
+.dots i.on{background:var(--ink)}
+.acts{display:grid;grid-template-columns:1fr 1.45fr;gap:10px}
+.acts .btn-2{white-space:nowrap;font-size:16px;min-height:56px}
+.btn-dark{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border-radius:10px;background:var(--ink);color:#fff;font-weight:600;font-size:17px;text-decoration:none}
+.empty{text-align:center;padding:40px 0}
 </style>
 </head>
 <body>
-
-<header class="bar">
-  <div class="wrap">
-    <a href="index.html" aria-label="MSS inicio"><img class="logo" src="img/logo-mss.webp" alt="MSS Music Star Show" width="640" height="212"></a>
-    <a class="home" href="index.html">Ir a la cartelera</a>
-  </div>
-  <ol class="wrap steps" aria-label="Pasos de compra"><li>1. Asientos</li><li>2. Pago</li><li class="on" aria-current="step">3. Boleto</li></ol>
+<header class="stepbar">
+  <div class="in"><a class="back" href="index.html" aria-label="Ir al evento"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
+    <div class="t"><b>Tu boleto</b><span>Cardenales de Nuevo León</span></div><span class="n">Paso 3 de 3</span></div>
+  <div class="progress" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></div>
 </header>
 
-<main class="wrap" id="main"></main>
-<div class="toast" id="toast" role="status"></div>
+<main><div class="in" id="main"></div></main>
+<div class="buy" id="buy" hidden><div class="in acts">
+  <button class="btn-dark" type="button" id="save"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3"/></svg>Guardar</button>
+  <a class="btn-2" id="wa" target="_blank" rel="noopener">Mandar por WhatsApp</a>
+</div></div>
 
+<script src="js/datos.js?v=2"></script>
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2400)}
-
-let all=[];try{all=JSON.parse(localStorage.getItem('mss-boletos')||'[]')}catch(e){}
-const params=new URLSearchParams(location.search);
-const orden=params.get('orden')||localStorage.getItem('mss-ultima-orden');
-const mine=all.filter(b=>b.orden===orden);
-
-const LOGO=document.querySelector('.bar .logo').outerHTML.replace('class="logo"','');
-const qrSvg=(text,cell=5)=>{const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:cell,margin:0,scalable:true})};
-const qrText=b=>qrPayload(b);
+const orden=new URLSearchParams(location.search).get('orden')||localStorage.getItem('mss2-ultima');
+const mine=load('mss2-boletos',[]).filter(b=>b.orden===orden);
+const COL={Black:'#111',Platinum:'#AEB8C6',Oro:'#C9A24A'};
+const qrSvg=b=>{const q=qrcode(0,'M');q.addData(qrPayload(b));q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})};
 
 if(!mine.length){
-  $('#main').innerHTML=`<div class="empty"><h1>No encontramos tu boleto</h1><p>Si ya compraste, revisá el mensaje que te llegó al WhatsApp.</p><a class="btn btn-red" href="index.html">Ir a la cartelera</a></div>`;
+  $('#main').innerHTML='<div class="empty"><h1 class="title">No encontramos boletos</h1><p class="sub">Cuando comprés, tu boleto aparece aquí y te llega al WhatsApp.</p><a class="btn" href="index.html">Ir al evento</a></div>';
 }else{
   const b0=mine[0];
-  if(b0.canal==='Cortesía')document.querySelector('.steps').style.display='none';
-  const first=b0.nombre.split(' ')[0];
-  $('#main').innerHTML=`
-  <div class="hi">${b0.canal==='Cortesía'
-    ?`<h1>Cortesía para ${esc(b0.nombre)}</h1><p>${mine.length} ${mine.length===1?'boleto':'boletos'} de cortesía · ${esc(b0.tipo||'')}. ${b0.whatsapp?`Enviados al WhatsApp <b class="num">${esc(b0.whatsapp)}</b>.`:'Mandalos por WhatsApp o guardalos como imagen.'}</p>`
-    :`<h1>¡Listo, ${esc(first)}!</h1><p>${mine.length===1?'Tu boleto ya te llegó':'Tus '+mine.length+' boletos ya te llegaron'} al WhatsApp <b class="num">${esc(b0.whatsapp)}</b>.</p>`}</div>
-  <div class="layout">
-    <div>
-      <div class="tickets" id="tickets">${mine.map((b,i)=>`
-        <article class="tix" aria-label="Boleto ${i+1} de ${mine.length}">
-          <div class="t">
-            <div class="t-top"><img class="ph" src="img/boleto-fondo.webp" alt="" width="1024" height="682">
-              <div class="t-brand">${LOGO}<span>Boleto ${i+1} de ${mine.length}</span></div>
-              <div class="t-ev">Cardenales de Nuevo León</div>
-              <div class="t-when">Sábado 24 de abril de 2027 · 8:00 p. m.<br>Fórum Majadas, zona 11, Ciudad de Guatemala</div>
-            </div>
-            <div class="t-loc ${b.loc.toLowerCase()}"></div>
-            <div class="t-seat"><div><small>Localidad</small><b>${esc(b.loc)}</b></div><div><small>Fila</small><b class="num">${esc(b.fila)}</b></div><div><small>Asiento</small><b class="num">${esc(b.asiento)}</b></div></div>
-            ${b.pv?'<p class="t-pv">Fila con poca visibilidad</p>':''}
-            <div class="t-qr"><div class="qr" role="img" aria-label="Código QR del boleto ${esc(b.codigo)}">${qrSvg(qrText(b))}</div>
-              <div class="code num">${esc(b.codigo)}</div><p>Mostrá este código en la entrada</p></div>
-            <div class="t-name"><span>A nombre de</span><b>${esc(b.nombre)}</b></div>
-            <div class="t-name" style="border-top:0;padding-top:0"><span>Orden</span><b class="num">${esc(b.orden)}</b></div>
-          </div>
-        </article>`).join('')}
-      </div>
-      ${mine.length>1?`<div class="count"><div class="dots" id="dots">${mine.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div><span id="cnt">1 de ${mine.length} · deslizá para ver los demás</span></div>`:''}
-      <div class="acts">
-        <button class="btn btn-red" type="button" id="save"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3"/></svg>Guardar en el celular</button>
-        <a class="btn btn-ghost" id="wa" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg>Mandar por WhatsApp</a>
-      </div>
-    </div>
+  $('#main').innerHTML=`<p class="ok"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></i><span><b>¡Listo, ${esc(b0.nombre.split(' ')[0])}!</b> También te lo mandamos al WhatsApp.</span></p>
+  <div class="tix" id="tix">${mine.map((b,i)=>`<article class="tk" aria-label="Boleto ${i+1} de ${mine.length}">
+    <div class="hd"><img src="img/logo-plata.webp" alt="MSS" width="640" height="212"><span>Boleto ${i+1} de ${mine.length}</span></div>
+    <h1>Cardenales de Nuevo León</h1><p class="when">${EVENTO.corta} · ${EVENTO.lugar}</p>
+    <div class="band" style="background:${COL[b.loc]}"></div>
+    <div class="qrw"><div class="qr" role="img" aria-label="Código QR del boleto">${qrSvg(b)}</div><div class="code num">${esc(b.codigo)}</div><p>Mostrá este código en la entrada</p></div>
+    <div class="seat"><div><small>Localidad</small><b>${esc(b.loc)}</b></div><div><small>Fila</small><b>${esc(b.fila)}</b></div><div><small>Asiento</small><b class="num">${esc(b.asiento)}</b></div></div>
+    <div class="who"><span>A nombre de</span><b>${esc(b.nombre)}</b></div></article>`).join('')}</div>
+  ${mine.length>1?`<div class="dots" aria-hidden="true">${mine.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}<span id="cnt">&nbsp;1 de ${mine.length} · deslizá</span></div>`:''}
+  <p class="foot">Demo preparada por Excelente HN</p>`;
+  $('#buy').hidden=false;
+  const tx=$('#tix'),cur=()=>Math.round(tx.scrollLeft/(tx.firstElementChild.offsetWidth+12));
+  if(mine.length>1)tx.addEventListener('scroll',()=>{const i=cur();document.querySelectorAll('.dots i').forEach((d,j)=>d.classList.toggle('on',j===i));$('#cnt').innerHTML=`&nbsp;${i+1} de ${mine.length} · deslizá`},{passive:true});
+  $('#wa').href='https://wa.me/?text='+encodeURIComponent(`Boletos para Cardenales de Nuevo León · ${EVENTO.corta} · ${EVENTO.lugar}\n`+mine.map(b=>`${b.loc} · Fila ${b.fila} · Asiento ${b.asiento} · Código ${b.codigo}`).join('\n'));
 
-    <section class="wa" aria-label="Así te llega al WhatsApp">
-      <span class="eyebrow">Así te llega al WhatsApp</span>
-      <div class="chat">
-        <div class="chat-h"><div class="av">${LOGO}</div><div><b>MSS Music Star Show</b><span>Boletos</span></div></div>
-        <div class="chat-b"><div class="msg">
-          <div class="thumb"><div class="mq">${qrSvg(qrText(b0),2)}</div><div><b>Cardenales de Nuevo León</b><span>${mine.length} ${mine.length===1?'boleto':'boletos'} · ${esc(b0.loc)} · Fila ${esc(b0.fila)}</span></div></div>
-          <p>¡Hola, ${esc(first)}! Aquí ${mine.length===1?'está tu boleto':'están tus '+mine.length+' boletos'} para Cardenales de Nuevo León, sábado 24 de abril, 8:00 p. m., Fórum Majadas.</p>
-          <p style="margin-top:6px">${mine.map(b=>`${esc(b.loc)} · Fila ${esc(b.fila)} · Asiento ${esc(b.asiento)}`).join('<br>')}</p>
-          <p style="margin-top:6px">Mostrá el código en la entrada. <span class="lnk">Ver mi boleto</span></p>
-          <time>${new Date(b0.vendido).toLocaleTimeString('es-GT',{hour:'numeric',minute:'2-digit'})}</time>
-        </div></div>
-      </div>
-    </section>
-  </div>`;
-
-  /* Puntitos del carrusel */
-  const tk=$('#tickets');
-  if(mine.length>1)tk.addEventListener('scroll',()=>{const i=Math.round(tk.scrollLeft/(tk.firstElementChild.offsetWidth+14));
-    document.querySelectorAll('#dots i').forEach((d,j)=>d.classList.toggle('on',j===i));$('#cnt').textContent=`${i+1} de ${mine.length} · deslizá para ver los demás`},{passive:true});
-  const current=()=>mine.length>1?Math.round(tk.scrollLeft/(tk.firstElementChild.offsetWidth+14)):0;
-
-  /* Mandar por WhatsApp (a otra persona o a uno mismo) */
-  const waText=`Boletos para Cardenales de Nuevo León · Sáb 24 abr 2027, 8:00 p. m. · Fórum Majadas\n`+mine.map(b=>`${b.loc} · Fila ${b.fila} · Asiento ${b.asiento} · Código ${b.codigo}`).join('\n');
-  $('#wa').href='https://wa.me/?text='+encodeURIComponent(waText);
-
-  /* Guardar como imagen (dibuja el boleto en un lienzo) */
+  // Guardar: dibuja el boleto en una imagen del tamaño de una historia
   $('#save').onclick=async()=>{
-    const b=mine[current()];await document.fonts.ready;
-    const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+    const b=mine[cur()]||b0;await document.fonts.ready;const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
     x.fillStyle='#0B0B0D';x.fillRect(0,0,W,H);
-    x.fillStyle='#151518';x.beginPath();x.roundRect(70,90,W-140,H-180,36);x.fill();
-    x.fillStyle='#C9CCD1';x.font='700 34px "Barlow Condensed"';x.fillText('MSS · MUSIC STAR SHOW',130,190);
-    x.fillStyle='#E8E9EC';x.font='italic 800 104px "Barlow Condensed"';x.fillText('CARDENALES',130,320);x.fillText('DE NUEVO LEÓN',130,420);
-    x.fillStyle='#C9CCD1';x.font='500 38px Barlow';x.fillText('Sábado 24 de abril de 2027 · 8:00 p. m.',130,500);x.fillText('Fórum Majadas, zona 11',130,552);
-    x.fillStyle={Black:'#0B0B0D',Platinum:'#AEB8C6',Oro:'#C9A24A'}[b.loc];x.fillRect(70,600,W-140,22);if(b.loc==='Black'){x.fillStyle='#C9CCD1';x.fillRect(70,600,W-140,3);x.fillRect(70,619,W-140,3)}
-    const col=(l,v,cx)=>{x.fillStyle='#8A8D93';x.font='600 30px "Barlow Condensed"';x.fillText(l,cx,690);x.fillStyle='#E8E9EC';x.font='800 84px "Barlow Condensed"';x.fillText(String(v).toUpperCase(),cx,775)};
-    col('LOCALIDAD',b.loc,130);col('FILA',b.fila,520);col('ASIENTO',b.asiento,760);
-    const q=qrcode(0,'M');q.addData(qrText(b));q.make();const n=q.getModuleCount(),size=600,cs=Math.floor(size/n),ox=(W-cs*n)/2,oy=880;
-    x.fillStyle='#fff';x.beginPath();x.roundRect(ox-40,oy-40,cs*n+80,cs*n+80,24);x.fill();x.fillStyle='#0B0B0D';
-    for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect(ox+k*cs,oy+r*cs,cs,cs);
-    x.textAlign='center';x.fillStyle='#E8E9EC';x.font='700 56px "Barlow Condensed"';x.fillText(b.codigo.split('').join(' '),W/2,oy+cs*n+120);
-    x.fillStyle='#C9CCD1';x.font='500 36px Barlow';x.fillText('Mostrá este código en la entrada',W/2,oy+cs*n+180);
-    x.fillStyle='#8A8D93';x.font='500 32px Barlow';x.fillText('A nombre de '+b.nombre+' · Orden '+b.orden,W/2,H-150);
-    const a=document.createElement('a');a.download=`boleto-cardenales-${b.fila}-${b.asiento}.png`;a.href=c.toDataURL('image/png');a.click();
-    toast('Boleto guardado en tus fotos/descargas');
+    x.fillStyle='#fff';x.font='800 96px "Barlow Condensed"';x.fillText('CARDENALES',80,220);x.fillText('DE NUEVO LEÓN',80,315);
+    x.fillStyle='#C9CCD1';x.font='500 40px Barlow';x.fillText(EVENTO.corta,80,390);x.fillText(EVENTO.lugar,80,445);
+    x.fillStyle=COL[b.loc];x.fillRect(0,500,W,16);
+    x.fillStyle='#fff';x.fillRect(0,516,W,H-516);
+    const q=qrcode(0,'M');q.addData(qrPayload(b));q.make();const n=q.getModuleCount(),cs=Math.floor(720/n),ox=(W-cs*n)/2,oy=600;
+    x.fillStyle='#111';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect(ox+k*cs,oy+r*cs,cs,cs);
+    x.textAlign='center';x.font='700 60px Barlow';x.fillText(b.codigo.split('').join(' '),W/2,oy+cs*n+100);
+    x.fillStyle='#5A5852';x.font='500 38px Barlow';x.fillText('Mostrá este código en la entrada',W/2,oy+cs*n+160);
+    x.fillStyle='#111';x.font='700 64px Barlow';x.fillText(`${b.loc} · Fila ${b.fila} · Asiento ${b.asiento}`,W/2,H-230);
+    x.fillStyle='#5A5852';x.font='500 36px Barlow';x.fillText('A nombre de '+b.nombre,W/2,H-160);
+    const a=document.createElement('a');a.download=`boleto-cardenales-${b.fila}${b.asiento}.png`;a.href=c.toDataURL('image/png');a.click();toast('Boleto guardado');
   };
 }
 </script>

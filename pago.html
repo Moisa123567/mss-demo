@@ -3,248 +3,143 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pago · Cardenales de Nuevo León · MSS</title>
-<meta name="description" content="Pagá tus boletos para Cardenales de Nuevo León sin crear cuenta.">
+<title>Pagar · Cardenales de Nuevo León · MSS</title>
+<link rel="icon" href="img/logo-plata.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=20261201b">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/v2.css?v=2">
 <style>
-body{padding-bottom:40px}
-.bar{position:sticky;top:0;z-index:30;background:rgba(11,11,13,.97);border-bottom:1px solid var(--line)}
-.bar .wrap{display:flex;align-items:center;gap:10px;height:60px}
-.back{width:44px;height:44px;display:flex;align-items:center;justify-content:center;margin-left:-10px;border-radius:6px;color:var(--silver-l)}
-.back:hover{background:var(--s2)}
-.ev{flex:1;min-width:0;line-height:1.25}
-.ev b{display:block;font-family:var(--cond);font-weight:700;font-size:18px;text-transform:uppercase;color:var(--silver-l);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ev span{font-size:13px;color:var(--silver-d)}
-.steps{display:flex;gap:6px;padding-bottom:12px}
-.steps li{list-style:none;flex:1;font-size:12px;color:var(--silver-d);border-top:3px solid var(--line);padding-top:6px;font-weight:500}
-.steps li.done{color:var(--silver);border-color:var(--silver-d)}
-.steps li.on{color:var(--silver-l);border-color:var(--silver-l)}
-
-/* Contador de apartado */
-.hold{display:flex;align-items:center;gap:10px;background:var(--s2);border-bottom:1px solid var(--line);padding:10px 0;font-size:14px;color:var(--silver)}
-.hold .wrap{display:flex;align-items:center;gap:10px;width:100%}
-.hold svg{flex:0 0 18px;color:var(--silver)}
-.hold b{font-family:var(--cond);font-weight:700;font-size:20px;color:var(--silver-l);margin-left:auto}
-.hold.warn{background:#3A1416;color:#F3C4C6}
-.hold.warn b,.hold.warn svg{color:#fff}
-
-h1.h{font-family:var(--cond);font-weight:800;font-style:italic;text-transform:uppercase;font-size:32px;line-height:1;color:var(--silver-l);margin:22px 0 4px}
-.sub{font-size:14px;color:var(--silver-d);margin-bottom:18px}
-
-.card{background:var(--s1);border:1px solid var(--line);border-radius:10px;padding:18px 16px;margin-bottom:14px}
-.card h2{font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--silver-d);margin-bottom:12px;display:flex;justify-content:space-between;align-items:baseline}
-.card h2 a{font-family:var(--body);font-weight:500;font-size:14px;letter-spacing:0;text-transform:none;color:var(--silver);text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;margin:-14px 0}
-
-/* Boletos elegidos */
-.tk{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
-.tk:first-of-type{border-top:0;padding-top:0}
-.tk .l{flex:1;line-height:1.3}
-.tk .l b{display:block;font-size:15px;color:var(--silver-l);font-weight:600}
-.tk .l span{font-size:13px;color:var(--silver-d)}
-.tk .l span.pv{color:#E0B95B}
-.tk .p{font-family:var(--cond);font-weight:700;font-size:20px;color:var(--silver-l)}
-
-/* Formulario */
+.hold{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;color:var(--ink2);margin-bottom:14px}
+.hold b{color:var(--ink);font-weight:700}
+.hold.warn b{color:var(--red)}
+.sum{border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.sum i{width:6px;align-self:stretch;border-radius:3px;flex:0 0 auto}
+.sum .l{flex:1;line-height:1.35}
+.sum .l b{display:block;font-size:18px}
+.sum .l span{font-size:15px;color:var(--ink2)}
+.sum a{font-size:15px;font-weight:600;text-underline-offset:3px;min-height:44px;display:flex;align-items:center}
+h2.s{font-size:17px;font-weight:700;margin:24px 0 10px}
 .f{margin-bottom:14px}
-.f:last-child{margin-bottom:0}
-.f label{display:block;font-size:14px;font-weight:500;color:var(--silver);margin-bottom:6px}
-.f .hint{font-size:12px;color:var(--silver-d);margin-top:5px}
-.in{width:100%;height:52px;background:var(--bg);border:1px solid #3A3A42;border-radius:8px;padding:0 14px;font:inherit;font-size:17px;color:var(--silver-l);transition:border-color .15s}
-.in::placeholder{color:#5E6167}
-.in:focus{outline:none;border-color:var(--silver-l);box-shadow:0 0 0 3px rgba(232,233,236,.12)}
-.f.err .in{border-color:#E5484D}
-.f .em{display:none;font-size:13px;color:#FF8A8F;margin-top:5px}
+.f label{display:block;font-size:15px;font-weight:600;margin-bottom:6px}
+.f .hint{font-size:14px;color:var(--ink2);margin-top:5px}
+.f .em{display:none;font-size:14px;color:var(--red);font-weight:600;margin-top:5px}
 .f.err .em{display:block}
+.f.err .inp{border-color:var(--red)}
+.inp{width:100%;height:54px;border:1.5px solid #CFCBC2;border-radius:10px;padding:0 14px;font:inherit;font-size:17px;color:var(--ink);background:#fff}
+.inp:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(17,17,17,.12)}
 .pre{display:flex}
-.pre span{display:flex;align-items:center;padding:0 12px;border:1px solid #3A3A42;border-right:0;border-radius:8px 0 0 8px;color:var(--silver);background:var(--s2);font-size:16px}
-.pre .in{border-radius:0 8px 8px 0}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.cardnum{position:relative}
-.cardnum .brand{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-family:var(--cond);font-weight:800;font-style:italic;font-size:16px;color:var(--silver-d);letter-spacing:.04em}
-.demo-note{font-size:12px;color:var(--silver-d);background:var(--s2);border-radius:6px;padding:8px 10px;margin-bottom:14px}
-
-/* Desglose */
-.dl{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;font-size:15px;color:var(--silver)}
-.dl .num{color:var(--silver-l)}
-.dl .free{font-family:var(--cond);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:14px;color:#7FD39B}
-.dl.total{border-top:1px solid var(--line);margin-top:6px;padding-top:12px}
-.dl.total span:first-child{font-weight:600;color:var(--silver-l)}
-.dl.total .num{font-family:var(--cond);font-weight:700;font-size:30px}
-
-.pay{margin-top:6px}
-.pay .btn-red{width:100%;min-height:56px;font-size:18px}
-.pay .btn-red[disabled]{opacity:.8;cursor:progress}
-.spin{width:18px;height:18px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;display:none}
+.pre span{display:flex;align-items:center;padding:0 12px;border:1.5px solid #CFCBC2;border-right:0;border-radius:10px 0 0 10px;background:var(--soft);font-weight:600}
+.pre .inp{border-radius:0 10px 10px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wallet{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wb{min-height:54px;border-radius:10px;background:#111;color:#fff;font-weight:600;font-size:17px}
+.or{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--ink2);margin:16px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.demo{font-size:14px;color:var(--ink2);background:var(--soft);border-radius:8px;padding:8px 12px;margin-bottom:12px}
+.dl{display:flex;justify-content:space-between;padding:8px 0;font-size:16px}
+.dl .free{color:var(--ok);font-weight:700}
+.dl.total{border-top:1.5px solid var(--ink);margin-top:6px;padding-top:12px;font-weight:700;font-size:20px}
+.trust{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--ink2);margin-top:14px}
+.trust svg{flex:0 0 18px;margin-top:2px;color:var(--ink)}
+.trust b{color:var(--ink)}
+.empty{text-align:center;padding:40px 0}
+.spin{width:20px;height:20px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;display:none}
 .busy .spin{display:inline-block}
 @keyframes sp{to{transform:rotate(360deg)}}
-.trust{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;color:var(--silver);line-height:1.4}
-.trust svg{flex:0 0 18px;margin-top:1px}
-.trust strong{color:var(--silver-l);font-weight:600}
-.legal{font-size:12px;color:var(--silver-d);margin-top:12px;line-height:1.5}
-
-/* Estados especiales */
-.overlay{position:fixed;inset:0;z-index:60;background:rgba(11,11,13,.92);display:none;align-items:center;justify-content:center;padding:24px}
-.overlay.show{display:flex}
-.modal{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:26px 22px;max-width:380px;width:100%;text-align:center}
-.modal h2{font-family:var(--cond);font-weight:800;font-style:italic;text-transform:uppercase;font-size:28px;color:var(--silver-l);margin:10px 0 6px}
-.modal p{color:var(--silver);font-size:15px;margin-bottom:18px}
-.modal .ic{width:56px;height:56px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center}
-.ok .ic{background:#1C3A27;color:#7FD39B}
-.late .ic{background:#3A1416;color:#FF8A8F}
-.empty{text-align:center;padding:60px 0}
-.empty p{color:var(--silver);margin:8px 0 20px}
-
-@media (min-width:900px){
-  .layout{display:grid;grid-template-columns:1fr 380px;gap:32px;align-items:start}
-  .side{position:sticky;top:180px}
-}
 </style>
 </head>
 <body>
-
-<header class="bar">
-  <div class="wrap">
-    <a class="back" href="asientos.html" aria-label="Regresar a los asientos"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
-    <div class="ev"><b>Cardenales de Nuevo León</b><span>Sáb 24 abr 2027 · 8:00 p. m. · Fórum Majadas</span></div>
-  </div>
-  <ol class="wrap steps" aria-label="Pasos de compra"><li class="done">1. Asientos</li><li class="on" aria-current="step">2. Pago</li><li>3. Boleto</li></ol>
-  <div class="hold" id="hold" role="timer" aria-live="off"><div class="wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><span>Tus asientos están apartados por</span><b class="num" id="clock">10:00</b></div></div>
+<header class="stepbar">
+  <div class="in"><a class="back" href="localidad.html" aria-label="Regresar a localidad"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
+    <div class="t"><b>Pagar</b><span>Cardenales de Nuevo León</span></div><span class="n">Paso 2 de 3</span></div>
+  <div class="progress" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></div>
 </header>
 
-<main class="wrap" id="main">
-  <h1 class="h">Pagá tus boletos</h1>
-  <p class="sub">Sin crear cuenta. Solo tus datos para mandarte el boleto.</p>
+<main><div class="in" id="main">
+  <div class="hold" id="hold"><span>Te apartamos los asientos</span><span>Quedan <b class="num" id="clock">10:00</b></span></div>
+  <div class="sum" id="sum"></div>
 
-  <form id="form" novalidate class="layout">
-    <div>
-      <section class="card" aria-labelledby="t-datos">
-        <h2 id="t-datos">Tus datos</h2>
-        <div class="f" id="f-nombre"><label for="nombre">Nombre completo</label><input class="in" id="nombre" name="nombre" autocomplete="name" placeholder="Como aparece en tu DPI"><p class="em">Escribí tu nombre y apellido.</p></div>
-        <div class="f" id="f-correo"><label for="correo">Correo</label><input class="in" id="correo" name="correo" type="email" inputmode="email" autocomplete="email" placeholder="tucorreo@gmail.com"><p class="em">Revisá el correo, parece que le falta algo.</p></div>
-        <div class="f" id="f-wa"><label for="wa">WhatsApp</label><div class="pre"><span>+502</span><input class="in num" id="wa" name="wa" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="5555 5555" maxlength="9"></div><p class="hint">Ahí te llega el boleto, gratis.</p><p class="em">El número debe tener 8 dígitos.</p></div>
-      </section>
+  <form id="form" novalidate>
+    <h2 class="s">Tus datos</h2>
+    <div class="f" id="f-nombre"><label for="nombre">Nombre completo</label><input class="inp" id="nombre" autocomplete="name" placeholder="Nombre y apellido"><p class="em">Escribí tu nombre y apellido.</p></div>
+    <div class="f" id="f-wa"><label for="wa">WhatsApp</label><div class="pre"><span>+502</span><input class="inp num" id="wa" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="5555 5555" maxlength="9"></div><p class="hint">Ahí te llega el boleto, gratis.</p><p class="em">Tiene que tener 8 números.</p></div>
+    <div class="f" id="f-correo"><label for="correo">Correo</label><input class="inp" id="correo" type="email" inputmode="email" autocomplete="email" placeholder="tucorreo@gmail.com"><p class="em">Revisá el correo.</p></div>
 
-      <section class="card" aria-labelledby="t-pago">
-        <h2 id="t-pago">Pago con tarjeta</h2>
-        <p class="demo-note">Demo: no se cobra nada. Podés usar 4242 4242 4242 4242.</p>
-        <div class="f" id="f-num"><label for="num">Número de tarjeta</label><div class="cardnum"><input class="in num" id="num" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" maxlength="19"><span class="brand" id="brand"></span></div><p class="em">Revisá el número de la tarjeta.</p></div>
-        <div class="two">
-          <div class="f" id="f-exp"><label for="exp">Vence</label><input class="in num" id="exp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA" maxlength="5"><p class="em">Fecha no válida.</p></div>
-          <div class="f" id="f-cvv"><label for="cvv">CVV</label><input class="in num" id="cvv" inputmode="numeric" autocomplete="cc-csc" placeholder="3 dígitos" maxlength="4"><p class="em">3 o 4 dígitos.</p></div>
-        </div>
-      </section>
+    <h2 class="s">Pagá</h2>
+    <div class="wallet"><button type="button" class="wb" data-w="Apple Pay">Apple Pay</button><button type="button" class="wb" data-w="Google Pay">Google Pay</button></div>
+    <div class="or">o con tarjeta</div>
+    <p class="demo">Demo: no se cobra nada. Usá 4242 4242 4242 4242.</p>
+    <div class="f" id="f-num"><label for="num">Número de tarjeta</label><input class="inp num" id="num" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" maxlength="19"><p class="em">Revisá el número.</p></div>
+    <div class="two">
+      <div class="f" id="f-exp"><label for="exp">Vence</label><input class="inp num" id="exp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA" maxlength="5"><p class="em">Fecha no válida.</p></div>
+      <div class="f" id="f-cvv"><label for="cvv">CVV</label><input class="inp num" id="cvv" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4"><p class="em">3 o 4 números.</p></div>
     </div>
 
-    <aside class="side">
-      <section class="card" aria-labelledby="t-bol">
-        <h2 id="t-bol">Tus boletos <a href="asientos.html">Cambiar</a></h2>
-        <div id="tks"></div>
-      </section>
-
-      <section class="card" aria-labelledby="t-des">
-        <h2 id="t-des">Desglose</h2>
-        <div class="dl"><span id="dl-b">Boletos</span><span class="num" id="dl-sub">Q0</span></div>
-        <div class="dl"><span>Cargo por servicio</span><span class="num">Q0</span></div>
-        <div class="dl"><span>Envío por WhatsApp</span><span class="free">Gratis</span></div>
-        <div class="dl total"><span>Total</span><span class="num" id="dl-tot">Q0</span></div>
-      </section>
-
-      <div class="pay">
-        <button class="btn btn-red" type="submit" id="pay"><span class="spin" aria-hidden="true"></span><span id="pay-t">Pagar Q0</span></button>
-        <div class="trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><strong>El pago llega directo a la cuenta de MSS.</strong> Tus datos de tarjeta no se guardan.</span></div>
-        <p class="legal">Al pagar aceptás las reglas del evento y las condiciones de compra de MSS.</p>
-      </div>
-    </aside>
+    <h2 class="s">Total</h2>
+    <div class="dl"><span id="dl-b">Boletos</span><span class="num" id="dl-sub">Q0</span></div>
+    <div class="dl"><span>Cargo por servicio</span><span class="num">Q0</span></div>
+    <div class="dl"><span>Envío por WhatsApp</span><span class="free">Gratis</span></div>
+    <div class="dl total"><span>Total</span><span class="num" id="dl-tot">Q0</span></div>
+    <p class="trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>El pago llega directo a la cuenta de MSS.</b> No guardamos tu tarjeta.</span></p>
+    <p class="foot">Demo preparada por Excelente HN</p>
   </form>
-</main>
+</div></main>
 
-<div class="overlay" id="late" role="dialog" aria-modal="true" aria-labelledby="late-t"><div class="modal late">
-  <div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4M9 2h6"/></svg></div>
-  <h2 id="late-t">Se acabó el tiempo</h2>
-  <p>Soltamos tus asientos para que otros puedan comprarlos. Si todavía están libres, los podés volver a elegir.</p>
-  <a class="btn btn-red btn-block" href="asientos.html">Elegir asientos de nuevo</a>
-</div></div>
+<div class="buy" id="buy"><div class="in"><button class="btn" id="pay" type="submit" form="form"><span class="spin" aria-hidden="true"></span><span id="pay-t">Pagar</span></button></div></div>
 
-<div class="overlay" id="ok" role="dialog" aria-modal="true" aria-labelledby="ok-t"><div class="modal ok">
-  <div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
-  <h2 id="ok-t">¡Pago aprobado!</h2>
-  <p id="ok-p">Ya te mandamos tus boletos al WhatsApp.</p>
-  <a class="btn btn-red btn-block" href="boleto.html">Ver mi boleto</a>
-</div></div>
-
+<script src="js/datos.js?v=2"></script>
 <script>
 const $=s=>document.querySelector(s);
-const fmt=n=>'Q'+n.toLocaleString('en-US');
-let sel=[];try{sel=JSON.parse(localStorage.getItem('mss-seleccion')||'[]')}catch(e){}
-
-/* Sin asientos: mandar a elegir */
-if(!sel.length){
-  $('#main').innerHTML='<div class="empty"><h1 class="h">No tenés asientos elegidos</h1><p>Primero elegí tus asientos y después pagás.</p><a class="btn btn-red" href="asientos.html">Elegir asientos</a></div>';
-  $('#hold').style.display='none';
+const sel=load('mss2-seleccion',null);
+if(!sel||!sel.hasta||sel.hasta<Date.now()){
+  $('#main').innerHTML=`<div class="empty"><h1 class="title">${sel?'Se acabó el tiempo':'Primero elegí tus boletos'}</h1><p class="sub">${sel?'Soltamos tus asientos para que otros puedan comprar. Si siguen libres, los podés volver a elegir.':'Escogé localidad y cantidad, y después pagás.'}</p></div>`;
+  $('#buy').innerHTML='<div class="in"><a class="btn" href="localidad.html">Elegir boletos</a></div>';
+  localStorage.removeItem('mss2-seleccion');
 }else{
-  /* Boletos y desglose */
-  const total=sel.reduce((a,s)=>a+s.precio,0);
-  $('#tks').innerHTML=sel.map(s=>`<div class="tk"><div class="l"><b>${s.loc} · Fila ${s.fila} · Asiento ${s.asiento}</b><span class="${s.pv?'pv':''}">${s.pv?'Poca visibilidad':'Asiento numerado'}</span></div><span class="p num">${fmt(s.precio)}</span></div>`).join('');
-  $('#dl-b').textContent=`${sel.length} ${sel.length===1?'boleto':'boletos'}`;
-  $('#dl-sub').textContent=fmt(total);$('#dl-tot').textContent=fmt(total);$('#pay-t').textContent=`Pagar ${fmt(total)}`;
+  const L=LOCS[sel.loc];
+  $('#sum').innerHTML=`<i style="background:${L.color}"></i><div class="l"><b>${L.n} · Fila ${sel.fila}</b><span>${textoAsientos(sel.asientos)} · ${sel.qty} × ${fmt(sel.precio)}</span></div><a href="localidad.html?loc=${sel.loc}">Cambiar</a>`;
+  $('#dl-b').textContent=`${sel.qty} ${sel.qty===1?'boleto':'boletos'}`;
+  $('#dl-sub').textContent=fmt(sel.total);$('#dl-tot').textContent=fmt(sel.total);$('#pay-t').textContent='Pagar '+fmt(sel.total);
 
-  /* Contador de 10 minutos (sobrevive si recargás la página) */
-  let until=+localStorage.getItem('mss-apartado-hasta');
-  if(!until||until<Date.now()-1000*60*60){until=Date.now()+10*60*1000;localStorage.setItem('mss-apartado-hasta',until)}
-  let paid=false;
-  const tick=()=>{if(paid)return;const r=Math.max(0,until-Date.now());const m=Math.floor(r/60000),s=Math.floor(r/1000)%60;
-    $('#clock').textContent=`${m}:${String(s).padStart(2,'0')}`;$('#hold').classList.toggle('warn',r<120000);
-    if(r<=0){clearInterval(iv);localStorage.removeItem('mss-seleccion');localStorage.removeItem('mss-apartado-hasta');$('#late').classList.add('show')}};
+  // Contador discreto
   const iv=setInterval(tick,1000);tick();
+  function tick(){const r=sel.hasta-Date.now();if(r<=0){clearInterval(iv);location.reload();return}
+    $('#clock').textContent=`${Math.floor(r/60000)}:${String(Math.floor(r/1000)%60).padStart(2,'0')}`;$('#hold').classList.toggle('warn',r<120000)}
 
-  /* Formatos mientras escribís */
+  // Formatos mientras se escribe
   const num=$('#num'),exp=$('#exp'),cvv=$('#cvv'),wa=$('#wa');
-  num.addEventListener('input',()=>{const d=num.value.replace(/\D/g,'').slice(0,16);num.value=d.replace(/(\d{4})(?=\d)/g,'$1 ');
-    $('#brand').textContent=/^4/.test(d)?'VISA':/^(5[1-5]|2[2-7])/.test(d)?'MASTERCARD':/^3[47]/.test(d)?'AMEX':''});
-  exp.addEventListener('input',e=>{let d=exp.value.replace(/\D/g,'').slice(0,4);if(d.length>=3)d=d.slice(0,2)+'/'+d.slice(2);exp.value=d});
-  cvv.addEventListener('input',()=>cvv.value=cvv.value.replace(/\D/g,'').slice(0,4));
-  wa.addEventListener('input',()=>{const d=wa.value.replace(/\D/g,'').slice(0,8);wa.value=d.length>4?d.slice(0,4)+' '+d.slice(4):d});
+  num.oninput=()=>{num.value=num.value.replace(/\D/g,'').slice(0,16).replace(/(\d{4})(?=\d)/g,'$1 ')};
+  exp.oninput=()=>{let d=exp.value.replace(/\D/g,'').slice(0,4);if(d.length>=3)d=d.slice(0,2)+'/'+d.slice(2);exp.value=d};
+  cvv.oninput=()=>{cvv.value=cvv.value.replace(/\D/g,'').slice(0,4)};
+  wa.oninput=()=>{const d=wa.value.replace(/\D/g,'').slice(0,8);wa.value=d.length>4?d.slice(0,4)+' '+d.slice(4):d};
 
-  /* Validación */
   const luhn=n=>{let s=0,a=false;for(let i=n.length-1;i>=0;i--){let d=+n[i];if(a){d*=2;if(d>9)d-=9}s+=d;a=!a}return s%10===0};
-  const rules={
-    nombre:()=>$('#nombre').value.trim().split(/\s+/).length>=2,
-    correo:()=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('#correo').value.trim()),
+  const R={nombre:()=>$('#nombre').value.trim().split(/\s+/).length>=2,
     wa:()=>wa.value.replace(/\D/g,'').length===8,
+    correo:()=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('#correo').value.trim()),
     num:()=>{const d=num.value.replace(/\D/g,'');return d.length>=15&&luhn(d)},
-    exp:()=>{const m=exp.value.match(/^(\d{2})\/(\d{2})$/);if(!m)return false;const mm=+m[1],yy=2000+ +m[2];if(mm<1||mm>12)return false;return new Date(yy,mm,1)>new Date()},
-    cvv:()=>/^\d{3,4}$/.test(cvv.value),
-  };
-  const check=k=>{const ok=rules[k]();$('#f-'+k).classList.toggle('err',!ok);$('#'+k).setAttribute('aria-invalid',!ok);return ok};
-  Object.keys(rules).forEach(k=>{$('#'+k).addEventListener('blur',()=>{if($('#'+k).value)check(k)});$('#'+k).addEventListener('input',()=>{if($('#f-'+k).classList.contains('err'))check(k)})});
+    exp:()=>{const m=exp.value.match(/^(\d{2})\/(\d{2})$/);return !!m&&+m[1]>=1&&+m[1]<=12&&new Date(2000+ +m[2],+m[1],1)>new Date()},
+    cvv:()=>/^\d{3,4}$/.test(cvv.value)};
+  const check=k=>{const ok=R[k]();$('#f-'+k).classList.toggle('err',!ok);$('#'+k).setAttribute('aria-invalid',!ok);return ok};
+  Object.keys(R).forEach(k=>$('#'+k).addEventListener('blur',()=>{if($('#'+k).value)check(k)}));
+  const valid=keys=>{const bad=keys.filter(k=>!check(k));if(bad.length){$('#'+bad[0]).focus();return false}return true};
 
-  /* Pagar (simulado) */
-  $('#form').addEventListener('submit',e=>{
-    e.preventDefault();
-    const bad=Object.keys(rules).filter(k=>!check(k));
-    if(bad.length){$('#'+bad[0]).focus();return}
-    const b=$('#pay');b.disabled=true;b.classList.add('busy');$('#pay-t').textContent='Procesando pago…';
+  function pagar(metodo){
+    const b=$('#pay');b.disabled=true;b.classList.add('busy');$('#pay-t').textContent=metodo==='Tarjeta'?'Procesando pago…':'Confirmando con '+metodo+'…';
     setTimeout(()=>{
-      paid=true;clearInterval(iv);
-      const nombre=$('#nombre').value.trim(),tel='+502 '+wa.value,correo=$('#correo').value.trim();
+      clearInterval(iv);
+      const nombre=$('#nombre').value.trim(),tel='+502 '+wa.value;
       const orden='MSS-'+Date.now().toString(36).toUpperCase().slice(-6);
-      const code=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%32]).join('');
-      const nuevos=sel.map(s=>({codigo:`${code()}`,orden,evento:'Cardenales de Nuevo León',fecha:'2027-04-24T20:00',lugar:'Fórum Majadas, zona 11',
-        loc:s.loc,fila:s.fila,asiento:s.asiento,precio:s.precio,pv:s.pv,id:s.id,nombre,correo,whatsapp:tel,
-        canal:localStorage.getItem('mss-canal')||'TikTok',vendido:new Date().toISOString(),entro:null}));
-      const prev=JSON.parse(localStorage.getItem('mss-boletos')||'[]');
-      localStorage.setItem('mss-boletos',JSON.stringify(prev.concat(nuevos)));
-      localStorage.setItem('mss-ultima-orden',orden);
-      const vend=JSON.parse(localStorage.getItem('mss-vendidos')||'[]');
-      localStorage.setItem('mss-vendidos',JSON.stringify(vend.concat(sel.map(s=>s.id))));
-      localStorage.removeItem('mss-seleccion');localStorage.removeItem('mss-apartado-hasta');
-      $('#hold').style.display='none';
-      $('#ok-p').textContent=`Ya te mandamos ${nuevos.length===1?'tu boleto':'tus '+nuevos.length+' boletos'} al WhatsApp ${tel}. Orden ${orden}.`;
-      $('#ok').classList.add('show');
-    },1600);
-  });
+      const nuevos=sel.asientos.map(n=>({codigo:newCode(),orden,loc:L.n,fila:sel.fila,asiento:n,precio:sel.precio,nombre,whatsapp:tel,correo:$('#correo').value.trim(),
+        canal:localStorage.getItem('mss2-canal')||'TikTok',metodo,vendido:new Date().toISOString(),id:`${sel.loc}-${sel.fila}-${n}`}));
+      save('mss2-boletos',load('mss2-boletos',[]).concat(nuevos));
+      save('mss2-vendidos',load('mss2-vendidos',[]).concat(nuevos.map(x=>x.id)));
+      localStorage.setItem('mss2-ultima',orden);localStorage.removeItem('mss2-seleccion');
+      location.href='boleto.html?orden='+encodeURIComponent(orden);
+    },1500);
+  }
+  $('#form').addEventListener('submit',e=>{e.preventDefault();if(valid(['nombre','wa','correo','num','exp','cvv']))pagar('Tarjeta')});
+  document.querySelectorAll('.wb').forEach(b=>b.onclick=()=>{if(valid(['nombre','wa','correo']))pagar(b.dataset.w)});
 }
 </script>
 </body>
