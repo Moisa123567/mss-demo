@@ -7,12 +7,12 @@
 <link rel="icon" href="img/logo-plata.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/v2.css?v=4">
+<link rel="stylesheet" href="css/v2.css?v=6">
 <style>
 main{padding-bottom:150px}
 .cards{display:grid;gap:10px}
-.card{display:grid;grid-template-columns:1fr 96px;gap:12px;align-items:center;text-align:left;border:1.5px solid var(--line);border-radius:12px;padding:14px 14px 14px 22px;min-height:108px;background:#fff;position:relative;overflow:visible;transition:border-color .15s,box-shadow .15s}
-.card .strip{position:absolute;left:0;top:0;bottom:0;width:8px;border-radius:12px 0 0 12px}
+.card{display:grid;grid-template-columns:1fr 96px;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:16px;padding:14px 14px 14px 22px;min-height:108px;background:#fff;position:relative;overflow:visible;transition:border-color .15s,box-shadow .15s}
+.card .strip{position:absolute;left:0;top:0;bottom:0;width:8px;border-radius:16px 0 0 12px}
 .card[aria-checked="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 .card .nm{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700}
 .card .nm i{width:14px;height:14px;border-radius:3px;flex:0 0 auto}
@@ -25,8 +25,8 @@ main{padding-bottom:150px}
 .card .ck{position:absolute;top:-9px;left:-9px;box-shadow:0 0 0 3px #fff;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;display:none;align-items:center;justify-content:center}
 .card[aria-checked="true"] .ck{display:flex}
 h2.s{font-size:17px;font-weight:700;margin:26px 0 10px}
-.qty{display:flex;align-items:center;justify-content:space-between;border:1.5px solid var(--line);border-radius:12px;padding:8px}
-.qty button{width:56px;height:56px;border-radius:10px;background:var(--soft);font-size:28px;font-weight:500;color:var(--ink)}
+.qty{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:16px;padding:8px}
+.qty button{width:56px;height:56px;border-radius:12px;background:var(--soft);font-size:28px;font-weight:500;color:var(--ink)}
 .qty button:disabled{opacity:.35;cursor:not-allowed}
 .qty output{font-family:'Big Shoulders Display';font-size:40px;font-weight:800;line-height:1}
 .qty span{font-size:15px;color:var(--ink2)}
@@ -62,7 +62,7 @@ h2.s{font-size:17px;font-weight:700;margin:26px 0 10px}
   <button class="btn" id="pick" type="button">Escoger mis asientos</button>
 </div></div>
 
-<script src="js/datos.js?v=4"></script>
+<script src="js/datos.js?v=6"></script>
 <script>
 const $=s=>document.querySelector(s);
 const p=new URLSearchParams(location.search);

@@ -7,32 +7,24 @@
 <link rel="icon" href="img/logo-plata.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/v2.css?v=4">
+<link rel="stylesheet" href="css/v2.css?v=6">
 <style>
 .hold{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;color:var(--ink2);margin-bottom:14px}
 .hold b{color:var(--ink);font-weight:700}
 .hold.warn b{color:var(--red)}
-.sum{border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.sum{border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px}
 .sum i{width:6px;align-self:stretch;border-radius:3px;flex:0 0 auto}
 .sum .l{flex:1;line-height:1.35}
 .sum .l b{display:block;font-size:18px}
 .sum .l span{font-size:15px;color:var(--ink2)}
 .sum a{font-size:15px;font-weight:600;text-underline-offset:3px;min-height:44px;display:flex;align-items:center}
 h2.s{font-size:17px;font-weight:700;margin:24px 0 10px}
-.f{margin-bottom:14px}
-.f label{display:block;font-size:15px;font-weight:600;margin-bottom:6px}
-.f .hint{font-size:14px;color:var(--ink2);margin-top:5px}
-.f .em{display:none;font-size:14px;color:var(--red);font-weight:600;margin-top:5px}
-.f.err .em{display:block}
-.f.err .inp{border-color:var(--red)}
-.inp{width:100%;height:54px;border:1.5px solid #CFCBC2;border-radius:10px;padding:0 14px;font:inherit;font-size:17px;color:var(--ink);background:#fff}
-.inp:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(17,17,17,.12)}
 .pre{display:flex}
-.pre span{display:flex;align-items:center;padding:0 12px;border:1.5px solid #CFCBC2;border-right:0;border-radius:10px 0 0 10px;background:var(--soft);font-weight:600}
+.pre span{display:flex;align-items:center;padding:0 12px;border:1.5px solid #CFCBC2;border-right:0;border-radius:12px 0 0 10px;background:var(--soft);font-weight:600}
 .pre .inp{border-radius:0 10px 10px 0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .wallet{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.wb{min-height:54px;border-radius:10px;background:#111;color:#fff;font-weight:600;font-size:17px}
+.wb{min-height:54px;border-radius:999px;background:#111;color:#fff;font-weight:600;font-size:17px}
 .or{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--ink2);margin:16px 0}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 .demo{font-size:14px;color:var(--ink2);background:var(--soft);border-radius:8px;padding:8px 12px;margin-bottom:12px}
@@ -90,7 +82,7 @@ h2.s{font-size:17px;font-weight:700;margin:24px 0 10px}
 
 <div class="buy" id="buy"><div class="in"><button class="btn" id="pay" type="submit" form="form"><span class="spin" aria-hidden="true"></span><span id="pay-t">Pagar</span></button></div></div>
 
-<script src="js/datos.js?v=4"></script>
+<script src="js/datos.js?v=6"></script>
 <script>
 const $=s=>document.querySelector(s);
 const sel=load('mss2-seleccion',null);
@@ -137,7 +129,7 @@ if(!sel||!sel.hasta||sel.hasta<Date.now()){
   function pagar(metodo){
     const b=$('#pay');b.disabled=true;b.classList.add('busy');$('#pay-t').textContent=metodo==='Tarjeta'?'Procesando pago…':'Confirmando con '+metodo+'…';
     setTimeout(()=>{
-      clearInterval(iv);
+      clearInterval(iv);navigator.vibrate?.(60);
       const nombre=$('#nombre').value.trim(),tel='+502 '+wa.value;
       const orden='MSS-'+Date.now().toString(36).toUpperCase().slice(-6);
       const nuevos=det.map(({fila,n})=>({codigo:newCode(),orden,loc:L.n,fila,asiento:n,precio:sel.precio,nombre,whatsapp:tel,correo:$('#correo').value.trim(),

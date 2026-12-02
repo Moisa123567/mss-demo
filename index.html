@@ -12,20 +12,20 @@
 <link rel="icon" href="img/logo-plata.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/v2.css?v=4"><link rel="stylesheet" href="css/cine.css?v=4">
+<link rel="stylesheet" href="css/v2.css?v=6"><link rel="stylesheet" href="css/cine.css?v=6">
 <style>
-.info{padding:6px 20px 8px;position:relative;z-index:2}
+.info{padding:8px var(--side) 8px;position:relative;z-index:2}
 .info h1{font-size:64px;margin:14px 0 14px}
 .info .when{font-size:16px;line-height:1.5}
 .info .when b{color:#fff;font-weight:700}
 .price{display:flex;align-items:baseline;gap:8px;margin:20px 0 14px}
 .price b{font-family:'Big Shoulders Display';font-weight:800;font-size:36px;color:#fff}
-.sec{padding:34px 20px 0;max-width:1280px;margin:0 auto}
+.sec{padding:64px var(--side) 0;max-width:1328px;margin:0 auto}
 .sec h2{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#A9ABB2;margin-bottom:12px}
 .evs{display:grid;gap:12px}
-.ev{border:1px solid #232327;border-radius:12px;overflow:hidden;background:#0E0E10}
+.ev{border:1px solid #232327;border-radius:16px;overflow:hidden;background:#0E0E10}
 .ev .shot img{animation:none}
-.ev .b{padding:16px}
+.ev .b{padding:24px}
 .ev .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#111;background:#E0B95B;border-radius:3px;padding:3px 8px}
 .ev h3{font-family:'Big Shoulders Display';font-weight:900;font-size:34px;line-height:.9;text-transform:uppercase;color:#fff;margin:10px 0 6px}
 .ev p{font-size:15px;color:#A9ABB2}
@@ -37,7 +37,7 @@
   .info h1{font-size:clamp(84px,7.4vw,140px)}
   .info .btn{max-width:420px}
   .evs{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
-  .sec{padding:10px 40px 0}
+  .sec{padding:96px var(--side) 0}
 }
 </style>
 </head>
@@ -53,7 +53,7 @@
     <p class="when muted rise d3"><b>Sábado 24 de abril de 2027 · 8:00 p. m.</b><br>Fórum Majadas, zona 11</p>
     <div class="rise d4">
       <p class="price"><span class="muted">Desde</span><b class="num">Q450</b><span class="muted">precio final</span></p>
-      <a class="btn" href="evento.html">Ver boletos</a>
+      <a class="btn" href="evento.html">Ver boletos <span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
     </div>
   </div>
 </section>
@@ -76,7 +76,7 @@
   <div style="height:30px"></div>
 </section>
 
-<script src="js/datos.js?v=4"></script>
+<script src="js/datos.js?v=6"></script>
 <script>
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 load('mss2-eventos',[]).forEach(e=>{
