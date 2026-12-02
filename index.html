@@ -83,7 +83,7 @@
   <div class="shade"></div>
   <div class="wrap top">
     <a href="#" aria-label="MSS inicio"><svg class="logo" viewBox="0 0 220 70" aria-hidden="true"><defs><linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F3F5"/><stop offset=".55" stop-color="#C9CCD1"/><stop offset="1" stop-color="#8A8D93"/></linearGradient></defs><path d="M4 46 L22 10 Q25 5 28 10 L40 32 L52 10 Q55 5 58 10 L76 46 L64 46 L55 28 L46 46 L34 46 L25 28 L16 46 Z" fill="url(#m)"/><text x="78" y="46" font-family="Barlow Condensed" font-weight="800" font-style="italic" font-size="50" fill="url(#m)">SS</text><text x="6" y="64" font-family="Barlow Condensed" font-weight="600" font-size="13.5" letter-spacing="4.2" fill="#C9CCD1">MUSIC STAR SHOW</text></svg></a>
-    <nav><a class="on" href="#">Eventos</a><a class="hide-m" href="#">Puntos de venta</a><a href="boleto.html">Mi boleto</a></nav>
+    <nav><a class="on" href="#">Eventos</a><a class="hide-m" href="#puntos">Puntos de venta</a><a href="boleto.html">Mi boleto</a></nav>
   </div>
 
   <div class="wrap hero-inner" style="position:relative;z-index:2;margin-top:auto;width:100%">
@@ -121,7 +121,12 @@
       <span class="tag">Próximamente · Salamá, Baja Verapaz</span>
       <h3>Festival Grupero SalamáFer 2027</h3>
       <p>19 años de tradición en el Estadio San Juan. Te avisamos por WhatsApp el día que salgan los boletos.</p>
-      <a class="btn btn-ghost" href="#">Avisame cuando salgan</a>
+      <form id="aviso" style="display:flex;gap:8px;flex-wrap:wrap" autocomplete="off">
+        <label for="aviso-wa" style="position:absolute;left:-9999px">Tu WhatsApp</label>
+        <input id="aviso-wa" type="tel" inputmode="numeric" maxlength="9" placeholder="Tu WhatsApp" style="flex:1;min-width:150px;height:52px;background:var(--bg);border:1px solid #3A3A42;border-radius:6px;padding:0 14px;font:inherit;font-size:17px;color:var(--silver-l)">
+        <button class="btn btn-ghost" type="submit">Avisame cuando salgan</button>
+      </form>
+      <p id="aviso-ok" hidden style="color:var(--silver-l);font-weight:600;margin:0">Listo. Te escribimos al WhatsApp el día que salgan los boletos.</p>
     </div>
   </article>
 
@@ -139,8 +144,8 @@
 </main>
 
 <footer class="wrap">
-  <div class="row"><a href="https://www.instagram.com/mssmusicstarshow/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@music.star.show.live" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/profile.php?id=61591618441838" target="_blank" rel="noopener">Facebook</a><a href="#">Puntos de venta</a></div>
-  <div>Auto Market Paiz, Salamá · Súper Tienda Paiz, San Juan</div>
+  <div class="row"><a href="https://www.instagram.com/mssmusicstarshow/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@music.star.show.live" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/profile.php?id=61591618441838" target="_blank" rel="noopener">Facebook</a><a href="#puntos">Puntos de venta</a></div>
+  <div id="puntos">Puntos de venta: Auto Market Paiz, Salamá · Súper Tienda Paiz, San Juan</div>
   <div class="row" style="margin-top:14px"><a href="panel.html">Ver como MSS (panel)</a><a href="taquilla.html">Taquilla</a><a href="escaner.html">Escáner de entrada</a></div>
   <div class="credit">Demo preparada por Excelente HN</div>
 </footer>
@@ -160,6 +165,13 @@ const st=document.getElementById('sticky'),heroCta=document.querySelector('.hero
 function chk(){const a=heroCta.getBoundingClientRect().bottom<0;const r=locs.getBoundingClientRect();const inView=r.top<innerHeight&&r.bottom>0;st.classList.toggle('show',a&&!inView)}
 addEventListener('scroll',chk,{passive:true});chk();
 document.documentElement.style.scrollBehavior='smooth';
+// "Avisame cuando salgan" (SalamáFer): guarda el número en la lista de espera de la demo
+const av=document.getElementById('aviso'),avw=document.getElementById('aviso-wa');
+avw.addEventListener('input',()=>{const d=avw.value.replace(/\D/g,'').slice(0,8);avw.value=d.length>4?d.slice(0,4)+' '+d.slice(4):d});
+av.addEventListener('submit',e=>{e.preventDefault();const d=avw.value.replace(/\D/g,'');
+  if(d.length!==8){avw.focus();avw.style.borderColor='#E5484D';return}
+  const l=JSON.parse(localStorage.getItem('mss-avisos')||'[]');l.push({wa:'+502 '+d.slice(0,4)+' '+d.slice(4),evento:'SalamáFer 2027',t:new Date().toISOString()});localStorage.setItem('mss-avisos',JSON.stringify(l));
+  av.hidden=true;document.getElementById('aviso-ok').hidden=false});
 // Boletos ORO que quedan (baja con las compras hechas en la demo)
 try{const v=JSON.parse(localStorage.getItem('mss-vendidos')||'[]').filter(i=>/^[GHI]/.test(i)).length;document.getElementById('oro-left').textContent='Quedan '+(205-v)}catch(e){}
 </script>
