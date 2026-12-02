@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cardenales de Nuevo León en Guatemala · MSS Music Star Show</title>
+<meta name="description" content="Por primera vez en Ciudad de Guatemala. Sábado 24 de abril de 2027, Fórum Majadas. Boletos desde Q450, sin crear cuenta.">
+<meta property="og:title" content="Cardenales de Nuevo León · 24 de abril · Fórum Majadas">
+<meta property="og:image" content="https://moisa123567.github.io/mss-demo/img/compartir.jpg">
+<link rel="icon" href="img/logo-plata.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/v2.css?v=3"><link rel="stylesheet" href="css/cine.css?v=3">
+<style>
+.bar-top .back{width:44px;height:44px;display:flex;align-items:center;justify-content:center;margin-left:-10px;color:#fff}
+.shot{height:54svh;min-height:330px;max-height:620px}
+.shot img{object-position:center 22%}
+.txt{position:relative;margin-top:-70px;padding:0 20px 130px;z-index:2}
+h1{font-size:46px;margin:12px 0 18px}
+.facts{display:grid;gap:12px;font-size:17px}
+.facts div{display:grid;grid-template-columns:72px 1fr;gap:10px}
+.facts dt{font-size:14px;font-weight:600;color:#9A9CA3;padding-top:2px}
+.facts dd b{color:#fff}
+.facts a{color:#fff;font-weight:600;text-underline-offset:3px}
+.locs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:24px}
+.lc{display:block;border:1px solid #2C2C31;background:#0E0E10;border-radius:12px;padding:12px 10px;text-decoration:none;color:#fff}
+.lc:hover{border-color:#8A8D93}
+.lc i{display:block;height:6px;border-radius:3px;margin-bottom:10px}
+.lc b{display:block;font-size:15px;font-weight:700}
+.lc .p{display:block;font-size:22px;font-weight:700;margin-top:2px}
+.lc small{display:block;font-size:13px;color:#9A9CA3;margin-top:2px}
+.lc small.few{color:#FF8A8F;font-weight:600}
+.note{font-size:15px;color:#B9BBC1;margin-top:16px}
+.buy.dark{background:#050506;border-top:1px solid #222}
+@media (min-width:900px){.txt{max-width:640px;margin:-110px auto 0}h1{font-size:64px}}
+</style>
+</head>
+<body class="cine">
+<header class="bar-top"><div class="in"><a class="back" href="index.html" aria-label="Regresar a la cartelera"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a><img src="img/logo-plata.webp" alt="MSS Music Star Show" width="640" height="212"><a href="boleto.html">Mis boletos</a></div></header>
+
+<div class="shot"><img src="img/grupo.webp" alt="Cardenales de Nuevo León" width="1600" height="921" fetchpriority="high"></div>
+<main class="txt in">
+  <span class="kick rise d1">Por primera vez en Guatemala</span>
+  <h1 class="rise d2">Cardenales de Nuevo León</h1>
+  <dl class="facts rise d3">
+    <div><dt>Cuándo</dt><dd><b>Sábado 24 de abril de 2027</b><br>8:00 p. m.</dd></div>
+    <div><dt>Dónde</dt><dd>Fórum Majadas, zona 11<br><a href="https://maps.google.com/?q=Forum+Majadas+Guatemala" target="_blank" rel="noopener">Cómo llegar</a></dd></div>
+  </dl>
+  <div class="locs rise d4" id="locs"></div>
+  <p class="note rise d4">El precio que ves es el que pagás. Sin crear cuenta.</p>
+</main>
+
+<div class="buy dark"><div class="in"><a class="btn split" href="localidad.html">Comprar boletos <span class="num">desde Q450</span></a></div></div>
+
+<script src="js/datos.js?v=3"></script>
+<script>
+document.getElementById('locs').innerHTML=ORDEN.map(k=>{const L=LOCS[k],q=quedan(k);
+  return `<a class="lc" href="localidad.html?loc=${k}"><i style="background:${L.color};${k==='black'?'box-shadow:inset 0 0 0 1.5px #F4F4F5':''}"></i><b>${L.n}</b><span class="p num">${fmt(L.p)}</span><small class="num${q<300?' few':''}">${q<300?'Últimos '+nf(q):'Quedan '+nf(q)}</small></a>`}).join('');
+</script>
+</body>
+</html>

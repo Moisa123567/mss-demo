@@ -40,6 +40,7 @@ main{padding:22px 20px 140px}
 .btn.split span{font-weight:500;opacity:.95}
 .btn[aria-disabled="true"],.btn:disabled{background:#C9C6BF;color:#fff;cursor:not-allowed;pointer-events:none}
 .btn-2{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border:1.5px solid var(--ink);border-radius:10px;font-weight:600;font-size:17px;text-decoration:none;background:#fff}
+.btn-2:disabled{opacity:.4;cursor:not-allowed}
 .link{font-weight:600;text-underline-offset:3px}
 
 .foot{font-size:13px;color:var(--ink2);text-align:center;margin-top:32px}

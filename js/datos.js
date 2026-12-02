@@ -7,7 +7,7 @@ const LOCS={
   oro:     {n:'Oro',     p:450, cap:600,  left:205,  zona:'Atrás',               color:'#C9A24A', filas:'RSTUVWXY'},
 };
 const ORDEN=['black','platinum','oro'];
-const MAX=8, POR_FILA=16; // en el mapa se enseña la sección del centro: 8 filas de 16 asientos
+const MAX=6, POR_FILA=7; // en el mapa se enseña la sección del centro: 8 filas de 7 asientos grandes
 const fmt=n=>'Q'+Math.round(n).toLocaleString('en-US');
 const nf=n=>Math.round(n).toLocaleString('en-US');
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};

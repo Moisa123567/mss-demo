@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ventas · Panel MSS</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/logo-plata.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/v2.css?v=3">
+<style>
+.top{background:var(--black);color:#fff}
+.top .in{display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 20px;max-width:900px}
+.top img{height:24px;width:auto}
+.top a{color:#fff;font-size:15px;font-weight:500;text-decoration:none;min-height:44px;display:flex;align-items:center}
+main .in{max-width:900px}
+.ev{font-size:16px;color:var(--ink2);margin-bottom:18px}
+.hero{border-bottom:1.5px solid var(--ink);padding-bottom:18px;margin-bottom:22px}
+.hero small{display:block;font-size:15px;font-weight:600;color:var(--ink2)}
+.hero b{display:block;font-family:'Barlow Condensed';font-weight:800;font-size:56px;line-height:1}
+.hero span{font-size:16px;color:var(--ink2)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:26px}
+.k{background:var(--soft);border-radius:12px;padding:14px 16px}
+.k small{display:block;font-size:14px;font-weight:600;color:var(--ink2)}
+.k b{display:block;font-size:28px;font-weight:700;margin-top:2px}
+.k span{font-size:14px;color:var(--ink2)}
+h2{font-size:18px;font-weight:700;margin-bottom:4px}
+.h2s{font-size:15px;color:var(--ink2);margin-bottom:14px}
+.block{margin-bottom:30px}
+.bar{margin-bottom:16px}
+.bar .r{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+.bar .r b{display:flex;align-items:center;gap:8px;font-size:17px}
+.bar .r b i{width:12px;height:12px;border-radius:3px}
+.bar .r span{font-size:16px;font-weight:600}
+.bar .r span small{font-weight:400;color:var(--ink2);margin-left:6px}
+.track{height:12px;background:#ECE9E2;border-radius:0 4px 4px 0;overflow:hidden}
+.fill{height:100%;background:var(--ink);border-radius:0 4px 4px 0;transition:width .5s}
+.bar .cap{font-size:14px;color:var(--ink2);margin-top:5px}
+.new{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;color:#fff;background:var(--red);border-radius:4px;padding:2px 7px;margin-left:6px;vertical-align:2px}
+.tip{font-size:15px;color:var(--ink2);background:var(--soft);border-radius:10px;padding:12px 14px;margin-top:6px}
+.tip b{color:var(--ink)}
+.more{font-size:15px;color:var(--ink2);border-top:1px solid var(--line);padding-top:16px}
+@media (min-width:860px){
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  .kpis{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><img src="img/logo-plata.webp" alt="MSS Music Star Show" width="640" height="212"><a href="panel.html">Volver al panel</a></div></header>
+
+<main><div class="in">
+  <h1 class="title">Ventas</h1>
+  <p class="ev">Cardenales de Nuevo León · Sáb 24 abr 2027 · Fórum Majadas</p>
+
+  <div class="hero"><small>Total vendido</small><b class="num" id="total">Q0</b><span id="total-s"></span></div>
+
+  <div class="kpis">
+    <div class="k"><small>Vendido hoy</small><b class="num" id="hoy">Q0</b><span id="hoy-s"></span></div>
+    <div class="k"><small>Boletos disponibles</small><b class="num" id="disp">0</b><span id="disp-s"></span></div>
+  </div>
+
+  <div class="cols">
+    <section class="block" aria-labelledby="h-loc">
+      <h2 id="h-loc">Por localidad</h2><p class="h2s">Qué parte de cada localidad ya se vendió</p>
+      <div id="locs"></div>
+    </section>
+    <section class="block" aria-labelledby="h-can">
+      <h2 id="h-can">Por canal <span class="new">NUEVO</span></h2><p class="h2s">De dónde vienen tus compradores</p>
+      <div id="canal"></div>
+      <p class="tip"><b>TikTok vende más.</b> Cada enlace que publicás lleva su marca, así sabés qué red te trae compradores.</p>
+    </section>
+  </div>
+  <p class="foot">Demo preparada por Excelente HN</p>
+</div></main>
+
+<script src="js/datos.js?v=3"></script>
+<script>
+const $=s=>document.querySelector(s);
+const BASE_CANAL={TikTok:672,Instagram:298,Facebook:131,Taquilla:374}; // suma 1,475 = vendidos base
+const BASE_HOY=38;
+function render(){
+  const demo=load('mss2-boletos',[]),hoyStr=new Date().toDateString();
+  const locs=ORDEN.map(k=>{const L=LOCS[k],sold=L.cap-quedan(k);return{...L,k,sold,money:sold*L.p}});
+  const total=locs.reduce((a,l)=>a+l.money,0),sold=locs.reduce((a,l)=>a+l.sold,0),cap=locs.reduce((a,l)=>a+l.cap,0);
+  const hoyDemo=demo.filter(b=>new Date(b.vendido).toDateString()===hoyStr);
+  $('#total').textContent=fmt(total);$('#total-s').textContent=`${nf(sold)} boletos · ${Math.round(sold/cap*100)}% del Fórum`;
+  $('#hoy').textContent=fmt(BASE_HOY*620+hoyDemo.reduce((a,b)=>a+b.precio,0));$('#hoy-s').textContent=`${BASE_HOY+hoyDemo.length} boletos`;
+  $('#disp').textContent=nf(cap-sold);$('#disp-s').textContent=`de ${nf(cap)}`;
+  $('#locs').innerHTML=locs.map(l=>`<div class="bar"><div class="r"><b><i style="background:${l.color}"></i>${l.n}</b><span class="num">${nf(l.sold)}<small>${fmt(l.money)}</small></span></div>
+    <div class="track"><div class="fill" style="width:0" data-w="${(l.sold/l.cap*100).toFixed(1)}"></div></div><p class="cap num">${Math.round(l.sold/l.cap*100)}% vendido · quedan ${nf(l.cap-l.sold)} de ${nf(l.cap)}</p></div>`).join('');
+  const can={...BASE_CANAL};demo.forEach(b=>can[b.canal]=(can[b.canal]||0)+1);
+  const tc=Object.values(can).reduce((a,b)=>a+b,0),rows=Object.entries(can).sort((a,b)=>b[1]-a[1]),maxC=rows[0][1];
+  $('#canal').innerHTML=rows.map(([n,v])=>`<div class="bar"><div class="r"><b>${n}</b><span class="num">${nf(v)}<small>${Math.round(v/tc*100)}%</small></span></div>
+    <div class="track"><div class="fill" style="width:0" data-w="${(v/maxC*100).toFixed(1)}"></div></div></div>`).join('');
+  requestAnimationFrame(()=>document.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%'));
+}
+render();addEventListener('storage',render);
+</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crear evento · Panel MSS</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/logo-plata.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/v2.css?v=3">
+<style>
+.f{margin-bottom:16px}
+.f>label,.f>.lb{display:block;font-size:15px;font-weight:600;margin-bottom:6px}
+.inp{width:100%;height:54px;border:1.5px solid #CFCBC2;border-radius:10px;padding:0 14px;font:inherit;font-size:17px;color:var(--ink);background:#fff}
+.inp:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(17,17,17,.12)}
+.f.err .inp{border-color:var(--red)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fmt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fmt button{border:2px solid var(--line);border-radius:12px;padding:14px;text-align:left;min-height:112px;background:#fff}
+.fmt button[aria-checked="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.fmt b{display:block;font-size:18px;font-weight:700}
+.fmt span{display:block;font-size:14px;color:var(--ink2);margin-top:4px;line-height:1.35}
+.lh{display:grid;grid-template-columns:1.4fr 1fr 1fr 44px;gap:6px;font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:4px}
+.lr{display:grid;grid-template-columns:1.4fr 1fr 1fr 44px;gap:6px;margin-bottom:8px;align-items:center}
+.lr .inp{height:50px;font-size:16px;padding:0 10px}
+.x{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--ink2)}
+.x:disabled{opacity:.25}
+.add{font-size:16px;font-weight:600;min-height:44px;display:inline-flex;align-items:center;gap:6px;text-decoration:underline;text-underline-offset:3px}
+.done{text-align:center;padding:30px 0}
+.done .ic{width:64px;height:64px;border-radius:50%;background:var(--ok);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.done p{color:var(--ink2);margin:6px 0 22px}
+.done .btn-2{margin-top:10px}
+</style>
+</head>
+<body>
+<header class="stepbar"><div class="in"><a class="back" href="panel.html" aria-label="Volver al panel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a><div class="t"><b>Crear evento</b><span>Panel MSS</span></div></div></header>
+
+<main><div class="in" id="main">
+<form id="form" novalidate>
+  <h1 class="title">Nuevo evento</h1>
+  <p class="sub">Se publica en la cartelera como "Próximamente".</p>
+  <div class="f" id="f-nom"><label for="nom">Nombre</label><input class="inp" id="nom" placeholder="Ej.: Noche Norteña en Cobán"></div>
+  <div class="two">
+    <div class="f"><label for="fec">Fecha</label><input class="inp" id="fec" type="date"></div>
+    <div class="f"><label for="hor">Hora</label><input class="inp" id="hor" type="time" value="18:00"></div>
+  </div>
+  <div class="f"><label for="lug">Lugar</label><input class="inp" id="lug" placeholder="Ej.: Estadio Verapaz, Cobán"></div>
+
+  <div class="f"><span class="lb" id="fl">¿Cómo se venden los boletos?</span>
+    <div class="fmt" role="radiogroup" aria-labelledby="fl">
+      <button type="button" role="radio" data-f="zonas" aria-checked="true"><b>Zonas / mesas</b><span>Por zona, sin número de asiento. Para festivales y palenques.</span></button>
+      <button type="button" role="radio" data-f="asientos" aria-checked="false"><b>Asientos numerados</b><span>Con fila y asiento. Para el Fórum, teatros y salones.</span></button>
+    </div>
+  </div>
+
+  <div class="f"><span class="lb">Localidades</span>
+    <div class="lh" aria-hidden="true"><span>Nombre</span><span>Precio Q</span><span>Cantidad</span><span></span></div>
+    <div id="locs"></div>
+    <button type="button" class="add" id="add">+ Agregar localidad</button>
+  </div>
+  <p class="foot">Demo preparada por Excelente HN</p>
+</form>
+</div></main>
+
+<div class="buy" id="buy"><div class="in"><button class="btn" type="submit" form="form">Crear evento</button></div></div>
+
+<script src="js/datos.js?v=3"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PRE={zonas:[['VIP Mesa',290,400],['Preferencia',100,3000]],asientos:[['Black',990,2800],['Platinum',750,1400],['Oro',450,600]]};
+let formato='zonas';
+const row=(n='',p='',c='')=>`<div class="lr"><input class="inp" aria-label="Nombre de la localidad" value="${esc(n)}" placeholder="Ej.: VIP"><input class="inp num" aria-label="Precio en quetzales" type="number" inputmode="numeric" min="0" value="${p}" placeholder="0"><input class="inp num" aria-label="Cantidad de boletos" type="number" inputmode="numeric" min="1" value="${c}" placeholder="0"><button type="button" class="x" aria-label="Quitar localidad"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>`;
+function fill(){ $('#locs').innerHTML=PRE[formato].map(r=>row(...r)).join('');lock() }
+function lock(){const xs=document.querySelectorAll('#locs .x');xs.forEach(x=>x.disabled=xs.length<=1)}
+document.querySelectorAll('.fmt button').forEach(b=>b.onclick=()=>{formato=b.dataset.f;document.querySelectorAll('.fmt button').forEach(x=>x.setAttribute('aria-checked',x===b));fill()});
+$('#add').onclick=()=>{$('#locs').insertAdjacentHTML('beforeend',row());lock();$('#locs .lr:last-child input').focus()};
+$('#locs').addEventListener('click',e=>{const x=e.target.closest('.x');if(x&&!x.disabled){x.parentElement.remove();lock()}});
+$('#form').addEventListener('submit',e=>{e.preventDefault();
+  const nombre=$('#nom').value.trim();$('#f-nom').classList.toggle('err',!nombre);if(!nombre){$('#nom').focus();return}
+  const locs=[...document.querySelectorAll('#locs .lr')].map(r=>{const [n,p,c]=r.querySelectorAll('input');return{n:n.value.trim(),p:+p.value||0,cap:+c.value||0}}).filter(l=>l.n&&l.cap);
+  if(!locs.length){toast('Agregá al menos una localidad con cantidad');return}
+  const ev=load('mss2-eventos',[]);ev.push({id:'ev'+Date.now(),nombre,fecha:$('#fec').value,hora:$('#hor').value,lugar:$('#lug').value.trim(),formato,locs});save('mss2-eventos',ev);
+  const cap=locs.reduce((a,l)=>a+l.cap,0);
+  $('#main').innerHTML=`<div class="done"><div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></div><h1 class="title">Evento creado</h1><p>${esc(nombre)} · ${formato==='asientos'?'Asientos numerados':'Zonas / mesas'} · ${nf(cap)} boletos.<br>Ya sale en la cartelera como "Próximamente".</p><a class="btn" href="index.html">Ver en la cartelera</a><a class="btn-2" href="panel.html">Volver al panel</a></div>`;
+  $('#buy').hidden=true;scrollTo(0,0)});
+fill();
+</script>
+</body>
+</html>

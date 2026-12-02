@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taquilla · MSS</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/logo-plata.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/v2.css?v=3">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="js/qr-boleto.js?v=3"></script>
+<style>
+main{padding-bottom:130px}
+.punto{width:100%;height:50px;border:1.5px solid #CFCBC2;border-radius:10px;padding:0 12px;font:inherit;font-size:16px;font-weight:600;background:#fff;margin-bottom:6px}
+.day{font-size:14px;color:var(--ink2);margin-bottom:18px}
+.day b{color:var(--ink)}
+h2.s{font-size:17px;font-weight:700;margin:18px 0 10px}
+.locs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lc{border:2px solid var(--line);border-radius:12px;padding:12px 8px;min-height:96px;text-align:center;background:#fff}
+.lc[aria-checked="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.lc i{display:block;width:16px;height:16px;border-radius:4px;margin:0 auto 6px}
+.lc b{display:block;font-size:16px;font-weight:700}
+.lc span{display:block;font-size:20px;font-weight:700}
+.lc small{display:block;font-size:12px;color:var(--ink2)}
+.qty{display:flex;align-items:center;justify-content:space-between;border:1.5px solid var(--line);border-radius:12px;padding:8px}
+.qty button{width:60px;height:60px;border-radius:10px;background:var(--soft);font-size:30px;color:var(--ink)}
+.qty button:disabled{opacity:.35}
+.qty output{font-size:34px;font-weight:700}
+.seats{font-size:15px;color:var(--ink2);margin-top:8px}
+.seats b{color:var(--ink)}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pay button{min-height:56px;border:2px solid var(--line);border-radius:12px;font-size:17px;font-weight:600;background:#fff}
+.pay button[aria-checked="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.cash{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;align-items:end}
+.cash label{display:block;font-size:14px;font-weight:600;margin-bottom:5px}
+.inp{width:100%;height:56px;border:1.5px solid #CFCBC2;border-radius:10px;padding:0 12px;font:inherit;font-size:20px;font-weight:600}
+.chg{height:56px;border-radius:10px;background:var(--soft);display:flex;flex-direction:column;justify-content:center;padding:0 12px;line-height:1.15}
+.chg small{font-size:13px;color:var(--ink2)}
+.chg b{font-size:20px}
+.chg.bad b{color:var(--red)}
+.card-note{font-size:15px;color:var(--ink2);margin-top:10px}
+/* venta lista */
+.okh{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.okh i{width:44px;height:44px;border-radius:50%;background:var(--ok);color:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.okh b{display:block;font-size:22px}
+.okh span{font-size:15px;color:var(--ink2)}
+.tk{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
+.tk .q{width:76px;height:76px;flex:0 0 auto}
+.tk .q svg{width:100%;height:100%}
+.tk b{display:block;font-size:17px}
+.tk span{font-size:14px;color:var(--ink2);letter-spacing:.1em}
+#print{display:none}
+@media print{body>*:not(#print){display:none!important}#print{display:block}.pt{width:72mm;margin:0 auto 6mm;text-align:center;font-family:Barlow,sans-serif;page-break-after:always}.pt h3{font-family:'Barlow Condensed';font-size:20pt;text-transform:uppercase;margin:2mm 0}.pt .q{width:46mm;height:46mm;margin:2mm auto}.pt .q svg{width:100%;height:100%}.pt b{font-size:14pt}}
+</style>
+</head>
+<body>
+<header class="stepbar"><div class="in"><a class="back" href="panel.html" aria-label="Volver al panel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a><div class="t"><b>Taquilla</b><span>Cardenales de Nuevo León · 24 abr</span></div></div></header>
+
+<main><div class="in">
+ <div id="sale">
+  <select class="punto" id="punto" aria-label="Punto de venta"><option>Auto Market Paiz, Salamá</option><option>Súper Tienda Paiz, San Juan</option></select>
+  <p class="day" id="day"></p>
+
+  <h2 class="s">Localidad</h2>
+  <div class="locs" id="locs" role="radiogroup" aria-label="Localidad"></div>
+
+  <h2 class="s" id="ql">Cantidad</h2>
+  <div class="qty" role="group" aria-labelledby="ql"><button type="button" id="qm" aria-label="Uno menos">−</button><output id="q" class="num" aria-live="polite">1</output><button type="button" id="qp" aria-label="Uno más">+</button></div>
+  <p class="seats" id="seats"></p>
+
+  <h2 class="s">Cobro</h2>
+  <div class="pay" role="radiogroup" aria-label="Forma de pago"><button type="button" role="radio" data-m="Efectivo" aria-checked="true">Efectivo</button><button type="button" role="radio" data-m="Tarjeta" aria-checked="false">Tarjeta</button></div>
+  <div class="cash" id="cash"><div><label for="rec">Recibido</label><input class="inp num" id="rec" type="number" inputmode="numeric" placeholder="Q0"></div><div class="chg" id="chg"><small>Vuelto</small><b class="num">Q0</b></div></div>
+  <p class="card-note" id="cnote" hidden>Pasá la tarjeta en el POS de la tienda y, cuando salga aprobada, tocá Cobrar.</p>
+ </div>
+ <div id="done" hidden></div>
+</div></main>
+
+<div class="buy"><div class="in"><button class="btn" id="go" type="button">Cobrar</button></div></div>
+<div id="print"></div>
+
+<script src="js/datos.js?v=3"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let loc='oro',qty=1,metodo='Efectivo',pick=null,modo='venta';
+$('#punto').value=localStorage.getItem('mss2-punto')||$('#punto').value;
+$('#punto').onchange=()=>{localStorage.setItem('mss2-punto',$('#punto').value);day()};
+
+function day(){const hoy=new Date().toDateString();const v=load('mss2-boletos',[]).filter(b=>b.canal==='Taquilla'&&b.punto===$('#punto').value&&new Date(b.vendido).toDateString()===hoy);
+  const s=m=>v.filter(b=>!m||b.metodo===m).reduce((a,b)=>a+b.precio,0);
+  $('#day').innerHTML=`Hoy aquí: <b class="num">${v.length} boletos · ${fmt(s())}</b> (efectivo ${fmt(s('Efectivo'))}, tarjeta ${fmt(s('Tarjeta'))})`}
+function locs(){$('#locs').innerHTML=ORDEN.map(k=>{const L=LOCS[k];return `<button type="button" class="lc" role="radio" aria-checked="${k===loc}" data-k="${k}"><i style="background:${L.color}"></i><b>${L.n}</b><span class="num">${fmt(L.p)}</span><small class="num">Quedan ${nf(quedan(k))}</small></button>`}).join('')}
+function update(){
+  const L=LOCS[loc],t=L.p*qty;$('#q').textContent=qty;$('#qm').disabled=qty<=1;$('#qp').disabled=qty>=MAX;
+  pick=mejores(loc,qty);
+  $('#seats').innerHTML=pick?`Se asignan: <b>Fila ${pick.fila} · ${textoAsientos(pick.asientos)}</b>`:`<b style="color:var(--red)">No hay ${qty} juntos en ${L.n}.</b>`;
+  const r=+$('#rec').value||0,d=r-t,c=$('#chg');
+  c.className='chg'+(r&&d<0?' bad':'');c.querySelector('small').textContent=r&&d<0?'Falta':'Vuelto';c.querySelector('b').textContent=fmt(r?Math.abs(d):0);
+  $('#go').textContent=`Cobrar ${fmt(t)}`;$('#go').disabled=!pick||(metodo==='Efectivo'&&r>0&&d<0);
+}
+$('#locs').addEventListener('click',e=>{const b=e.target.closest('.lc');if(!b)return;loc=b.dataset.k;locs();update()});
+$('#qm').onclick=()=>{qty--;update()};$('#qp').onclick=()=>{qty++;update()};
+document.querySelectorAll('.pay button').forEach(b=>b.onclick=()=>{metodo=b.dataset.m;document.querySelectorAll('.pay button').forEach(x=>x.setAttribute('aria-checked',x===b));$('#cash').hidden=metodo!=='Efectivo';$('#cnote').hidden=metodo==='Efectivo';update()});
+$('#rec').oninput=update;
+
+const qr=b=>{const q=qrcode(0,'M');q.addData(qrPayload(b));q.make();return q.createSvgTag({cellSize:3,margin:0,scalable:true})};
+$('#go').onclick=()=>{
+  if(modo==='lista'){modo='venta';$('#done').hidden=true;$('#sale').hidden=false;qty=1;$('#rec').value='';locs();update();scrollTo(0,0);return}
+  if(!pick)return;const L=LOCS[loc],orden='TQ-'+Date.now().toString(36).toUpperCase().slice(-6),t=L.p*qty,r=+$('#rec').value||0;
+  const nuevos=pick.asientos.map(n=>({codigo:newCode(),orden,loc:L.n,fila:pick.fila,asiento:n,precio:L.p,nombre:'Venta en taquilla',whatsapp:'',correo:'',canal:'Taquilla',punto:$('#punto').value,metodo,vendido:new Date().toISOString(),id:`${loc}-${pick.fila}-${n}`}));
+  save('mss2-boletos',load('mss2-boletos',[]).concat(nuevos));save('mss2-vendidos',load('mss2-vendidos',[]).concat(nuevos.map(x=>x.id)));
+  $('#done').innerHTML=`<div class="okh"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></i><div><b>Venta lista · ${fmt(t)}</b><span>${metodo}${metodo==='Efectivo'&&r>t?' · vuelto '+fmt(r-t):''} · Orden ${orden}</span></div></div>
+    ${nuevos.map(b=>`<div class="tk"><div class="q">${qr(b)}</div><div><b>${b.loc} · Fila ${b.fila} · Asiento ${b.asiento}</b><span>${b.codigo}</span></div></div>`).join('')}
+    <button class="btn-2" type="button" id="imp">Imprimir boletos</button><p class="foot">Demo preparada por Excelente HN</p>`;
+  $('#print').innerHTML=nuevos.map(b=>`<div class="pt"><p>MSS MUSIC STAR SHOW</p><h3>Cardenales de Nuevo León</h3><p>${EVENTO.corta} · ${EVENTO.lugar}</p><b>${b.loc} · Fila ${b.fila} · Asiento ${b.asiento}</b><div class="q">${qr(b)}</div><p>${b.codigo} · ${fmt(b.precio)} · ${esc(b.punto)}</p></div>`).join('');
+  $('#imp').onclick=()=>print();
+  $('#sale').hidden=true;$('#done').hidden=false;modo='lista';$('#go').disabled=false;$('#go').textContent='Nueva venta';day();scrollTo(0,0);
+};
+locs();update();day();
+</script>
+</body>
+</html>

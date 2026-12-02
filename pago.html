@@ -7,7 +7,7 @@
 <link rel="icon" href="img/logo-plata.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/v2.css?v=2">
+<link rel="stylesheet" href="css/v2.css?v=3">
 <style>
 .hold{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;color:var(--ink2);margin-bottom:14px}
 .hold b{color:var(--ink);font-weight:700}
@@ -87,7 +87,7 @@ h2.s{font-size:17px;font-weight:700;margin:24px 0 10px}
 
 <div class="buy" id="buy"><div class="in"><button class="btn" id="pay" type="submit" form="form"><span class="spin" aria-hidden="true"></span><span id="pay-t">Pagar</span></button></div></div>
 
-<script src="js/datos.js?v=2"></script>
+<script src="js/datos.js?v=3"></script>
 <script>
 const $=s=>document.querySelector(s);
 const sel=load('mss2-seleccion',null);
@@ -97,7 +97,11 @@ if(!sel||!sel.hasta||sel.hasta<Date.now()){
   localStorage.removeItem('mss2-seleccion');
 }else{
   const L=LOCS[sel.loc];
-  $('#sum').innerHTML=`<i style="background:${L.color}"></i><div class="l"><b>${L.n} · Fila ${sel.fila}</b><span>${textoAsientos(sel.asientos)} · ${sel.qty} × ${fmt(sel.precio)}</span></div><a href="localidad.html?loc=${sel.loc}">Cambiar</a>`;
+  const det=sel.det||sel.asientos.map(n=>({fila:sel.fila,n}));
+  const grupos={};det.forEach(x=>(grupos[x.fila]??=[]).push(x.n));
+  const filasTxt=Object.keys(grupos).length===1?`Fila ${sel.fila}`:'Filas '+Object.keys(grupos).join(' y ');
+  const asTxt=Object.entries(grupos).map(([f,a])=>(Object.keys(grupos).length>1?f+': ':'')+textoAsientos(a)).join(' · ');
+  $('#sum').innerHTML=`<i style="background:${L.color}"></i><div class="l"><b>${L.n} · ${filasTxt}</b><span>${asTxt} · ${sel.qty} × ${fmt(sel.precio)}</span></div><a href="localidad.html?loc=${sel.loc}">Cambiar</a>`;
   $('#dl-b').textContent=`${sel.qty} ${sel.qty===1?'boleto':'boletos'}`;
   $('#dl-sub').textContent=fmt(sel.total);$('#dl-tot').textContent=fmt(sel.total);$('#pay-t').textContent='Pagar '+fmt(sel.total);
 
@@ -130,8 +134,8 @@ if(!sel||!sel.hasta||sel.hasta<Date.now()){
       clearInterval(iv);
       const nombre=$('#nombre').value.trim(),tel='+502 '+wa.value;
       const orden='MSS-'+Date.now().toString(36).toUpperCase().slice(-6);
-      const nuevos=sel.asientos.map(n=>({codigo:newCode(),orden,loc:L.n,fila:sel.fila,asiento:n,precio:sel.precio,nombre,whatsapp:tel,correo:$('#correo').value.trim(),
-        canal:localStorage.getItem('mss2-canal')||'TikTok',metodo,vendido:new Date().toISOString(),id:`${sel.loc}-${sel.fila}-${n}`}));
+      const nuevos=det.map(({fila,n})=>({codigo:newCode(),orden,loc:L.n,fila,asiento:n,precio:sel.precio,nombre,whatsapp:tel,correo:$('#correo').value.trim(),
+        canal:localStorage.getItem('mss2-canal')||'TikTok',metodo,vendido:new Date().toISOString(),id:`${sel.loc}-${fila}-${n}`}));
       save('mss2-boletos',load('mss2-boletos',[]).concat(nuevos));
       save('mss2-vendidos',load('mss2-vendidos',[]).concat(nuevos.map(x=>x.id)));
       localStorage.setItem('mss2-ultima',orden);localStorage.removeItem('mss2-seleccion');

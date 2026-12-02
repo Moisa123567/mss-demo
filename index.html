@@ -3,67 +3,84 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cardenales de Nuevo León en Guatemala · MSS Music Star Show</title>
-<meta name="description" content="Por primera vez en Ciudad de Guatemala. Sábado 24 de abril de 2027, Fórum Majadas. Boletos desde Q450, sin crear cuenta.">
+<title>MSS Music Star Show · Cartelera</title>
+<meta name="description" content="Cardenales de Nuevo León por primera vez en Ciudad de Guatemala, 24 de abril de 2027 en el Fórum Majadas. Boletos desde Q450, sin crear cuenta.">
 <meta property="og:title" content="Cardenales de Nuevo León · 24 de abril · Fórum Majadas">
 <meta property="og:description" content="Comprá tus boletos en 3 pasos, sin crear cuenta. Desde Q450.">
 <meta property="og:image" content="https://moisa123567.github.io/mss-demo/img/compartir.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="icon" href="img/logo-plata.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/v2.css?v=2">
+<link rel="stylesheet" href="css/v2.css?v=3"><link rel="stylesheet" href="css/cine.css?v=3">
 <style>
-.top{background:var(--black)}
-.top header{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 20px;max-width:900px;margin:0 auto}
-.top header img{height:26px;width:auto}
-.top header a{color:#fff;font-weight:500;font-size:16px;text-decoration:none;min-height:44px;display:flex;align-items:center}
-.top .photo{display:block;width:100%;height:auto;max-width:900px;margin:0 auto;aspect-ratio:16/11;object-fit:cover;object-position:center 20%}
-.sheet{position:relative;background:#fff;border-radius:18px 18px 0 0;margin-top:-20px;padding:24px 20px 130px}
-.kicker{display:inline-block;font-size:14px;font-weight:700;color:#fff;background:#111;border-radius:4px;padding:4px 10px}
-.sheet h1{font-size:42px;margin:12px 0 16px}
-.facts{display:grid;gap:10px}
-.facts div{display:grid;grid-template-columns:72px 1fr;gap:10px}
-.facts dt{font-size:14px;font-weight:600;color:var(--ink2);padding-top:2px}
-.locs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:24px}
-.lc{display:block;border:1.5px solid var(--line);border-radius:10px;padding:12px 10px;text-decoration:none;color:var(--ink)}
-.lc:hover{border-color:var(--ink)}
-.lc i{display:block;height:6px;border-radius:3px;margin-bottom:10px}
-.lc b{display:block;font-size:15px;font-weight:700}
-.lc .p{display:block;font-size:22px;font-weight:700;margin-top:2px}
-.lc small{display:block;font-size:13px;color:var(--ink2);margin-top:2px}
-.lc small.few{color:var(--red);font-weight:600}
-.note{font-size:15px;color:var(--ink2);margin-top:16px}
-@media (min-width:700px){.top .photo{max-height:52vh;width:auto;max-width:100%}}
-.panel-link{display:block;text-align:center;font-size:14px;color:var(--ink2);margin-top:10px}
+.hero .shot{height:62svh;min-height:380px;max-height:640px}
+.hero .shot img{object-position:center 22%}
+.hero .txt{position:relative;margin-top:-90px;padding:0 20px 8px;z-index:2}
+.hero h1{font-size:52px;margin:12px 0 12px}
+.hero .when{font-size:17px;line-height:1.45}
+.hero .when b{color:#fff}
+.hero .price{display:flex;align-items:baseline;gap:8px;margin:18px 0 14px}
+.hero .price span{font-size:16px}
+.hero .price b{font-size:28px;font-weight:700}
+.sec{padding:30px 20px 0}
+.sec h2{font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#B9BBC1;margin-bottom:12px}
+.ev{border:1px solid #26262B;border-radius:14px;overflow:hidden;background:#0E0E10;margin-bottom:12px}
+.ev .shot{height:180px}
+.ev .shot img{animation-delay:.3s}
+.ev .b{padding:16px}
+.ev .tag{display:inline-block;font-size:13px;font-weight:700;color:#111;background:#E0B95B;border-radius:4px;padding:3px 8px}
+.ev h3{font-family:'Barlow Condensed';font-weight:800;font-size:28px;line-height:.95;text-transform:uppercase;color:#fff;margin:10px 0 6px}
+.ev p{font-size:16px;color:#B9BBC1}
+.zones{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 14px}
+.zones span{font-size:14px;font-weight:600;color:#E4E4E7;border:1px solid #3A3A42;border-radius:999px;padding:4px 12px}
+.ok{font-size:16px;color:#7FD39B;font-weight:600;min-height:54px;display:flex;align-items:center}
+@media (min-width:900px){.hero .txt{max-width:900px;margin:-120px auto 0}.hero h1{font-size:72px}.sec{max-width:900px;margin:0 auto}.evs{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
 </style>
 </head>
-<body>
-<div class="top">
-  <header><img src="img/logo-plata.webp" alt="MSS Music Star Show" width="640" height="212"><a href="boleto.html">Mis boletos</a></header>
-  <img class="photo" src="img/grupo.webp" alt="Cardenales de Nuevo León" width="1600" height="921" fetchpriority="high">
-</div>
+<body class="cine">
+<header class="bar-top"><div class="in"><img src="img/logo-plata.webp" alt="MSS Music Star Show" width="640" height="212"><a href="boleto.html">Mis boletos</a></div></header>
 
-<section class="sheet"><div class="in">
-  <span class="kicker">Por primera vez en Guatemala</span>
-  <h1>Cardenales de Nuevo León</h1>
-  <dl class="facts">
-    <div><dt>Cuándo</dt><dd><b>Sábado 24 de abril de 2027</b><br>8:00 p. m.</dd></div>
-    <div><dt>Dónde</dt><dd>Fórum Majadas, zona 11<br><a class="link" href="https://maps.google.com/?q=Forum+Majadas+Guatemala" target="_blank" rel="noopener">Cómo llegar</a></dd></div>
-  </dl>
+<section class="hero" aria-labelledby="h-car">
+  <div class="shot"><img src="img/grupo.webp" alt="Cardenales de Nuevo León" width="1600" height="921" fetchpriority="high"></div>
+  <div class="txt in">
+    <span class="kick rise d1">Por primera vez en Guatemala</span>
+    <h1 id="h-car" class="rise d2">Cardenales de Nuevo León</h1>
+    <p class="when muted rise d3"><b>Sábado 24 de abril de 2027 · 8:00 p. m.</b><br>Fórum Majadas, zona 11 · Asientos numerados</p>
+    <div class="rise d4">
+      <p class="price"><span class="muted">Desde</span><b class="num">Q450</b><span class="muted">· precio final</span></p>
+      <a class="btn" href="evento.html">Ver boletos</a>
+    </div>
+  </div>
+</section>
 
-  <div class="locs" id="locs"></div>
-  <p class="note">El precio que ves es el que pagás. Sin crear cuenta.</p>
-  <p class="foot">Demo preparada por Excelente HN<a class="panel-link" href="panel.html">Ver como MSS (panel)</a></p>
-</div></section>
+<section class="sec" aria-labelledby="h-prox">
+  <h2 id="h-prox">Próximamente</h2>
+  <div class="evs" id="evs">
+    <article class="ev">
+      <div class="shot"><img src="img/salamafer.webp" alt="Estadio San Juan lleno en SalamáFer 2026" width="587" height="391" loading="lazy"></div>
+      <div class="b">
+        <span class="tag">Próximamente</span>
+        <h3>Festival Grupero SalamáFer 2027</h3>
+        <p>Estadio San Juan, Salamá · Por zonas y mesas</p>
+        <div class="zones"><span>VIP Mesa</span><span>Preferencia</span></div>
+        <div id="aviso"><button class="btn-line" type="button" id="avisar">Avisame cuando salgan</button></div>
+      </div>
+    </article>
+  </div>
+  <p class="foot">Demo preparada por Excelente HN · <a href="panel.html">Ver como MSS</a></p>
+  <div style="height:30px"></div>
+</section>
 
-<div class="buy"><div class="in"><a class="btn split" href="localidad.html">Comprar boletos <span class="num">desde Q450</span></a></div></div>
-
-<script src="js/datos.js?v=2"></script>
+<script src="js/datos.js?v=3"></script>
 <script>
-document.getElementById('locs').innerHTML=ORDEN.map(k=>{const L=LOCS[k],q=quedan(k);
-  return `<a class="lc" href="localidad.html?loc=${k}"><i style="background:${L.color}"></i><b>${L.n}</b><span class="p num">${fmt(L.p)}</span><small class="num${q<300?' few':''}">${q<300?'Últimos '+nf(q):'Quedan '+nf(q)}</small></a>`}).join('');
+// Eventos creados desde el panel (Crear evento) aparecen aquí como "Próximamente"
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+load('mss2-eventos',[]).forEach(e=>{
+  const f=e.fecha?new Date(e.fecha+'T12:00').toLocaleDateString('es-GT',{day:'numeric',month:'long',year:'numeric'}):'Fecha por anunciar';
+  document.getElementById('evs').insertAdjacentHTML('beforeend',`<article class="ev"><div class="b"><span class="tag">Próximamente</span><h3>${esc(e.nombre)}</h3><p>${f} · ${esc(e.lugar||'')} · ${e.formato==='asientos'?'Asientos numerados':'Por zonas y mesas'}</p><div class="zones">${e.locs.map(l=>`<span>${esc(l.n)} · ${fmt(l.p)}</span>`).join('')}</div></div></article>`)});
+document.getElementById('avisar').onclick=()=>{const l=load('mss2-avisos',[]);l.push({t:Date.now(),ev:'SalamáFer 2027'});save('mss2-avisos',l);
+  document.getElementById('aviso').innerHTML='<p class="ok">Listo. Te avisamos por WhatsApp cuando salgan.</p>'};
 </script>
 </body>
 </html>

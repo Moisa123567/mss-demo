@@ -7,8 +7,9 @@
 <link rel="icon" href="img/logo-plata.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/v2.css?v=2">
+<link rel="stylesheet" href="css/v2.css?v=3">
 <style>
+main{padding-bottom:190px}
 .cards{display:grid;gap:10px}
 .card{display:grid;grid-template-columns:1fr 96px;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);border-radius:12px;padding:14px 14px 14px 16px;min-height:104px;background:#fff;position:relative}
 .card[aria-checked="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
@@ -22,51 +23,28 @@
 .card svg{width:96px;height:auto}
 .card .ck{position:absolute;top:-9px;left:-9px;box-shadow:0 0 0 3px #fff;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;display:none;align-items:center;justify-content:center}
 .card[aria-checked="true"] .ck{display:flex}
-
 h2.s{font-size:17px;font-weight:700;margin:26px 0 10px}
 .qty{display:flex;align-items:center;justify-content:space-between;border:1.5px solid var(--line);border-radius:12px;padding:8px}
 .qty button{width:56px;height:56px;border-radius:10px;background:var(--soft);font-size:28px;font-weight:500;color:var(--ink)}
 .qty button:disabled{opacity:.35;cursor:not-allowed}
 .qty output{font-size:30px;font-weight:700}
 .qty span{font-size:15px;color:var(--ink2)}
-
-.seats{margin-top:16px;background:var(--soft);border-radius:12px;padding:16px}
-.seats small{display:block;font-size:14px;color:var(--ink2)}
-.seats b{display:block;font-size:22px;font-weight:700;margin:2px 0 4px}
-.seats p{font-size:15px;color:var(--ink2);margin-bottom:12px}
-.seats .bad{color:var(--red);font-weight:600}
-
-/* Hoja del mapa (opcional) */
-.bg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:#fff;border-radius:18px 18px 0 0;max-height:92svh;overflow:auto;padding:0 16px calc(16px + env(safe-area-inset-bottom))}
-.sheet .hd{position:sticky;top:0;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:14px 0 10px;border-bottom:1px solid var(--line);margin-bottom:12px}
-.sheet .hd b{font-size:19px}
-.x{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center}
-.stage{background:#111;color:#fff;text-align:center;font-size:13px;font-weight:600;letter-spacing:.2em;border-radius:6px;padding:6px;margin-bottom:12px}
-.grid{display:grid;gap:5px;justify-content:center}
-.row{display:flex;align-items:center;gap:3px}
-.row .rl{width:20px;font-size:13px;font-weight:700;color:var(--ink2)}
-.st{width:16px;height:18px;border-radius:5px 5px 3px 3px;border:1.5px solid var(--ink);background:#fff}
-.st.taken{background:#DCD9D2;border-color:#DCD9D2;cursor:not-allowed}
-.st.sel{background:var(--red);border-color:var(--red)}
-.st.gap{margin-left:8px}
-.legend{display:flex;justify-content:center;gap:16px;font-size:14px;color:var(--ink2);margin:14px 0}
-.legend span{display:flex;align-items:center;gap:6px}
-.legend i{width:14px;height:14px;border-radius:3px;border:1.5px solid var(--ink)}
-.sheet .msg{text-align:center;font-size:15px;margin-bottom:12px;min-height:23px}
+.buy .two{display:grid;gap:8px}
+.buy .tot{display:flex;justify-content:space-between;font-size:15px;color:var(--ink2);margin-bottom:2px}
+.buy .tot b{color:var(--ink);font-size:17px}
+.bad{color:var(--red);font-weight:600;font-size:15px;margin-top:12px}
 </style>
 </head>
 <body>
 <header class="stepbar">
-  <div class="in"><a class="back" href="index.html" aria-label="Regresar al evento"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
+  <div class="in"><a class="back" href="evento.html" aria-label="Regresar al evento"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
     <div class="t"><b>Cardenales de Nuevo León</b><span>Sáb 24 abr 2027 · Fórum Majadas</span></div><span class="n">Paso 1 de 3</span></div>
   <div class="progress" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
 </header>
 
 <main><div class="in">
   <h1 class="title">Elegí tu localidad</h1>
-  <p class="sub">Te damos los mejores asientos juntos que quedan.</p>
-
+  <p class="sub">Después escogés tus asientos o te damos los mejores.</p>
   <div class="cards" id="cards" role="radiogroup" aria-label="Localidad"></div>
 
   <h2 class="s" id="qlab">¿Cuántos boletos?</h2>
@@ -75,27 +53,20 @@ h2.s{font-size:17px;font-weight:700;margin:26px 0 10px}
     <div style="text-align:center"><output id="q" class="num" aria-live="polite">2</output><br><span id="qtxt">boletos</span></div>
     <button type="button" id="qp" aria-label="Uno más">+</button>
   </div>
-
-  <div class="seats" id="seats" aria-live="polite"></div>
+  <p class="bad" id="bad" hidden></p>
 </div></main>
 
-<div class="buy"><div class="in"><button class="btn split" id="go" type="button">Continuar <span class="num" id="tot">Q0</span></button></div></div>
+<div class="buy"><div class="in two">
+  <p class="tot"><span id="tl">2 boletos Platinum</span><b class="num" id="tot">Q0</b></p>
+  <button class="btn" id="best" type="button">Darme los mejores</button>
+  <button class="btn-2" id="pick" type="button">Escoger mis asientos</button>
+</div></div>
 
-<div class="bg" id="bg" hidden></div>
-<section class="sheet" id="map" role="dialog" aria-modal="true" aria-labelledby="map-t" hidden>
-  <div class="hd"><b id="map-t">Escoger en el mapa</b><button class="x" type="button" id="mx" aria-label="Cerrar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
-  <div class="stage">ESCENARIO</div>
-  <div class="grid" id="grid"></div>
-  <div class="legend"><span><i></i>Libre</span><span><i style="background:var(--red);border-color:var(--red)"></i>Tuyo</span><span><i style="background:#DCD9D2;border-color:#DCD9D2"></i>Ocupado</span></div>
-  <p class="msg" id="mmsg"></p>
-  <button class="btn" type="button" id="muse">Usar estos asientos</button>
-</section>
-
-<script src="js/datos.js?v=2"></script>
+<script src="js/datos.js?v=3"></script>
 <script>
 const $=s=>document.querySelector(s);
 const p=new URLSearchParams(location.search);
-let loc=LOCS[p.get('loc')]?p.get('loc'):'platinum',qty=2,pick=null,manual=null;
+let loc=LOCS[p.get('loc')]?p.get('loc'):'platinum',qty=Math.min(MAX,Math.max(1,+p.get('q')||2));
 
 function cards(){
   $('#cards').innerHTML=ORDEN.map(k=>{const L=LOCS[k],q=quedan(k);
@@ -105,48 +76,20 @@ function cards(){
       ${miniMapa(k)}<span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span></button>`}).join('');
 }
 function update(){
+  const L=LOCS[loc];
   $('#q').textContent=qty;$('#qtxt').textContent=qty===1?'boleto':'boletos';
   $('#qm').disabled=qty<=1;$('#qp').disabled=qty>=Math.min(MAX,quedan(loc));
-  pick=manual&&manual.length===qty?{fila:manual[0].fila,asientos:manual.map(m=>m.n)}:mejores(loc,qty);
-  const L=LOCS[loc];
-  $('#seats').innerHTML=pick
-    ?`<small>Tus asientos en ${L.n}</small><b>Fila ${pick.fila} · ${textoAsientos(pick.asientos)}</b><p>${manual?'Los escogiste en el mapa.':'Los mejores juntos que quedan.'}</p><button class="btn-2" type="button" id="open">Escoger en el mapa</button>`
-    :`<p class="bad">No hay ${qty} asientos juntos en ${L.n}. Probá con menos boletos u otra localidad.</p>`;
-  $('#tot').textContent=fmt(L.p*qty);$('#go').disabled=!pick;
-  const o=$('#open');if(o)o.onclick=openMap;
+  $('#tl').textContent=`${qty} ${qty===1?'boleto':'boletos'} ${L.n}`;$('#tot').textContent=fmt(L.p*qty);
+  const ok=!!mejores(loc,qty);$('#best').disabled=!ok;$('#pick').disabled=!ok;
+  $('#bad').hidden=ok;$('#bad').textContent=`No quedan ${qty} asientos juntos en ${L.n}. Probá con menos boletos u otra localidad.`;
 }
-$('#cards').addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;loc=b.dataset.k;manual=null;qty=Math.min(qty,quedan(loc));cards();update()});
-$('#qm').onclick=()=>{qty--;manual=null;update()};
-$('#qp').onclick=()=>{qty++;manual=null;update()};
+$('#cards').addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;loc=b.dataset.k;qty=Math.min(qty,quedan(loc));cards();update()});
+$('#qm').onclick=()=>{qty--;update()};$('#qp').onclick=()=>{qty++;update()};
 
-/* Mapa opcional: sección del centro de la localidad */
-let tmp=[];
-function openMap(){
-  tmp=pick?pick.asientos.map(n=>({fila:pick.fila,n})):[];
-  drawMap();$('#bg').hidden=false;$('#map').hidden=false;$('#mx').focus();
-}
-function drawMap(){
-  const L=LOCS[loc];
-  $('#map-t').textContent=`${L.n} · escogé ${qty} ${qty===1?'asiento':'asientos'}`;
-  $('#grid').innerHTML=[...L.filas].map((f,fi)=>`<div class="row"><span class="rl">${f}</span>${Array.from({length:POR_FILA},(_,i)=>{const n=i+1,t=ocupado(loc,fi,n),s=tmp.some(x=>x.fila===f&&x.n===n);
-    return `<button type="button" class="st${t?' taken':''}${s?' sel':''}${n===9?' gap':''}" data-f="${f}" data-n="${n}" ${t?'disabled aria-label="Ocupado"':`aria-label="Fila ${f}, asiento ${n}" aria-pressed="${s}"`}></button>`}).join('')}</div>`).join('');
-  const same=tmp.length&&tmp.every(x=>x.fila===tmp[0].fila);
-  $('#mmsg').textContent=tmp.length?`Fila ${tmp[0].fila}${same?'':' y otras'} · ${textoAsientos(tmp.map(x=>x.n))} (${tmp.length} de ${qty})`:`Tocá ${qty} asientos libres`;
-  $('#muse').disabled=tmp.length!==qty||!same;
-  if(tmp.length===qty&&!same)$('#mmsg').textContent='Escogé asientos de la misma fila';
-}
-$('#grid').addEventListener('click',e=>{const b=e.target.closest('.st:not(.taken)');if(!b)return;const f=b.dataset.f,n=+b.dataset.n;
-  const i=tmp.findIndex(x=>x.fila===f&&x.n===n);if(i>=0)tmp.splice(i,1);else{if(tmp.length>=qty)tmp.shift();tmp.push({fila:f,n})}
-  tmp.sort((a,b)=>a.n-b.n);drawMap()});
-function closeMap(){$('#bg').hidden=true;$('#map').hidden=true;$('#open')?.focus()}
-$('#mx').onclick=closeMap;$('#bg').onclick=closeMap;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMap()});
-$('#muse').onclick=()=>{manual=tmp.slice();closeMap();update()};
-
-/* Continuar: aparta los asientos 10 minutos y pasa al pago */
-$('#go').onclick=()=>{if(!pick)return;const L=LOCS[loc];
-  save('mss2-seleccion',{loc,n:L.n,precio:L.p,qty,fila:pick.fila,asientos:pick.asientos,total:L.p*qty,hasta:Date.now()+10*60*1000});
+$('#best').onclick=()=>{const m=mejores(loc,qty);if(!m)return;const L=LOCS[loc];
+  save('mss2-seleccion',{loc,n:L.n,precio:L.p,qty,fila:m.fila,asientos:m.asientos,total:L.p*qty,hasta:Date.now()+10*60*1000,como:'mejores'});
   location.href='pago.html'};
-
+$('#pick').onclick=()=>{location.href=`asientos.html?loc=${loc}&q=${qty}`};
 cards();update();
 </script>
 </body>
